@@ -228,9 +228,9 @@ public partial class Main
             CommandIcon(roster,"guards");
             if(focusRoster) roster.GrabFocus();
             var dispatch=ActionAt("调度",1498,910,166,BeginDispatch,false,73);
-            dispatch.Disabled=!cities.Any(c=>(c.Owner==player || c.Owner<0) && Adjacent(selectedCity,c.Id));
+            dispatch.Disabled=!cities.Any(c=>DispatchTarget(current,c,true));
             CommandIcon(dispatch,"cavalry");
-            if(dispatch.Disabled) dispatch.TooltipText="没有相邻的本军城池或空城";
+            if(dispatch.Disabled) dispatch.TooltipText="没有其他本军城池或相邻空城";
             var march=ActionAt("出征",1680,910,166,()=>ShowMap(selectedCity,true),false,73);
             march.Disabled=current.Officers==0 || !cities.Any(Candidate);
             CommandIcon(march,"crossed-swords");

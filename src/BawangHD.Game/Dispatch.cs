@@ -68,7 +68,7 @@ public partial class Main
     }
 
     bool DispatchTarget(City source,City target,bool move)=>
-        (target.Owner==source.Owner || move && target.Owner<0) && Adjacent(source.Id,target.Id);
+        TransferOrder.CanTarget(Rom,source,target,move);
 
     readonly OfficerSort dispatchSort=new();
 
@@ -80,9 +80,10 @@ public partial class Main
         var source=cities[selectedCity];
         int friendly=cities.Count(c=>DispatchTarget(source,c,false));
         if(friendly==0) relocate=true;
-        var options=cities.Where(c=>DispatchTarget(source,c,relocate)).OrderBy(c=>c.Owner<0).ToArray();
-        if (options.Length==0) { ShowMap(selectedCity); status.Text="没有相邻的本军城池或空城。"; return; }
-        if (!options.Any(c=>c.Id==destination)) destination=options[0].Id;
+        var options=cities.Where(c=>DispatchTarget(source,c,relocate))
+            .OrderBy(c=>!Adjacent(source.Id,c.Id)).ThenBy(c=>c.Owner<0).ToArray();
+        if (options.Length==0) { ShowMap(selectedCity); status.Text="没有其他本军城池或相邻空城。"; return; }
+        if (!options.Any(c=>c.Id==destination)) destination=(options.FirstOrDefault(c=>c.Owner==source.Owner)??options[0]).Id;
         var target=cities[destination];
         Reset(Page.Dispatch);
         TextAt("城 池 调 度　 /　 "+DateLabel(),102,60,25,gold);
@@ -90,7 +91,7 @@ public partial class Main
         TextAt(target.Owner<0?"进驻空城":"本军城池",701,140,27,gold);
         var supplies=ActionAt("运输物资",104,237,382,()=>{relocate=false;Dispatch();},!relocate);
         supplies.Disabled=friendly==0;
-        if(supplies.Disabled) supplies.TooltipText="只能向相邻的本军城池运输物资";
+        if(supplies.Disabled) supplies.TooltipText="只能向其他本军城池运输物资";
         var move=ActionAt("调动武将",525,237,382,()=>{relocate=true;Dispatch();},relocate);
         CommandIcon(supplies,"grain");
         CommandIcon(move,"guards");
@@ -160,6 +161,17 @@ public partial class Main
         if(relocate) review.Disabled=movingRows.Count==0 || movingRows.Count>capacity;
         else CheckCargo();
         ActionAt("返回地图",direct?730:461,845,direct?177:284,CloseDispatch,false,76);
+        var selector=new ScrollContainer
+        {
+            Name="DispatchDestinations",Position=new(1054,786),Size=new(844,236),FollowFocus=true,
+            HorizontalScrollMode=ScrollContainer.ScrollMode.Disabled,FocusMode=FocusModeEnum.None
+        };
+        var grid=new GridContainer { Columns=3 };
+        grid.AddThemeConstantOverride("h_separation",15);
+        grid.AddThemeConstantOverride("v_separation",16);
+        panel.AddChild(selector);
+        selector.AddChild(grid);
+        int adjacentFriendly=cities.Count(c=>c.Owner==source.Owner && Adjacent(source.Id,c.Id));
         for(int i=0;i<options.Length;i++)
         {
             var city=options[i];
@@ -170,14 +182,18 @@ public partial class Main
                 Dispatch(-2);
             }
             string label=city.Name+"　"+(city.Owner<0?"空城":relocate?$"余 {10-city.Officers} 位":"本军");
-            var choice=ActionAt(label,1054+i%3*279,786+i/3*82,264,ChooseDestination,active,66);
+            var choice=ActionAt(label,0,0,264,ChooseDestination,active,66);
+            choice.Name=$"DispatchCity{city.Id}";
+            choice.CustomMinimumSize=new(264,66);
             choice.AddThemeFontSizeOverride("font_size",25);
+            choice.Reparent(grid,false);
             // Keep the two original target navigation slots ahead of the task controls for older saves.
-            if(friendly>1 && i<2) { buttons.Remove(choice); buttons.Insert(i,choice); }
+            if(adjacentFriendly>1 && i<2) { buttons.Remove(choice); buttons.Insert(i,choice); }
             if(active)
             {
                 move.FocusNeighborRight=choice.GetPath();
                 if(focus==-2) choice.GrabFocus();
+                selector.CallDeferred(ScrollContainer.MethodName.EnsureControlVisible,choice);
             }
             var p=Pin(city,1054,230,824);
             var hit=new Button {Flat=true,Position=p-new Vector2(22,22),Size=new(44,44),AccessibilityName=label,

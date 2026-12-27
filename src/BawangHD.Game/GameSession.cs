@@ -24,7 +24,7 @@ sealed class GameSession : IDisposable
     {
         Dispose();
         Core=new NesSession(Path.Combine(BaseDir,".tools/fceumm/fceumm_libretro.dll"),
-            Path.Combine(BaseDir,"local/game.nes"),captureMedia:false) {OnHandoff=handoff};
+            Path.Combine(BaseDir,"local/game.nes"),captureMedia:false,allowDistantDispatch:true) {OnHandoff=handoff};
         Opening=new Opening(Core);
     }
 

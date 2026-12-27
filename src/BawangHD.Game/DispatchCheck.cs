@@ -18,6 +18,17 @@ public partial class Main
             ShowMap(7);
             BeginDispatch();
             var cities=City.ReadOpening(Rom,session!.Memory(0));
+            await frame();
+            var list=panel.GetNode<ScrollContainer>("DispatchDestinations");
+            var last=buttons.Last(b=>b.Name.ToString().StartsWith("DispatchCity"));
+            int lastCity=int.Parse(last.Name.ToString()["DispatchCity".Length..]);
+            require(list.GetVScrollBar().Visible,"large realm city list scrolls");
+            last.GrabFocus();
+            await frame();
+            require(list.ScrollVertical>0 && list.GetGlobalRect().HasPoint(last.GetGlobalRect().GetCenter()),
+                "last destination comes into view when focused");
+            await key(Key.Enter);
+            require(destination==lastCity,"choose offscreen city by keyboard");
             int alternate=cities.First(c=>DispatchTarget(cities[7],c,false) &&
                 CargoLimit.Between(cities[7],c) is {Gold:>=933,Rice:>=1}).Id;
             destination=alternate;
@@ -222,5 +233,40 @@ public partial class Main
         require(movingRows.Count==0,"can unmark at capacity");
         await click(200,278);
         require(!relocate && !buttons.Any(b=>b.Text.Contains("空城")),"transport excludes empty cities");
+
+        Title(); Start(); Choose(2); Confirm();
+        var realm=session.Memory(0);
+        var holdings=City.ReadOpening(Rom,realm).Where(c=>c.Owner==2).ToArray();
+        var source=holdings.First(c=>c.Officers>1 && holdings.Any(t=>t.Id!=c.Id && !Adjacent(c.Id,t.Id)));
+        var distant=holdings.First(c=>c.Id!=source.Id && !Adjacent(source.Id,c.Id));
+        ShowMap(source.Id);
+        await frame();
+        await click(1570,944);
+        require(page==Page.Dispatch && buttons.Count(b=>b.Name.ToString().StartsWith("DispatchCity"))==holdings.Length-1,
+            "all other friendly cities offered for transport");
+        var pin=Pin(distant,1054,230,824);
+        await click((int)pin.X,(int)pin.Y);
+        require(destination==distant.Id && !relocate && session.Memory(0).SequenceEqual(realm),"select distant city on map");
+        await click(632,420);
+        await click(253,880);
+        require(page==Page.DispatchReview && transfer is {Gold:1} && transfer.Destination.Id==distant.Id,"review distant cargo");
+        await roundTrip(Page.DispatchReview);
+        await click(255,808);
+        var arrived=City.ReadOpening(Rom,session.Memory(0));
+        require(page==Page.Map && arrived[distant.Id].Gold==distant.Gold+1 && arrived[source.Id].Gold==source.Gold-1 &&
+            session.Memory(0)[0xf05]==realm[0xf05]-1,"send cargo directly for one order");
+        await key(Key.F8);
+        await joy(JoyButton.B);
+        require(page==Page.Dispatch && destination==distant.Id && session.Memory(0).SequenceEqual(realm),"undo distant cargo");
+        await click(744,266);
+        require(relocate && destination==distant.Id,"keep distant destination when switching to officers");
+        var officer=DomesticOrder.Officers(realm,source.Id)[0];
+        await click(205,458);
+        await CaptureForCheck("dispatch-distant");
+        await click(260,880);
+        var settled=session.Memory(0);
+        require(page==Page.Map && settled[0xf05]==realm[0xf05]-1 &&
+            DomesticOrder.Officers(settled,distant.Id).Any(o=>o.Id==officer.Id) &&
+            DomesticOrder.Officers(settled,source.Id).All(o=>o.Id!=officer.Id),"move an officer directly for one order");
     }
 }

@@ -18,6 +18,65 @@ public sealed class TransferTests
         Assert.Equal(new CargoLimit(6560,4932,3),CargoLimit.Between(source,target with {Gold=0,Rice=0,Treasures=0}));
     }
 
+    [Fact]
+    public void DistantFriendlyDispatchUsesOneOrderAndRestoresDrafts()
+    {
+        Cartridge.Prepare(Fixture.Original,Fixture.Rom);
+        var rom=File.ReadAllBytes(Fixture.Rom);
+        const int player=2,source=20,near=16,distant=15;
+        byte[] oldReview;
+        using(var original=new NesSession(Fixture.Dll,Fixture.Rom,captureMedia:false))
+        {
+            var flow=new Opening(original);
+            flow.NewGame(); flow.Select(player); flow.Confirm(); flow.Browse(source);
+            Assert.Throws<InvalidOperationException>(()=>new TransferOrder(original,rom,distant,10,0));
+            using var order=new TransferOrder(original,rom,near,10,0);
+            oldReview=GameSave.Pack(original,new CommandDraft(DraftPage.DispatchReview,Destination:near,Gold:10),order);
+        }
+
+        using var hd=new NesSession(Fixture.Dll,Fixture.Rom,captureMedia:false,allowDistantDispatch:true);
+        using(Assert.IsType<TransferOrder>(GameSave.Load(hd,rom,oldReview).Order)) {}
+        var opening=hd.Memory(0);
+        var cities=City.ReadOpening(rom,opening);
+        Assert.Equal(player,cities[source].Owner);
+        Assert.Equal(player,cities[distant].Owner);
+        Assert.False(City.Adjacent(rom,source,distant));
+        Assert.True(TransferOrder.CanTarget(rom,cities[source],cities[distant],false));
+        Assert.True(TransferOrder.CanTarget(rom,cities[source],cities[distant],true));
+        Assert.Throws<InvalidOperationException>(()=>new TransferOrder(hd,rom,source,10,0));
+        int enemy=Array.FindIndex(cities,c=>c.Owner>=0 && c.Owner!=player);
+        Assert.Throws<InvalidOperationException>(()=>new TransferOrder(hd,rom,enemy,[0]));
+        int neutral=Array.FindIndex(cities,c=>c.Owner<0 && !City.Adjacent(rom,source,c.Id));
+        Assert.Throws<InvalidOperationException>(()=>new TransferOrder(hd,rom,neutral,[0]));
+
+        var before=SaveSlot.Pack(hd);
+        var cargo=new CommandDraft(DraftPage.Dispatch,Destination:distant,Gold:10,Rice:20);
+        Assert.Equal(cargo,GameSave.Load(hd,rom,GameSave.Pack(hd,cargo)).Draft);
+        byte[] review;
+        using(var order=new TransferOrder(hd,rom,distant,cargo.Gold,cargo.Rice))
+            review=GameSave.Pack(hd,cargo with { Page=DraftPage.DispatchReview },order);
+        Assert.Equal(before,SaveSlot.Pack(hd));
+        using(var shipment=Assert.IsType<TransferOrder>(GameSave.Load(hd,rom,review).Order))
+        {
+            var result=shipment.Confirm();
+            Assert.Equal(cities[source].Gold-10,result.Source.Gold);
+            Assert.Equal(cities[source].Rice-20,result.Source.Rice);
+            Assert.Equal(cities[distant].Gold+10,result.Destination.Gold);
+            Assert.Equal(cities[distant].Rice+20,result.Destination.Rice);
+            Assert.Equal(opening[0xf05]-1,result.OrdersLeft);
+        }
+
+        var officer=DomesticOrder.Officers(opening,source)[0];
+        using var move=new TransferOrder(hd,rom,distant,[0]);
+        if(move.VacatesSource) move.AcceptAbandonment();
+        var moved=move.Confirm();
+        var after=hd.Memory(0);
+        Assert.DoesNotContain(DomesticOrder.Officers(after,source),o=>o.Id==officer.Id);
+        Assert.Contains(DomesticOrder.Officers(after,distant),o=>o.Id==officer.Id && o.Troops==officer.Troops);
+        Assert.Equal(opening[0xf05]-2,moved.OrdersLeft);
+        Assert.Equal(Cartridge.RomHash,Cartridge.Hash(File.ReadAllBytes(Fixture.Rom)));
+    }
+
     [Theory]
     [InlineData(0,2,5,1,38)]
     [InlineData(1,11,10,2,30)]

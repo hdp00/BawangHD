@@ -25,6 +25,7 @@ public sealed unsafe class NesSession : IDisposable
     readonly byte[] cartridge;
     internal ReadOnlySpan<byte> Rom=>cartridge;
     internal byte[] CartridgeData=>cartridge;
+    internal bool AllowsDistantDispatch { get; }
     readonly short[] samples;
     int sampleCount;
     delegate* unmanaged<void> run;
@@ -56,9 +57,10 @@ public sealed unsafe class NesSession : IDisposable
 
     // HD presentation uses its own graphics and music. Only capture tools need
     // a second copy of the cartridge's pixels and sound. Keep retro_run unchanged.
-    public NesSession(string dll, string rom,bool captureMedia)
+    public NesSession(string dll, string rom,bool captureMedia,bool allowDistantDispatch=false)
     {
         this.captureMedia=captureMedia;
+        AllowsDistantDispatch=allowDistantDispatch;
         samples=captureMedia?new short[8192]:[];
         cartridge=File.ReadAllBytes(rom);
         Cartridge.Verify(cartridge);
@@ -83,16 +85,40 @@ public sealed unsafe class NesSession : IDisposable
             run = (delegate* unmanaged<void>)Symbol("run");
             ((delegate* unmanaged<void>)Symbol("init"))();
             initialized = true;
-            path = Marshal.StringToCoTaskMemUTF8(Path.GetFullPath(rom));
-            GameInfo info = new() { Path = path };
-            loaded = ((delegate* unmanaged<GameInfo*,byte>)Symbol("load_game"))(&info) != 0;
-            if (!loaded) throw new InvalidDataException("FCEUmm 无法加载 ROM。");
+            LoadCartridge(rom);
             AvInfo av;
             ((delegate* unmanaged<AvInfo*, void>)Symbol("get_system_av_info"))(&av);
             Fps = av.Fps;
             SampleRate = av.Rate;
         }
         catch { Dispose(); throw; }
+    }
+
+    void LoadCartridge(string rom)
+    {
+        DirectoryInfo? temporary=null;
+        try
+        {
+            if(AllowsDistantDispatch)
+            {
+                // FCEUmm requires a full path and loads the image synchronously.
+                temporary=Directory.CreateTempSubdirectory("BawangHD-");
+                rom=Path.Combine(temporary.FullName,"game.nes");
+                File.WriteAllBytes(rom,Cartridge.WithDistantDispatch(cartridge));
+            }
+            path=Marshal.StringToCoTaskMemUTF8(Path.GetFullPath(rom));
+            GameInfo info=new() { Path=path };
+            loaded=((delegate* unmanaged<GameInfo*,byte>)Symbol("load_game"))(&info)!=0;
+            if(!loaded) throw new InvalidDataException("FCEUmm 无法加载 ROM。");
+        }
+        finally
+        {
+            if(temporary!=null)
+            {
+                File.Delete(rom);
+                temporary.Delete();
+            }
+        }
     }
 
     [UnmanagedCallersOnly]

@@ -53,7 +53,7 @@ public sealed record CommandDraft(DraftPage Page, Investment Investment=Investme
         _=>null
     };
 
-    internal void Validate(City[] cities,PlayContext context,ReadOnlySpan<byte> rom,byte[] ram)
+    internal void Validate(City[] cities,PlayContext context,ReadOnlySpan<byte> rom,byte[] ram,bool allowDistantDispatch=false)
     {
         if (context.Scene!=PlayScene.Map || !Enum.IsDefined(Page) || !Enum.IsDefined(Investment))
             throw new InvalidDataException("未识别的指令存档。");
@@ -111,8 +111,8 @@ public sealed record CommandDraft(DraftPage Page, Investment Investment=Investme
             DraftPage.Search=>Investment==Investment.Search && Officer>=0 && Officer<city.Officers &&
                 First==Officer/5*5,
             DraftPage.Military or DraftPage.Allocate=>Hundreds is >=0 and <=100,
-            DraftPage.Dispatch or DraftPage.DispatchReview or DraftPage.Abandon=>target && City.Adjacent(rom,city.Id,Destination) &&
-                (cities[Destination].Owner==city.Owner || Relocate && cities[Destination].Owner<0) &&
+            DraftPage.Dispatch or DraftPage.DispatchReview or DraftPage.Abandon=>target &&
+                TransferOrder.CanTarget(rom,city,cities[Destination],Relocate,allowDistantDispatch) &&
                 (Page!=DraftPage.Abandon || Relocate && Mask!=0 && Rows.Length==city.Officers) &&
                 (Page!=DraftPage.DispatchReview || (Relocate ? Mask!=0 : Gold+Rice+Treasures>0)),
             DraftPage.Market or DraftPage.MarketReview=>this==new CommandDraft(Page,Focus:Focus,Sell:Sell,Quantity:Quantity)
@@ -453,7 +453,7 @@ public static class GameSave
     {
         if(draft==null || order!=null) return;
         var ram=s.Memory(0);
-        draft.Validate(City.ReadOpening(s.Rom,ram),s.Context,s.Rom,ram);
+        draft.Validate(City.ReadOpening(s.Rom,ram),s.Context,s.Rom,ram,s.AllowsDistantDispatch);
     }
 
     // Keep a failed replay from displacing a known good backup across restarts.
@@ -540,7 +540,7 @@ public static class GameSave
             SaveSlot.Load(s,previous>0 ? data.Slice(size,previous) : current);
             var context=s.Context;
             var initialRam=s.Memory(0);
-            draft.Validate(City.ReadOpening(rom,initialRam),context,rom,initialRam);
+            draft.Validate(City.ReadOpening(rom,initialRam),context,rom,initialRam,s.AllowsDistantDispatch);
             var order=draft.Prepare(s,rom);
             if(order is TransferOrder { AwaitingAbandonment:true } move && draft.Page==DraftPage.DispatchReview)
                 move.AcceptAbandonment();

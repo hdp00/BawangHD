@@ -138,7 +138,7 @@ public partial class Main
         else if(page==Page.Dispatch)
         {
             TextAt("选择目的地",x,721,32,ivory,true);
-            TextAt(relocate?"本军城池与空城":"仅限本军城池",x+473,728,24,muted);
+            TextAt(relocate?"本军城池及相邻空城":"仅限本军城池",x+473,728,24,muted);
         }
         else if(page is Page.SchemeTarget or Page.SchemeAgent or Page.SchemeReview)
         {

@@ -18,6 +18,11 @@ public readonly record struct CargoLimit(int Gold,int Rice,int Treasures)
 /// <summary>Two city commands with different map cursors. Stop at the original confirmation.</summary>
 public sealed class TransferOrder : CityOrder
 {
+    public static bool CanTarget(ReadOnlySpan<byte> rom,City source,City target,bool relocate,bool allowDistantDispatch=true)=>
+        source.Owner>=0 && source.Id!=target.Id && (target.Owner==source.Owner
+            ? allowDistantDispatch || City.Adjacent(rom,source.Id,target.Id)
+            : relocate && target.Owner<0 && City.Adjacent(rom,source.Id,target.Id));
+
     public City Destination { get; }
     public int Gold { get; }
     public int Rice { get; }
@@ -41,9 +46,8 @@ public sealed class TransferOrder : CityOrder
             var start=session.Memory(0);
             if (city is <0 or >=30) throw new ArgumentOutOfRangeException(nameof(city));
             Destination=City.ReadOpening(rom,start)[city];
-            if (!City.Adjacent(rom,before.Id,city) ||
-                Destination.Owner!=before.Owner && !(rows.Length>0 && Destination.Owner<0))
-                throw new InvalidOperationException(rows.Length==0?"运输只能选择相邻本军城池。":"请选择相邻的本军城池或空城。");
+            if (!CanTarget(rom,before,Destination,rows.Length>0,session.AllowsDistantDispatch))
+                throw new InvalidOperationException(rows.Length==0?"运输只能选择其他本军城池。":"请选择其他本军城池或相邻空城。");
             Gold=gold;
             Rice=rice;
             Treasures=treasures;
@@ -118,7 +122,7 @@ public sealed class TransferOrder : CityOrder
     {
         var m=session.Memory();
         if (m[0x470]!=before.Id || m[0x471]!=Destination.Id)
-            throw new InvalidOperationException("此路线当前不可用，请改选本军相邻城池。");
+            throw new InvalidOperationException("此路线当前不可用，请改选目的地。");
     }
 
     public TransferReceipt Confirm()
