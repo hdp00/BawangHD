@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>霸王的大陆 HD · 操作面板提案 · 第三版</title>
+<style>
+:root{color-scheme:dark;--gold:#efca81;--ink:#102925;--panel:#10252a;--ink-deep:#09181d;--raised:#1d383b;--bright:#fbf2da;--muted:#bdcec7;--jade:#8fdfc1;--selected:#176052;--red:#99392b;--risk:#ffb19b;--edge:#e6c07d66;--font:"Microsoft YaHei","Noto Sans SC",sans-serif;--title:"Noto Serif SC","SimSun",serif;--kai:KaiTi,STKaiti,serif;--line:1px solid #edcf902f}
+*{box-sizing:border-box}
+body{margin:0;background:#090f10;color:#fff6df;font:17px var(--font);font-variant-numeric:tabular-nums}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0;transition:background-color .12s,color .12s;white-space:nowrap}
+button:disabled{opacity:.53;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid #fff4bb;outline-offset:1px;box-shadow:0 0 0 5px #1e5248;z-index:12;position:relative}
+button:active:not(:disabled){filter:brightness(.91)}
+p,h1,h2,h3{margin:0}h1,h2,h3{font-family:var(--title);font-weight:700}
+b,strong{font-weight:600}em,i{font-style:normal}
+.gold{color:var(--gold)}.muted{color:var(--muted)}.space{flex:1}
+.flex,.between,.pair,.top,.foot,.action,.primary,.negative,.brand,.officer,.row,.cmd{display:flex;align-items:center}
+.between{justify-content:space-between}.pair{gap:14px}.flex{gap:8px}.center{text-align:center}
+#gallery{min-height:100dvh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;padding:8px 12px}
+#rail,#notes{width:min(100%,var(--w,1280px));display:flex;align-items:center;gap:14px;font-size:14px;color:var(--muted)}
+#rail{height:40px;white-space:nowrap}#rail strong{color:var(--gold);font:600 17px var(--title);letter-spacing:2px;padding-right:8px}
+nav{display:flex;align-items:center;gap:3px;overflow:auto;scrollbar-width:none}
+#rail button{padding:8px 11px;border-bottom:2px solid transparent}
+#rail button:hover,#rail .selected{color:#ffe2a9;background:#ffffff0d;border-bottom-color:var(--gold)}
+#rail .compare,#rail #expand{border:1px solid #81979066;border-radius:4px;padding:7px 12px}
+#rail .compare.selected{color:var(--gold);border-color:var(--gold)}
+#notes{min-height:28px;font-size:14px}#notes b{color:#e7c281}#notes span:last-child{margin-left:auto;color:#a1b1ae;white-space:nowrap}
+#frame{overflow:hidden;position:relative;width:var(--w);height:var(--h);box-shadow:0 12px 48px #0006}
+#stage{position:absolute;transform:scale(var(--s,1));transform-origin:left top;width:1280px;height:720px;overflow:hidden;isolation:isolate;background:var(--ink)}
+.full #rail,.full #notes{display:none}.full #gallery{padding:0}
+#return{display:none;position:fixed;top:0;right:0;background:#070c0de6;padding:12px 18px;font-size:14px;opacity:0}
+.full #return{display:block;left:50%;right:auto;transform:translateX(-50%);height:24px;font-size:13px;padding:1px 12px}.full #return:hover,.full #return:focus-visible{opacity:1}
+@media(max-width:1000px){#rail strong,#notes span:last-child{display:none}#rail,#notes{gap:6px}#rail button{padding-inline:8px}}
+@media(max-width:680px){#gallery{justify-content:flex-start;padding:8px 4px}#rail{flex-wrap:wrap;height:auto}nav{width:100%;flex:none}#notes{display:block;line-height:1.75}#notes b{display:block}#rail #expand{margin-left:auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* The 1280 by 720 review surface uses the project's 16:9 composition. */
+.screen{height:100%;display:flex;flex-direction:column;background:linear-gradient(118deg,#102925f5,#0a2021eb 52%,#09181cef),url("../src/BawangHD.Game/art/title.png") center/cover}
+.top{height:76px;padding:0 26px;gap:25px;border-bottom:1px solid #c6a765;background:linear-gradient(110deg,#173632e8,#0b211ff2 50%,#142d2df5);z-index:2;box-shadow:0 3px 12px #0004}
+.brand{gap:16px;min-width:270px}.brand h2{font-size:27px;letter-spacing:3px}.brand .muted{font-size:16px}
+.seal{background:var(--red);box-shadow:inset 0 0 0 2px #872f23,inset 0 0 0 3px #f5d3a2;border-radius:3px;display:inline-grid;place-items:center;color:#ffe2b1;min-width:34px;height:36px;font:24px var(--kai);transform:rotate(-3deg)}
+.rule{height:29px;width:1px;background:#ddce9e52}
+.date{font-size:19px;letter-spacing:1.2px}.qty{font:600 24px "Segoe UI",sans-serif;margin:0 3px}.top .qty{color:var(--gold)}
+.order{display:flex;align-items:center;gap:7px;font-size:17px}
+.order i{background:linear-gradient(to right,#ab7234,#ffe3a4 38%,#eec178 69%,#b17a3b);width:14px;height:24px;border:1px solid #f4ce83;position:relative;transform:skew(-8deg)}
+.order i:before{position:absolute;content:"";width:16px;height:5px;background:#a84333;top:8px;left:-2px}
+.menu,.quiet{border:1px solid #cedbb24a;padding:11px 20px;background:#ebffed07;border-radius:3px;color:#efe6ce;min-height:44px}
+.menu:before{content:"";display:inline-block;width:16px;height:9px;border-top:2px solid var(--gold);border-bottom:2px solid var(--gold);background:linear-gradient(var(--gold),var(--gold)) center/100% 2px no-repeat;margin-right:11px}
+.menu:hover,.quiet:hover,.action:hover,.cmd:hover{background-color:#f8d69020;color:#ffe0a3}
+.core{height:524px;display:flex;position:relative}.left{flex:1;position:relative;overflow:hidden}
+.panel{position:relative;isolation:isolate;color:var(--bright);background:linear-gradient(158deg,#19383a 0%,var(--panel) 41%,var(--ink-deep) 100%);border-left:3px double #b89760;box-shadow:-8px 0 22px #030e1390,inset 1px 0 #ffe1a71a}
+.panel:before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(105deg,#7ebcab09,transparent 45%),repeating-linear-gradient(90deg,#7ebcab04 0px,transparent 2px,transparent 5px)}
+.panel:after{content:"";position:absolute;inset:0;z-index:-1;background:url("../src/BawangHD.Game/art/terrain.png") left top/175% auto;opacity:.125;filter:grayscale(1) contrast(1.25);mix-blend-mode:luminosity;mask-image:linear-gradient(0deg,black,transparent 37%);pointer-events:none}
+.panel h2,.panel .sline b,.modal h1{color:#ffe1a6}.panel .gold,.jade{color:var(--jade)}.warn{color:var(--risk)}
+.foot{height:120px;position:relative;gap:14px;padding:0 28px;background:linear-gradient(to bottom,#1b3935,#0c2122 80%);border-top:2px solid #b59458;box-shadow:0 -4px 10px #0002}
+.foot:before{position:absolute;content:"";top:4px;left:0;right:0;border-top:var(--line)}
+.foot p{color:var(--muted);font-size:17px;line-height:1.65}
+.foot h3{color:var(--gold);font-size:21px;margin-bottom:5px;letter-spacing:1px}
+.primary,.negative,.action{min-width:140px;height:58px;justify-content:center;gap:10px;font-size:19px;padding:0 23px;letter-spacing:1px;font-weight:600;border:1px solid #bbc7b35c;border-radius:3px;background:#ffffff06}
+.primary,.negative{min-width:206px;color:#fff0bf;background:linear-gradient(170deg,#236052,#133e38);border:1px solid #e0bb76;box-shadow:inset 0 0 0 3px #113b33,inset 0 0 0 4px #b8c89652,0 3px 9px #03100d66}
+.primary:not(:disabled):hover,.negative:not(:disabled):hover{filter:brightness(1.17)}
+.negative{background:#913b2e;border-color:#f5a18d;box-shadow:inset 0 0 0 3px #913b2e,inset 0 0 0 4px #c97b69;color:#fff1d5}
+.face{display:inline-block;position:relative;vertical-align:middle;width:var(--d);height:var(--d);flex-shrink:0;box-shadow:0 0 0 1px #cba15e,0 2px 6px #0003;overflow:hidden;border-radius:2px;background:#684a2f}
+.face i{position:absolute;inset:-2%;background-position:var(--x) var(--y);background-size:var(--scale) var(--scale);background-image:var(--sheet)}
+.icon{display:inline-block;flex-shrink:0;background:var(--path) center/contain no-repeat;mix-blend-mode:screen;filter:sepia(1) saturate(2.6) brightness(.87);width:var(--size,32px);height:var(--size,32px)}
+/* City banners and the permanent command band. */
+.map{width:930px;position:relative;isolation:isolate;background:#434931;overflow:hidden}
+.map:before{content:"";position:absolute;inset:0;z-index:-2;background:url("../src/BawangHD.Game/art/terrain.png") center/100% 100%;filter:saturate(.76) brightness(1.05)}
+.map:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 55px #20160691,inset 0 0 0 3px #ffe7a644;pointer-events:none}
+.mapname{position:absolute;left:22px;top:18px;color:#fce5b6;background:#102420e8;font:26px var(--kai);letter-spacing:3px;padding:9px 19px;border-left:3px solid #dbb66f;box-shadow:0 2px 8px #0003}
+.pin{position:absolute;transform:translate(-50%,-50%);display:inline-flex;align-items:center;justify-content:center;min-height:42px;min-width:40px;color:#fff4d4;text-shadow:0 2px 3px #00150f;filter:drop-shadow(1px 3px 2px #241a138a)}
+.pin:focus-visible{position:absolute}.pin em{padding:5px 9px 6px 7px;background:linear-gradient(100deg,#162822,#152524e8);border:1px solid #e3cb92;letter-spacing:1px;line-height:20px;font-size:17px;font-weight:600;box-shadow:0 0 0 2px #2423199c}
+.pin i{display:grid;place-items:center;background:var(--owner);font:19px var(--kai);height:39px;min-width:27px;border:1px solid #f4d99a;border-right:0;clip-path:polygon(0 0,100% 0,100% 100%,50% 87%,0 100%);padding-bottom:3px;box-shadow:inset 0 0 0 2px #0002}
+.pin i.long{font-size:16px}
+.pin.sel{z-index:2;filter:drop-shadow(0 1px 3px #2c1f0c)}
+.pin.sel em,.pin:hover em{background:linear-gradient(#295d4d,#102c25);font-size:19px;color:#ffdf94;border-color:#fff0b3}
+.pin.sel:before{content:"";position:absolute;border:2px solid #ffe294;inset:-5px;outline:1px solid #885f27;box-shadow:0 0 0 5px #35260761,0 0 25px 5px #ffdb68}
+.pin.sel:after{content:"";position:absolute;left:calc(50% - 8px);bottom:-16px;border:8px solid transparent;border-top-color:#fff1ba;border-bottom:0}
+.map .vacant{width:14px;height:14px;background:#463d2e;transform:rotate(45deg);border:2px solid #e3c98c;position:absolute;box-shadow:0 0 0 1px #3a281d}
+.city{width:350px}
+.cityHead{height:126px;display:flex;justify-content:space-between;align-items:center;padding:0 23px;color:#fff0c8;background:linear-gradient(90deg,#0e2623f5 4%,#0d2321b0 42%,#17231f38),url("../src/BawangHD.Game/art/title.png") 66% 34%/200%;border-bottom:3px double #bd9654}
+.cityHead h1{font-size:42px;letter-spacing:7px}.cityHead p{font-size:16px;margin-top:6px;color:#ffe5b4}.cityHead .face{box-shadow:0 0 0 2px #142321,0 0 0 3px #e0c384,0 6px 10px #0006}
+.profile{padding:8px 21px}.group{font:700 18px var(--title);letter-spacing:2px;display:flex;align-items:center;gap:11px;margin:10px 0 4px;color:var(--gold)}
+.group:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#efca8185,transparent)}.group:before{content:"";width:6px;height:6px;transform:rotate(45deg);background:#d7ae63}
+.triplet{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.dat{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;font-size:16px;color:var(--muted);height:67px;position:relative;border-radius:3px}
+.dat .qty{font-size:23px;color:var(--bright);line-height:1.25}
+.dat:not(:first-child):before{content:"";height:60%;width:1px;position:absolute;left:-1px;background:linear-gradient(transparent,#d0c99e55 20% 80%,transparent)}
+button.dat:hover,.panel button.sline:hover{background:#2a4947;color:#ffebbd}button.dat span:first-child:after{content:"›";padding-left:5px;color:var(--gold)}
+.meters{display:flex;gap:22px;margin:14px 0 17px;font-size:16px}.meters>div{flex:1}
+.meter{height:5px;width:100%;background:#071518;box-shadow:0 0 0 1px #acd4c228;margin-top:8px}.meter i{display:block;background:var(--jade);height:100%}
+.cmd{height:90px;flex:1;gap:9px;flex-direction:column;justify-content:center;font-size:19px;letter-spacing:2px;position:relative;border-radius:3px}
+.cmd+.cmd:before{content:"";position:absolute;left:0;height:54px;width:1px;background:#ffe1ac25}
+.cmd:hover{box-shadow:inset 0 -3px var(--gold)}
+.cmd:hover i{filter:sepia(1) saturate(2.4)}.cmds{gap:0;padding:0 25px 0 16px}
+.cmds .turn{margin-left:32px;border-left:var(--line);padding-left:32px}
+.turn .action{border:1px solid #c6aa74;color:#ffe1a4;min-width:205px;background:#2b4037}
+.turn .action:hover{background:#43513d}
+
+/* Comparisons share the same dark panel, footer and primary action. */
+.work{padding:29px 38px 20px;flex:1}
+.work h1{font-size:32px;letter-spacing:2px}.work h2{font-size:23px}
+.work .gold{font-size:18px}
+.tabs{display:flex;border-bottom:var(--line);margin:17px 0 18px}
+.tabs button{color:var(--muted);font-size:18px;padding:14px 17px;border-bottom:3px solid transparent;flex:1}
+.tabs .on,.tabs button:hover{color:#ffdf9c;background:#e7c78912;border-color:#efca81}
+.row{width:100%;min-height:76px;padding:0 18px;gap:12px;text-align:left;border-bottom:1px solid #cddcb320}
+.row.officer{font-size:19px;background:#efdfb807}
+.row.selected{box-shadow:inset 4px 0 var(--gold);background:linear-gradient(90deg,#216550,#184138);color:#fff4da}
+.officer:hover{background-color:#ffffff14;box-shadow:inset 3px 0 #ffe1a3}
+.row span:not(.face){width:102px}.row .person{display:flex;align-items:center;gap:19px;width:190px}
+.row .cost{margin-left:auto;width:115px;text-align:right}
+.row .stat{display:inline-block;font-size:20px}
+.stat u{display:block;height:4px;background:#e4f9d41a;width:74px;margin-top:5px}
+.stat i{display:block;height:100%;background:#93c4ba}
+.labels{color:var(--muted);min-height:40px;font-size:16px}
+.work .info{line-height:1.8;font-size:16px;color:var(--muted);margin-top:17px}
+.sheet{width:400px;padding:24px 29px}.sheet h2{font-size:24px;letter-spacing:2px}
+.panel .sep{border-top:1px solid var(--edge);margin:14px 0}
+.identity{display:flex;align-items:center;gap:24px;margin:21px 0 12px}.identity h1{font-size:34px;letter-spacing:3px}.identity p{color:var(--muted);font-size:17px;line-height:1.8}
+.sline{width:100%;display:flex;align-items:center;justify-content:space-between;padding:11px 0;gap:10px;font-size:18px}
+.sline b{font-size:21px}.sline .gold{font-size:23px}
+.note{background:#081b1fd9;border-left:3px solid #d6ad6d;padding:11px 13px;line-height:1.55;font-size:16px;margin-top:11px;color:#d9e6db;white-space:normal}
+.note.risk{color:var(--risk);background:#3d2424;border-color:#e78469}
+/* Expedition. The whole portrait is the toggle. The lower edge assigns leadership. */
+.mustering{flex:1;padding:24px 32px 0;position:relative}
+.mustering h1{font-size:31px;letter-spacing:3px}.mustering h1 small{font:21px var(--font);color:var(--gold);margin:0 18px}
+.mustering h1 small:before{content:"";display:inline-block;width:47px;height:1px;vertical-align:middle;background:var(--gold);margin-right:-9px}
+.muster{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:20px}
+.placard{background:#0b1e20;border:1px solid #6b817b;position:relative;box-shadow:0 7px 14px #05100e85}
+.placard:after{content:"";position:absolute;inset:4px;border:1px solid #fff3bd26;pointer-events:none}
+.placard.in{border-color:#77bfad;box-shadow:0 0 0 1px #398771,0 8px 14px #05100e80}
+.placard.leader{border-color:#f5cd7f;box-shadow:0 0 0 1px #cca260,0 6px 16px #100c05a6}
+.placard.leader:after{border-color:#efca8166}
+.pickman{width:100%;position:relative;display:block;text-align:left}
+.painting{display:block;height:228px;position:relative;overflow:hidden;isolation:isolate}
+.painting .face{display:block;position:absolute;left:0;bottom:-8px;width:100%;height:0;padding-bottom:100%;box-shadow:none;filter:saturate(.68) brightness(.84)}
+.in .face,.pickman:hover .face,.pickman:focus-visible .face{filter:none}
+.painting:after{position:absolute;content:"";inset:0;background:linear-gradient(0deg,#091a1c 0%,#081718c9 11%,transparent 44%),linear-gradient(90deg,#13292038,transparent 40%);z-index:1}
+.pickman:hover .painting:after{box-shadow:inset 0 0 26px #efca8155}
+.pennon{position:absolute;top:-1px;left:15px;background:linear-gradient(90deg,#223230,#35433f 47%,#213330);color:#dfebdf;clip-path:polygon(0 0,100% 0,100% 100%,50% 86%,0 100%);width:41px;height:89px;writing-mode:vertical-rl;font:700 19px var(--title);letter-spacing:5px;padding:13px 7px 0 0;z-index:2;border-inline-start:3px solid #bdc6b7}
+.pennon:after{position:absolute;content:"";inset:0 4px;border-inline-start:1px solid #ffe6ae66;border-block:1px solid #ffe6ae66}
+.in .pennon{background:linear-gradient(90deg,#0e4e44,#186751,#0c463b);border-color:#90d7bc;color:#eaffee}
+.leader .pennon{background:linear-gradient(90deg,#76251a,#ae4129,#742719);border-color:#ffe3a7;color:#ffe3a7}
+.manName{position:absolute;left:18px;bottom:9px;display:flex;align-items:center;gap:11px;font:700 29px var(--title);color:var(--bright);z-index:2;letter-spacing:3px;text-shadow:0 2px 4px #030b0b}
+.leader .manName{color:#ffde94}
+.manName small{font:16px var(--font);border:1px solid #c8aa73;color:#f7d290;padding:1px 4px;letter-spacing:1px;background:#152421c9}
+.recruitStats{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:7px;padding:7px 16px 12px;line-height:1.45;color:#b5c8bd;font-size:16px}
+.in .recruitStats{background:linear-gradient(#091a1c,#10312e)}
+.recruitStats b{font:600 23px "Segoe UI",sans-serif;color:var(--bright);display:block}
+.recruitStats span+span{border-left:1px solid #e4d99a2b;padding-left:15px}
+.recruitStats span:first-child b{color:var(--gold)}
+.commander{width:calc(100% - 16px);margin:0 8px 8px;min-height:44px;border-top:var(--line);color:#d6e3d7;letter-spacing:2px;font-weight:600;background:#93b9a009}
+.commander:hover:not(:disabled){background:#274d45;color:var(--gold)}
+.commander[aria-pressed=true]{color:var(--gold);border-top-color:#dfb6708c;background:linear-gradient(90deg,transparent,#80632f54,transparent)}
+.commander[aria-pressed=true]:before,.commander[aria-pressed=true]:after{display:inline-block;content:"";background:var(--gold);width:7px;height:7px;margin:0 15px;transform:rotate(45deg);vertical-align:middle}
+.mustering .tip{font-size:16px;color:var(--muted);margin-top:17px}
+.convoy{width:434px;padding:23px 25px}
+.convoy .sline{padding:10px 0}.convoy h2{font-size:23px}.convoy .sline span{color:var(--muted)}
+.convoy .detailLine{font-size:16px;color:var(--muted);margin:0 0 11px}
+.convoy .sep{margin:14px 0 15px}
+.cargo{margin-top:12px}.cargo .between{height:30px}.cargo output{font:600 23px "Segoe UI",sans-serif;color:var(--gold)}
+.cargo .flex{margin-top:5px;gap:8px}
+.cargo .amount{font-size:16px;color:var(--muted)}
+.cargo input{width:150px;flex:1;accent-color:var(--gold);cursor:pointer;min-width:0}
+.cargo button{width:42px;height:41px;border:1px solid #a9cfc349;background:#0e2527;font-size:21px}
+.cargo button:hover{background:#284d47;color:var(--gold)}.cargo .half{width:57px;font-size:16px}
+.convoy .note{margin-top:15px;padding:8px 11px}
+.still{position:relative;overflow:hidden;isolation:isolate;background:#233c35 url("../src/BawangHD.Game/art/terrain.png") center/cover}
+.still img{display:block;position:absolute;max-width:none;pointer-events:none}
+.field{height:524px;width:884px}.field img{width:136.63%;left:-2.35%;top:-14.23%}
+.fieldlabel{position:absolute;left:20px;top:20px;font-size:18px;padding:9px 15px;background:#0c2829ed;border-left:4px solid var(--gold);color:#ffe2ac}
+.mark{padding:9px 16px;background:#102622f7;border:1px solid #f1d288;color:#ffe6ac;position:absolute;box-shadow:0 4px 9px #18221870;font-size:18px;transform:translateX(-50%);pointer-events:none}
+.mark:after{content:"";border:9px solid transparent;position:absolute;top:calc(50% - 9px);right:-18px;border-left-color:#f2d396}.mark{transform:translate(-100%,-50%)}
+.ring{width:42px;height:42px;border:3px double #fff8c2;outline:2px solid #60391d;position:absolute;transform:translate(-50%,-50%);box-shadow:0 0 12px 4px #ffd3608f}
+.ring:hover{background:#ffe29244}.field .ring:focus-visible{position:absolute}
+.fieldCard{width:396px}.fieldCard h1{font-size:32px}.fieldCard .identity{margin-top:15px}
+.fieldCard .sline{padding:10px 0}.fieldCard .sep{margin:12px 0}
+.fieldCard .delta{font:600 31px "Segoe UI",sans-serif}
+.light{color:#94d6e8}.warm{color:#ffac92}
+.versus{display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:18px}
+.versus .pair{gap:15px}.vs{padding:0 20px;color:#c5a05e;font:27px var(--kai)}
+/* Full-width engagement. Only the command strip changes during playback. */
+.combat{background:#0a191b;--team:#96dcfa;--unit:#24639c;--enemy:#ffac93;position:relative}
+.warhead{height:72px;flex:none;display:grid;grid-template-columns:1fr 245px 1fr;align-items:center;border-bottom:1px solid #c29b5b;background:linear-gradient(96deg,#113b4c,#0b1f22 41%,#0c1b1e 59%,#4c2725);z-index:2;box-shadow:0 4px 15px #22120475}
+.warhead .nameplate{padding:0 22px;display:flex;align-items:center;gap:16px;color:var(--team)}
+.warhead .opponent{flex-direction:row-reverse;color:var(--enemy)}.opponent .statline{flex-direction:row-reverse}
+.statline{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:16px;line-height:1.3}
+.statline h2{font-size:22px;color:var(--bright);letter-spacing:2px}.statline b{font-weight:600;font-size:18px}
+.warhead .meter{margin-top:7px;height:6px;background:#030c10b3}
+.warhead .meter i{background:currentColor}.opponent .meter i{margin-left:auto}
+.warhead h1{font-size:22px;letter-spacing:4px;color:#ffe2a0}
+.warhead .center p{font-size:16px;color:var(--muted);padding-top:3px}
+.warhead .center{border-inline:var(--line)}
+.warland{position:relative;flex:1;overflow:hidden;background:#786039;isolation:isolate}
+.warland:before{content:"";position:absolute;inset:0;background:url("../src/BawangHD.Game/art/gate.png") right center/200% 110% no-repeat;filter:contrast(.90) brightness(.9) saturate(.85);z-index:-2}
+.warland:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 33%,#44311625 72%,#30210799),linear-gradient(0deg,#22160563,transparent 10% 88%,#271b0b38);pointer-events:none;z-index:-1}
+.bandman{position:absolute;pointer-events:none;will-change:transform;transform-origin:0 0}
+.bandman .figure{position:absolute;bottom:0;left:0;transform:translateX(-50%) scaleX(var(--face));filter:drop-shadow(1px 3px 2px #24140699)}
+.bandman:before{content:"";position:absolute;width:66px;height:15px;bottom:-5px;left:-33px;background:radial-gradient(ellipse,#1f120bb3 22%,#24181070 61%,transparent 72%);border-bottom:2px solid var(--team);border-radius:50%}
+.bandman.chief:before{width:114px;left:-57px;height:23px;bottom:-10px;border:2px solid #ffe293;background:#46230045;box-shadow:0 0 8px #ffd57487}
+.bandman.red{--team:#ffaf94;--unit:#862f23}
+.bandman.red .figure{filter:url(#scarlet) drop-shadow(1px 3px 2px #24140699)}
+.ranksize{position:absolute;left:var(--label);bottom:48px;font:600 16px/18px 'Segoe UI',sans-serif;color:#fff6dc;background:var(--unit);border:1px solid var(--team);text-align:center;padding:0 4px;box-shadow:1px 2px 4px #10090055;white-space:nowrap}
+.chief .ranksize{left:0;transform:translateX(-50%);bottom:119px;line-height:27px;font:600 17px var(--font);padding:3px 14px;letter-spacing:1px;color:#fff2cb;border:1px solid #fce09b;box-shadow:0 0 0 2px #381e1177}
+.chief .ranksize:after{content:"";position:absolute;bottom:-7px;left:calc(50% - 6px);border:6px solid transparent;border-top-color:#ffe110;border-bottom:0}
+.bandman.red:not(.chief) .ranksize{right:var(--label);left:auto}
+.warland canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:45}
+.commandDeck{height:108px;flex:none;display:flex;gap:16px;align-items:center;padding:6px 20px;background:linear-gradient(#17322e,#0b1c20);border-top:2px solid #c8a468}
+.commandDeck .actions{display:grid;flex:1;gap:6px;grid-template-columns:repeat(5,1fr)}
+.commandDeck button{height:44px;min-height:0}
+.commandDeck .division,.commandDeck .directive{display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid #87a29957;background:#0a2022;color:#dcdfd4;font-size:17px;border-radius:3px}
+.commandDeck .division{background:#122c2c;border:0;gap:8px}
+.division b{font-size:16px;color:#edd3a3;font-weight:400}.division[aria-pressed=true]{background:linear-gradient(#32564a,#1d4842);box-shadow:inset 0 -3px var(--gold);color:#ffe3ac}
+.commandDeck .directive{font-size:18px;letter-spacing:2px}
+.directive[aria-pressed=true]{border-color:#77d0b2;color:#bcffda;background:#175246}.directive[aria-pressed=true]:before{content:"✓"}
+.commandDeck .actions button:hover{background:#34605a;color:#fff4d9}
+.commandDeck .control{display:flex;flex-direction:column;gap:6px;width:183px}
+.commandDeck .control button{min-width:0;width:100%}
+.commandDeck .arts{color:var(--gold);font-size:16px;letter-spacing:0}
+.live .ranksize{display:none}.combat.live .commandDeck{height:64px;gap:12px}.live .commandDeck .action{min-width:108px;padding:0 13px;font-size:17px}
+.live .commandDeck .primary{min-width:154px;font-size:17px}.live .commandDeck .menu{padding:8px 18px}
+.playline{position:absolute;left:0;bottom:62px;height:3px;width:100%;background:var(--gold);z-index:5;transform-origin:left;transform:scaleX(0)}
+.pin:focus-visible{outline-color:#ffe499}.pin:focus-visible em{outline:2px solid #ffe8a6}
+.duel{--team:#8cd5ff;--enemy:#ff987c;background:#111629}
+.duel .warhead{height:78px;border-bottom:3px solid #dcaa5e;background:linear-gradient(90deg,#172c54,#131729 45% 55%,#52282e);box-shadow:inset 0 -3px #090d1d,0 3px #402837}
+.duel .warhead h1{font:800 25px/34px var(--title);letter-spacing:6px;color:#ffda85;text-shadow:2px 2px #771e23}
+.duel .statline h2{font:800 26px var(--title);text-shadow:2px 2px #030822}
+.duel .statline b{font-family:var(--font);font-size:17px}.duel .statline b span{font:800 24px Consolas,monospace;color:#fff5cd}
+.duel .meter{position:relative;height:12px;margin-top:8px;box-shadow:0 0 0 2px #050816,0 0 0 3px #7481a3;background:#181a28}
+.duel .meter:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(5% - 2px),#060b26 0 5%)}
+.duel .meter i{background:linear-gradient(#ebfcff 20%,#54b7ff 20% 75%,#2567de 75%)}
+.duel .opponent .meter i{margin-left:auto;background:linear-gradient(#ffe3a5 20%,#fa7b51 20% 75%,#da3e34 75%)}
+.panorama{height:528px;position:relative;overflow:hidden;background:#252c49;isolation:isolate}
+.panorama img,.panorama canvas{position:absolute;image-rendering:pixelated;pointer-events:none}
+.panorama img{width:1285px;left:-2px;top:-3px}
+.panorama canvas{inset:0;width:100%;height:100%}
+.damage{color:#fff4a4;font:900 49px/1 Consolas,monospace;position:absolute;top:75px;right:15%;text-shadow:3px 3px #52151e,-2px -2px #351530,2px -2px #351530,-2px 2px #351530,4px 6px #351530}
+.damage.self{left:15%;right:auto;color:#ffab8c}
+.duelDeck{height:114px;background:#12182c;border-top:3px solid #ebb974;box-shadow:inset 0 3px #381c21;position:relative;padding:13px 22px 9px;display:flex;flex-direction:column;justify-content:space-between}
+.duelDeck .flex{gap:12px}
+.duelDeck .menu,.duelDeck .move{min-width:126px;min-height:52px;border:2px solid #677597;background:#1c2a47;box-shadow:inset 0 0 0 3px #121729,inset 0 -6px #182037;border-radius:0;padding:0 18px;font-size:20px;font-weight:600;letter-spacing:3px}
+.duelDeck .move{flex:1;position:relative}
+.duelDeck .threat{color:#ffb698;background:#3b232d;border-color:#9b5c58;box-shadow:inset 0 0 0 3px #231424,inset 0 -6px #331e2a}
+.duelDeck .move.current,.duelDeck button:hover,.duelDeck button:focus-visible{background:#493521;border-color:#ffd374;color:#ffe59c;box-shadow:inset 0 0 0 3px #281621,inset 0 -6px #32201d}
+.duelDeck .current:before{content:"";position:absolute;top:17px;left:16px;width:12px;height:15px;clip-path:polygon(0 0,33% 0,33% 20%,66% 20%,66% 40%,100% 40%,100% 60%,66% 60%,66% 80%,33% 80%,33% 100%,0 100%);background:#ffcd63}
+.duelDeck .break{margin-left:16px}
+.duelDeck .playline{bottom:auto;top:-3px;background:#fff2ae}
+.duelDeck .recap{font-size:22px;letter-spacing:2px;flex:1;color:#ffe5ab}
+.recap~.move{max-width:195px}
+.duelDeck .between{height:31px;color:#b9c4dc;letter-spacing:1px}
+#moveTip{color:#eee7d3}
+#moveTip:before{content:"◆";color:#f1bc61;padding-right:10px;font-size:14px}
+.report .sheet{position:absolute;right:0;width:416px;height:100%;box-shadow:-11px 3px 24px #1a1c1288}
+.report .map{width:864px}
+.report .cityHead{margin:-24px -29px 16px;padding:0 29px}
+.report .cityHead h1{font-size:34px;letter-spacing:4px}
+.report .sline{padding-block:9px}
+.report .map svg{position:absolute;inset:0;pointer-events:none}
+.reward{padding:16px 0;margin-top:7px;border-top:var(--line)}
+.shade{position:absolute;inset:0;z-index:22;background:#031110bc;backdrop-filter:blur(5px);display:grid;place-items:center}
+.modal{width:590px;padding:34px 38px 32px;border:3px double #c7a264;box-shadow:0 15px 45px #0007}
+.modal h1{font-size:32px;letter-spacing:2px;margin-bottom:12px}.modal p{line-height:1.75;color:#d1e0d7;font-size:18px}
+.modal .sline{padding:13px 4px;border-bottom:var(--line)}
+.modal .linebtn{display:flex;justify-content:flex-end;gap:14px;margin-top:29px}
+.panel .action,.panel .quiet{background:var(--raised);border:1px solid #70948b99;color:var(--bright)}
+.panel .action:not(:disabled):hover,.panel .quiet:not(:disabled):hover{background:#294c4b;border-color:#ddbe82;color:#ffe3a2}
+.panel .primary{background:linear-gradient(165deg,#206452,#123d36)}.modal .action,.modal .primary,.modal .negative{font-size:18px;height:55px;min-width:148px;padding:0 20px}
+.menuBox{width:750px;display:grid;grid-template-columns:310px 1fr;box-shadow:0 14px 55px #000a;border:2px solid #bca66f}
+.menuArt{display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(0deg,#091815f7 1%,#08141003 74%),url("../src/BawangHD.Game/art/title.png") 83% 50%/cover;padding:29px;color:#fae6ba}
+.menuArt h1{font-size:36px;letter-spacing:5px;margin-bottom:7px}.menuArt p{color:#f0ddbf}
+.menuList{padding:28px 34px}.menuList .primary{width:100%;margin:12px 0 10px}
+.menuList .action{flex:1;height:50px;font-size:17px;margin-top:18px;min-width:127px}
+.menuList .sline{height:61px;border-bottom:var(--line);padding:0 11px}
+.menuList .sline span{color:var(--muted);font-size:16px}
+#toast{position:absolute;z-index:30;left:50%;transform:translateX(-50%);bottom:138px;background:#0c2322fa;border:1px solid var(--gold);padding:13px 23px;box-shadow:0 4px 14px #0006;font-size:18px;white-space:nowrap;pointer-events:none}
+#toast:empty{display:none}
+#original{width:100%;height:100%;object-fit:contain}
+</style>
+</head>
+<body>
+<main id="gallery">
+<div id="rail"><strong>操作面板 · 第三版</strong><nav aria-label="切换独立样例"></nav><div class="space"></div><button id="before" class="compare">对照旧版</button><button id="expand">全画面</button></div>
+<div id="frame"><section id="stage" aria-label="设计样稿"></section></div>
+<div id="notes"><b id="topic"></b><span id="tip"></span><span>独立样例 · 不读写游戏进度</span></div>
+</main>
+<button id="return" onclick="toggleFull()">退出全画面</button>
+<script>
+
+const pages=[
+ ['city','城池','city-dashboard','把指令从数字中分离','点「产业 35」直达委任，或选冀州查看未侦察状态。'],
+ ['civic','内政','city-industry','保留名单，原位核价','选择不同武将比较余金。报价仅作演示，搜索另列登用费用。'],
+ ['march','出征','sortie-party','点将与授印','点画像切换出征或留守。点夏侯惇下方的「任为主将」，可把帅印从于禁交给他。'],
+ ['field','行军','battle-route','把消耗放在落点旁','点米市行军，再确认落点。样稿只演示这条路线。'],
+ ['tactic','施计','water-ready','分清判定值与消耗','试试撤销锁定，再点水域里的审配。'],
+ ['order','交锋','reissue-orders','全军下令，分兵调整','点「包围」，再点「弓兵」改为「待机」。执行军令可观看走位演示。'],
+ ['duel','单挑','duel-command','像素单挑','试试「强攻」或「舍身」。空格跳过或重看，重新选招会恢复同一组起始体力。'],
+ ['result','战报',null,'让战果留在地图上','收起战报后仍可展开。演示数据来自冀州战后，未接入下一回合。'],
+ ['system','系统',null,'菜单覆盖当前场景','可查看档位和备份样式，试试退出时的保护。所有进度均为示例。']
+];
+const $=s=>document.querySelector(s), stage=$('#stage'), art='../src/BawangHD.Game/art/';
+let page='city',old=false,dialog='',toastTimer,previousFocus='',selected='并州',off=-1,proj=1,army=[1,2],leader=1,carry=[10,100],moving=0,locked=true,orders=[1,0,0,0],expanded=true,lastCmd='',scheme='';
+const heroes={'刘备':[1,4,0,0],'曹操':[1,4,1,0],'孙策':[1,4,2,0],'袁绍':[1,4,3,0],'关羽':[1,4,0,2],'张飞':[1,4,1,2],'夏侯惇':[1,4,0,3],'文丑':[2,5,1,0],'于禁':[2,5,0,3],'审配':[6,6,3,2]};
+const table=[['刘备',78,71,65],['关羽',97,97,84],['张飞',99,98,20]];
+const cao=[['曹操',1000,84,89],['于禁',700,79,56],['夏侯惇',800,89,60]];
+const investments=['开垦土地','发展产业','增加人口','防灾','搜索'];
+const tasks=['内政','设施','军备','驻将','调度','出征','外交'],icons=['scroll-unfurled','coins','armor-vest','guards','cavalry','crossed-swords','pay-money'];
+const fmt=n=>n.toLocaleString('en-US');
+function face(n,d=56){let [k,c,x,y]=heroes[n];return `<span aria-hidden="true" class="face" style="--d:${d}px;--sheet:url('${art}portraits/officers-${k}.png');--x:${100*x/(c-1)}%;--y:${100*y/(c-1)}%;--scale:${c*100}%"><i></i></span>`}
+function icon(n,d=32){return `<i aria-hidden="true" class="icon" style="--path:url('${art}commands/${n}.svg');--size:${d}px"></i>`}
+function btn(a,t,c='action',extra=''){return `<button data-do="${a}" class="${c}" ${extra}>${t}</button>`}
+const primary=(a,t,disabled=false)=>btn(a,t,'primary',disabled?'disabled':'');
+const line=(a,b)=>`<div class="sline"><span>${a}</span><b>${b}</b></div>`;
+const menuBtn=()=>btn('menu','菜单','menu');
+function meter(n,c='var(--jade)'){return `<div class="meter"><i style="width:${n}%;background:${c}"></i></div>`}
+function seal(text){return `<i class="seal">${text}</i>`}
+function campaignHeader(name,owner='刘备',count=3){
+return `<header class="top"><div class="brand">${seal(owner[0])}<h2>${name}</h2><span class="muted">${owner}军</span></div>
+<div class="rule"></div><span class="date">公元 <b class="qty">189</b> 年　<b class="qty">1</b> 月</span><div class="rule"></div>
+<div class="order"><span style="margin-right:9px">命令书</span>${'<i></i>'.repeat(count)}<b class="qty">${count}</b></div><div class="space"></div>
+${page==='city'||page==='system'?btn('realm','势力概览','quiet'):''}${menuBtn()}</header>`}
+function layout(t,body,foot,classes=''){return `<div class="screen">${t}<div class="core">${body}</div><footer class="foot ${classes}">${foot}</footer></div>`}
+function banner(a,b){return `<div><h3>${a}</h3><p>${b}</p></div>`}
+function data(label,num,action){let content=`<span>${label}</span><b class="qty">${num}</b>`;return action?btn(action,content,'dat'):`<div class="dat">${content}</div>`}
+const pins=[
+ ['并州','刘备',57,22],['幽州','袁绍',71,13],['冀州','袁绍',68,32],['青州','袁绍',83,25],
+ ['凉州','马腾',21,23],['西平关','马腾',22,39],['安定','马腾',35,32],['长安','董卓',44,43],
+ ['洛阳','董卓',56,48],['兖州','曹操',73,48],['豫州','曹操',66,59],['汉中','刘璋',32,52],
+ ['成都','刘璋',21,63],['涪陵','刘璋',35,69],['云南','刘璋',26,80],['江夏','孙策',65,71],
+ ['扬州','孙策',77,62],['建业','孙策',89,60],['建安','孙策',82,75]
+];
+const colors={'刘备':'#1b6951','曹操':'#285888','孙策':'#a53d29','马腾':'#965027','袁绍':'#74406c','董卓':'#803935','刘璋':'#1d656c'};
+function world(held='并州',post=false){
+const vacants=[[42,17],[92,12],[83,41],[51,53],[54,67],[60,78],[51,82],[42,89],[73,89],[44,74],[8,77]];
+return `<div class="map">${post?'':'<div class="mapname">天下舆图</div>'}${vacants.map(([x,y])=>`<i class="vacant" style="left:${x}%;top:${y}%"></i>`).join('')}
+${post?'<svg viewBox="0 0 864 524"><path d="M631 251L587 168" stroke="#263724" stroke-width="9"/><path d="M631 251L587 168" stroke="#ffe1a1" stroke-width="4" stroke-dasharray="9 4"/></svg>':''}
+${pins.map(([n,l,x,y])=>{
+if(post&&n==='冀州')l='曹操';
+return btn('pin:'+n,`<i style="--owner:${colors[l]}">${l==='刘璋'?'璋':l==='刘备'?'备':l[0]}</i><em>${n}</em>`,'pin '+(n===held?'sel':''),`style="left:${x}%;top:${y}%" aria-label="${n}，${l}军" aria-pressed="${n===held}"`)}).join('')}</div>`}
+function city(){
+let home=selected==='并州',lord=pins.find(p=>p[0]===selected)[1];
+let side=`<aside class="panel city"><div class="cityHead"><div><h1>${selected}</h1><p>${lord}军　·　${home?'主城':'他军城池'}</p></div>${home?face('刘备',88):''}</div>`;
+if(home)side+=`<div class="profile"><div class="group">府库</div><div class="triplet">${data('金',190,'task:1')}${data('米',280,'task:1')}${data('宝物',0,'task:1')}</div>
+<div class="group">城况</div><div class="triplet">${data('人口','21,000','project:2')}${data('土地',30,'project:0')}${data('产业',35,'project:1')}</div>
+<div class="meters"><div><div class="between">统治度<b>45</b></div>${meter(45)}</div><div><div class="between">防灾<b>40</b></div>${meter(40,'#e7bc75')}</div></div>
+<div class="group">军力</div><div class="triplet">${data('驻将',3,'task:3')}${data('带兵','2,100','task:2')}${data('后备',100,'task:2')}</div></div>`;
+else side+=`<div class="profile"><div class="group">城池情报</div>${line('驻军','未侦察')}${line('物资','未侦察')}<div class="note">侦察消耗一枚命令书，之后可连续查看其他有驻军的城池。</div>${selected==='冀州'?'<div class="group" style="margin-top:30px">可选出发地</div>'+btn('source','并州　　3 将　2,100 兵　›','sline'):''}</div>`;
+return layout(campaignHeader('城池指挥'),world(selected)+side+'</aside>',home?tasks.map((t,i)=>btn('task:'+i,icon(icons[i],36)+t,'cmd')).join('')+`<div class="turn">${btn('month','结束本月　›')}</div>`:
+btn('home','返回并州')+banner(selected+' · '+lord+'军','驻军情报需要派人侦察。')+'<div class="space"></div>'+primary('scout','侦察此城 · 1 令'),home?'cmds':'')}
+function stat(n,c){return `<span class="stat">${n}<u><i style="width:${n}%;background:${c}"></i></u></span>`}
+function civic(){
+let costs=proj===4?[[0,0],[0,0],[0,0]]:proj===3?[[13,16],[16,19],[10,13]]:[[14,22],[18,26],[10,18]];
+let title=investments[proj],n=off<0?0:off,who=table[n],quote=proj===4?0:costs[n][0]+2,chosen=off>=0;
+let content=`<div class="work"><div class="between"><h1>并州 <span class="gold">／ 城池内政</span></h1><div class="pair">${icon('coins',24)} 190 金　${icon('grain',24)} 280 米</div></div>
+<div class="tabs">${investments.map((x,i)=>btn('project:'+i,x,proj===i?'on':'',`aria-pressed="${proj===i}"`)).join('')}</div>
+<div class="row labels"><div class="person">委任武将</div><span>体力</span><span>武力</span><span>智力</span><div class="cost">预计用金</div></div>
+${table.map(([name,hp,power,mind],i)=>btn('off:'+i,`<div class="person">${face(name,52)}${name}</div>${stat(hp,'#83c9ad')}${stat(power,'#e3a383')}${stat(mind,'#94c8e0')}<div class="cost gold">${proj===4?'0 金':costs[i].join(' – ')}</div>`,'row officer '+(off===i?'selected':''),`aria-pressed="${off===i}"`)).join('')}
+<div class="between info"><span>${proj===4?'搜索用金 0，消耗 1 令。登用费用另计。':'点选武将核对费用。改选和返回不消耗命令书。'}</span>${btn('relief','赈济百姓','quiet')}</div></div>`;
+let side=`<aside class="sheet panel"><div class="between"><h2>${title}</h2>${seal('令')}</div>
+${chosen?`<div class="identity">${face(who[0],108)}<div><h1>${who[0]}</h1><p>智力　${who[3]}<br>并州驻将</p></div></div>`:`<div style="margin:28px 0"><h1 style="font-size:34px">${['土地　30','产业　35','人口　21,000','防灾　40','城中搜寻'][proj]}</h1><div class="pair" style="margin-top:22px">${table.map((p,i)=>btn('off:'+i,face(p[0],66),'',`aria-label="委任${p[0]}"`)).join('')}</div></div>`}
+<div class="sep"></div>${line(chosen?'本次用金 · 示例':'委任武将',chosen?quote+' 金':'尚未选择')}${line('城中余金',chosen?'190 → <span class="gold">'+(190-quote)+'</span>':'190') }${line('命令书','3 → <span class="gold">2</span>')}
+<div class="note">${proj===4?'若遇到人才，可再决定是否登用。':chosen?'确认前可改选武将，取消不会扣费。':'选择左侧任意一行后，在这里核对本次费用。'}</div></aside>`;
+return layout(campaignHeader('城池内政'),content+side,btn('home','‹　返回地图')+banner(chosen?who[0]+' · '+title:'选择武将',chosen?'消耗 '+quote+' 金、1 枚命令书。':'本次将消耗 1 枚命令书。')+'<div class="space"></div>'+primary('commitCivic',chosen?'委任'+who[0]:'等待选将',!chosen))}
+function totals(){
+let stay=cao.map((_,i)=>i).filter(i=>!army.includes(i)),sum=list=>fmt(list.reduce((s,i)=>s+cao[i][1],0));
+return {stay,soldiers:sum(army),guard:sum(stay)}}
+function march(){
+ const {stay,soldiers,guard}=totals(),vacant=!stay.length;
+ const people=cao.map(([n,s,f,m],i)=>{
+  const chosen=army.includes(i),lead=leader===i,fixed=leader===0&&i!==0;
+  const flag=lead?'主将':chosen?'出征':'留守';
+  const role=lead?'出征主将':fixed?'君主亲征':'任为主将';
+  return `<article class="placard ${chosen?'in':''} ${lead?'leader':''}">
+  ${btn('join:'+i,`<span class="painting">${face(n,225)}<span class="pennon">${flag}</span>
+    <span class="manName">${n}${i===0?'<small>君主</small>':''}</span></span>
+    <span class="recruitStats"><span>兵力<b>${fmt(s)}</b></span><span>武力<b>${f}</b></span><span>智力<b>${m}</b></span></span>`,
+    'pickman',`aria-pressed="${chosen}" aria-label="${n}，${flag}，${s} 兵，武力 ${f}，智力 ${m}" title="${chosen?'改为留守':'选入出征队伍'}"`)}
+  ${btn('lead:'+i,role,'commander',`aria-pressed="${lead}" aria-label="${n}，${role}" ${fixed?'disabled title="曹操亲征时担任主将"':''}`)}</article>`
+ }).join('');
+ const sliders=carry.map((v,i)=>{
+  const name=i?'军米':'携金',max=i?330:220;
+  return `<div class="cargo"><div class="between"><div class="pair">${icon(i?'grain':'coins',22)} ${name}<output id="num${i}">${v}</output></div>
+    <span class="amount">城余 <b id="remain${i}">${max-v}</b> / ${max}</span></div>
+    <div class="flex">${btn('minus:'+i,'−','',`aria-label="减少${name}"`)}
+    <input aria-label="${name}" type="range" min="0" max="${max}" value="${v}" data-carry="${i}">
+    ${btn('plus:'+i,'+','',`aria-label="增加${name}"`)}${btn('half:'+i,'半数','half',`aria-label="${name}半数"`)}${btn('max:'+i,'全部','half',`aria-label="${name}全部"`)}</div></div>`
+ }).join('');
+ const work=`<div class="mustering"><div class="between"><h1>兖州<small>›</small>冀州</h1><span class="muted">出征武将　<b class="gold">${army.length} / ${cao.length}</b></span></div>
+ <div class="muster">${people}</div><p class="tip">点画像切换出征与留守，点「任为主将」授予帅印。</p></div>`;
+ const side=`<aside class="sheet panel convoy"><div class="between"><h2>兵力配置</h2>${seal('军')}</div>
+ ${line('出征　'+army.length+' 将',soldiers+' 兵')}<div class="detailLine">${leader>=0?'主将　'+cao[leader][0]+army.filter(i=>i!==leader).map(i=>'　·　'+cao[i][0]).join(''):'请先点将'}</div>
+ ${line('留守　'+stay.length+' 将',guard+' 兵')}<div class="detailLine">${stay.map(i=>cao[i][0]).join('　·　')||'<b class="warm">无人留守</b>'}</div>
+ <div class="sep"></div><h2>随军辎重</h2>${sliders}
+ <div class="note ${vacant?'risk':''}">${vacant?'全军离城将放弃兖州，未带走的金米留在城内。':leader===0?'曹操亲征，已自动担任主将。':'曹操亲征时，自动担任主将。'}</div></aside>`;
+ return layout(campaignHeader('出征准备','曹操'),work+side,btn('resetMarch','重置示例')+`<div><h3>${vacant?'兖州将无人留守':'命令书　3 → 2'}</h3><p id="supplyText"></p></div><div class="space"></div>`+primary('checkMarch','核对出征',!army.length))
+}
+function updateSupply(){
+carry.forEach((v,i)=>{$('#num'+i).textContent=v;$('#remain'+i).textContent=(i?330:220)-v;$('#stage input[data-carry="'+i+'"]').value=v});
+$('#supplyText').textContent='携金 '+carry[0]+'　军米 '+carry[1]+(carry[1]?'':'　·　未携带军米，请核对。')}
+
+function battleTop(clash=false){return `<header class="top"><div class="brand"><h2>${clash?'平野交锋':'并州之战'}</h2><span class="gold">第 ${clash?2:1} 日</span></div><div class="rule"></div>
+${clash?'<span>阵形 一</span>':'<div class="versus"><div class="pair"><b class="light">守</b> 刘备　1,767 兵</div><span class="vs">对</span><div class="pair"><b class="warm">攻</b> 袁绍　4,000 兵</div></div>'}
+<div class="space"></div><span>机动力　<b class="qty">${clash?12:16}</b></span>${menuBtn()}</header>`}
+const still=n=>`<img src="../local/${n}.png" alt="" onerror="this.hidden=true;this.parentNode.insertAdjacentHTML('afterbegin','<div class=fieldlabel>本机高清场景图未找到</div>')">`;
+function field(tactic=false){
+let tag=tactic?'审配 · 水域':moving===2?'米市':'米市　−10　余 6',x=tactic?76.5:54.7,y=tactic?65.8:55.3;
+let mark=`<div class="mark" style="left:${x-4}%;top:${y-(tactic?1.7:0)}%">${tag}</div>${btn(tactic?'target':'move','','ring',`style="left:${x}%;top:${y}%" aria-label="${tactic?'锁定审配':'向米市行军'}"`)}`;
+let picture=`<div class="field still">${still(tactic?'water-ready':moving===0?'battle-route':'field-command')}<div class="fieldlabel">${tactic?(locked?'已锁定目标':'选择目标'):['路线预览','行军中','选择落点'][moving]}</div>${moving===1&&!tactic?'<div style="position:absolute;left:67.1%;top:49.6%;width:27px;height:27px;transform:translate(-50%,-50%);display:grid;place-items:center;background:#1f3528;border:1px solid #fceab5;color:#fff4cd;font-size:15px">寨</div><div style="position:absolute;left:54.7%;top:55.3%;transform:translate(-50%,-50%)">'+face('刘备',32)+'</div>':''}${mark}</div>`;
+let side=tactic?`<aside class="panel sheet fieldCard"><div class="between"><h2>计策　·　乱水</h2>${seal('计')}</div><div class="identity">${face('关羽',76)}<div><h2>关羽</h2><p>我军　507 兵</p></div></div><div class="sep"></div>
+${locked?`<div class="pair" style="margin:19px 0 10px">${face('审配',57)}<div><b>审配　1,000 兵</b><p class="muted">水域　·　相距 2 格</p></div></div>${line('判定值','21 / 100')}${line('成功影响','1 队')}${line('机动力','16 → <span class="gold">9</span>')}<div class="note risk">发动后即使失败，也会消耗 7 点机动力。</div>`:'<div class="note">点选水域中的目标查看判定值和影响范围。</div>'}</aside>`:
+`<aside class="panel sheet fieldCard"><div class="between"><h2>部队行军</h2>${seal('守')}</div><div class="identity">${face('刘备',96)}<div><h1>刘备</h1><p>主将　·　630 兵<br>体力　78</p></div></div>
+<div class="sep"></div>${line('目的地',moving===2?'待选择':'米市')}${line('路线消耗',moving===2?'—':'10 点')}${line('机动力',moving===2?'16': '<span class="delta">16 → <span class="jade">6</span></span>')}
+<div class="note">${moving===1?'确认落点后，再决定是否进入米市。':'青色格可达。点米市行军，抵达后确认。'}</div><div class="sline muted" style="font-size:16px;margin-top:9px">随军物资<span>金 1,038　米 1,209</span></div></aside>`;
+let foot=tactic?banner('关羽　／　乱水',locked?'确认施计才扣点。':'锁定后可核对消耗。')+'<div class="space"></div>'+(locked?btn('unlock','撤销锁定')+primary('cast','施计 · 7 点'):primary('target','锁定审配')):
+banner('并州守军','刘备　·　关羽　·　张飞')+'<div class="space"></div>'+btn('step','撤回一步','action',moving===1?'':'disabled')+btn('cancelMove','取消行军')+primary('move',['行军至米市','确认落点','预览路线'][moving]);
+return layout(battleTop(),picture+side,foot)}
+const moves=['前进','后退','待机','包围'],corps=['武将','骑兵','弓兵','步兵'];
+let groupIndex=-1,playback=null,raf=0;
+const reduceFX=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function warhead(single=false){
+ const fighter=op=>{
+  const n=op?'文丑':'夏侯惇',hp=op?92:single?37:94,stats=op?'武 90　智 31':'武 89　智 60';
+  return `<div class="nameplate ${op?'opponent':''}">${single?'':face(n,50)}<div class="space">
+   <div class="statline"><h2>${n}</h2><span>${single?stats:'骑 0　弓 400　步 400'}</span><b>体力　<span id="hp${+op}">${hp}</span></b></div>
+   <div class="meter"><i id="life${+op}" style="width:${hp}%"></i></div></div></div>`
+ };
+ return `<header class="warhead">${fighter(false)}<div class="center"><h1>${single?'武将单挑':'平野交锋'}</h1><p>第 2 日　·　机动力 12</p></div>${fighter(true)}</header>`
+}
+// Isolate blue cloth for the opponent, leaving skin, metal and white horses unchanged.
+const cloth=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="scarlet" color-interpolation-filters="sRGB">
+ <feColorMatrix values="-3 -4 7 0 0  -3 -4 7 0 0  -3 -4 7 0 0  -3 -4 7 0 -0.25" result="blue"/>
+ <feColorMatrix in="SourceGraphic" values="0 0 1.15 0 0  .72 .28 0 0 0  1 0 0 0 0  0 0 0 1 0" result="red"/>
+ <feComposite in="red" in2="blue" operator="in" result="cloth"/><feComposite in="cloth" in2="SourceGraphic" operator="atop"/>
+ </filter></defs></svg>`;
+const formations=[
+ [0,140,329],[2,312,118],[2,270,230],[2,270,373],[2,312,484],
+ [3,406,145],[3,448,251],[3,448,348],[3,406,457]
+];
+// Source rectangles mirror the game's pose atlas. No screen captures in the playing area.
+const sprites={
+ 0:[[10,1,356,366],[5,383,366,327],[2,724,402,341]],
+ 2:[[799,30,221,337],[788,409,262,305],[784,725,291,338]],
+ 3:[[1150,63,234,304],[1128,440,267,270],[1100,780,348,282]]
+};
+function setPose(el,branch,pose){
+ if(el.dataset.pose===String(pose))return;
+ el.dataset.pose=pose;
+ const [x,y,w,h]=sprites[branch][pose],size=branch===0?(pose?103:111):branch===3&&pose===2?72:78,d=size/h;
+ el.style.cssText=`width:${d*w}px;height:${size}px;background:url("${art}warriors.png") ${-x*d}px ${-y*d}px / ${1448*d}px ${1086*d}px no-repeat`
+}
+function armyMarkup(){
+ return [false,true].map(op=>formations.map(([c,x,y],i)=>`<div class="bandman ${op?'red':''} ${c===0?'chief':''}" style="left:${op?1280-x:x}px;top:${y/5.4}%;--face:${op?-1:1};--label:-60px;z-index:${Math.round(y/14)}"><i class="figure"></i><span class="ranksize">${c===0?(op?'文丑　92':'夏侯惇　94'):'100'}</span></div>`).join('')).join('')
+}
+function deck(){
+ if(playback){
+  const done=playback.ms>=playback.total;
+  return `<div class="playline"></div>${menuBtn()}<div class="gold">${done?'演示结束':playback.paused?'演示暂停':'交锋演示'}</div>
+  <span class="muted">${orders.map((m,i)=>corps[i]+' '+moves[m]).join('　')}</span><div class="space"></div>
+  ${btn(done?'execute':'pause',done?'重看':playback.paused?'继续':'暂停')}${btn('speed',playback.fast?'恢复原速':'四倍速','action',done?'disabled':'')}${primary('reorder','重新下令')}`
+ }
+ const directed=groupIndex<0?(orders.every(o=>o===orders[0])?orders[0]:-1):orders[groupIndex];
+ const tabs=['全军',...corps].map((name,k)=>{
+  const i=k-1,order=i<0?(orders.every(o=>o===orders[0])?moves[orders[0]]:'分令'):moves[orders[i]];
+  return btn('group:'+i,icon(['guards','armor-vest','cavalry','archer','pikeman'][k],24)+name+'<b>'+order+'</b>','division',`aria-pressed="${i===groupIndex}" title="调整${name}军令"`)
+ }).join('');
+ const pick=moves.map((m,j)=>btn('order:'+groupIndex+':'+j,m,'directive',`aria-pressed="${directed===j}" aria-label="${corps[groupIndex]||'全军'}${m}"`)).join('');
+ return `<div class="actions">${tabs}${pick}${btn('arts','临阵战术 · 7 点','directive arts')}</div><div class="control">${menuBtn()}${primary('execute','执行军令')}</div>`
+}
+function clash(){
+ return `<div class="screen combat ${playback?'live':''}">${warhead()}${cloth}<div class="warland" role="img" aria-label="平野，阵形一，夏侯惇对文丑，各八百兵">${armyMarkup()}<canvas width="1280" height="540"></canvas></div><div class="commandDeck">${deck()}</div></div>`
+}
+function updateDeck(focus){
+ $('.commandDeck').innerHTML=deck();
+ if(focus)stage.querySelector('[data-do="'+focus+'"]')?.focus({preventScroll:true});
+}
+function placeTroops(t){
+ const draw=$('.warland canvas').getContext('2d');
+ draw.clearRect(0,0,1280,540);
+ const clamp=value=>Math.min(1,Math.max(0,value));
+ const phase=clamp(t/3500),ease=phase*phase*(3-2*phase);
+ const units=[...stage.querySelectorAll('.bandman')];
+ units.forEach((el,k)=>{
+  const op=k>=9,n=k%9,[branch,x,y]=formations[n],dir=op?-1:1;
+  const order=op?0:orders[branch],go=order===0||order===3;
+  const back=order===1,advance=op||orders[3]===0||orders[3]===3;
+  const span=branch===0?112:branch===2?(advance?107:orders[3]===2?21:5):604-x;
+  const dx=go?span:back?-(branch===0?53:branch===2?39:Math.min(86,x-383)):0;
+  const flank=branch===2?[0,-9,-26,31,19][n]:0;
+  const dy=flank+(order===3&&branch===3?(y>300?1:-1)*26:0);
+  const walking=phase>0&&phase<1&&dx!==0,ranged=branch===2&&!back&&t>1600&&t<2380;
+  const strike=branch===3&&go&&[0,3].includes(orders[3])&&t>3600&&t<4300;
+  const thrust=strike?Math.sin(Math.PI*(t-3600)/700):0,cycle=Math.sin(ease*Math.abs(dx)/6+n);
+  let a=(op?1280-x:x)+dir*(dx*ease+thrust*10),b=y+dy*ease;
+  el.style.transform=`translate(${dir*(dx*ease+thrust*10)}px,${dy*ease+(walking?cycle*1.8:0)}px)`;
+  el.style.setProperty('--face',back&&walking?-dir:dir);
+  // The header carries strength totals while the units are moving.
+  setPose(el.firstElementChild,branch,ranged||strike?2:walking&&cycle>-.68?1:0);
+  if(ranged){
+   let q=clamp((t-1650-n*18)/580);
+   const [,targetX,targetY]=formations[n+4];
+   const target=op?orders[3]:0;
+   const end=targetX+ease*([0,3].includes(target)?604-targetX:target===1?Math.max(-86,383-targetX):0);
+   const finish=targetY+(target===3?(targetY>300?1:-1)*26*ease:0);
+   const px=a+dir*42+((op?end:1280-end)-a-dir*42)*q,py=b-48+(finish-b)*q-53*4*q*(1-q);
+   if(q>0&&q<1){
+    const tail=py+9*(1-2*q)-(finish-b)*.04;
+    draw.strokeStyle='#fff1bd';draw.lineWidth=2;draw.beginPath();draw.moveTo(px-dir*22,tail);draw.lineTo(px,py);draw.stroke();
+    draw.fillStyle='#fff4c3';draw.beginPath();draw.moveTo(px+dir*5,py);draw.lineTo(px-dir*3,py-3);draw.lineTo(px-dir*3,py+3);draw.fill()
+   }
+  }
+  if(strike&&thrust>.6&&!op){
+   for(let j=0;j<11;j++){
+    let angle=2*Math.PI*j/11,dist=(t-3730)*.085;
+    draw.fillStyle=j%2?'#ffdc79':'#fff6bf';draw.fillRect(641+dist*Math.cos(angle),b-45+dist*Math.sin(angle),4,3)
+   }
+  }
+ });
+ const l=$('.playline');if(l)l.style.transform='scaleX('+t/playback.total+')'
+}
+const moveHints={进攻:'普通攻击，伤害较低。',强攻:'全力攻击，可能落空。',计谋:'选择劝降或激将，确认后施展。',查看:'查看双方的能力与装备。',撤离:'对手可能追击，撤离时仍可能落败。',投降:'夏侯惇将离开我军，转入对方后备。',舍身:'命中时伤害加倍。失手会自损 10 至 30 点体力，可能落败。'};
+// Each preview reproduces a separate recorded outcome from docs/单挑操作.md.
+const blows={进攻:{side:1,hp:84,hit:637,total:1240},强攻:{side:1,hp:65,hit:1142,total:1760},舍身:{side:0,hp:21,hit:808,total:1480}};
+const poses=['两将对峙','兵器相接','文丑受击','夏侯惇受击','我军追击','敌军追击','我军蓄力','敌军蓄力','冲锋'];
+function duelControls(){
+ if(!playback){
+  const keys=Object.keys(moveHints).map((t,i)=>btn('duel:'+t,t,'move'+(i===0?' current':'')+(i>=4?' threat':'')+(i===4?' break':''),`data-hint="${t}"`)).join('');
+  return `<div class="flex">${keys}${menuBtn()}</div>
+  <div class="between"><span id="moveTip">${moveHints.进攻}</span><span>撤离、投降、舍身需确认</span></div>`
+ }
+ const {move,ms,total}=playback,{side}=blows[move],done=ms>=total;
+ let result=side?'文丑受击':'夏侯惇失手，自损体力';
+ return `<div class="playline"></div><div class="flex"><strong class="recap">夏侯惇　·　${move}　<span id="hitResult" aria-live="polite"></span></strong>
+ ${done?btn('replay','重看','move')+btn('retryDuel','重新选招','move current'):btn('skipDuel','跳过','move')}${menuBtn()}</div>
+ <div class="between"><span id="moveTip">${done?result+'。重新选招将恢复初始体力。':'点击「跳过」直接查看本次结果。'}</span><span>空格　${done?'重看':'跳过'}</span></div>`
+}
+function duel(){
+ return `<div class="screen duel">${warhead(true)}<div class="panorama">
+ ${['encounter','counter','charge'].map((sheet,i)=>`<img alt="${poses[0]}" src="${art}duel/${sheet}.png" draggable="false" ${i?'hidden':''}>`).join('')}
+ <canvas width="320" height="132" aria-hidden="true"></canvas><div class="damage" hidden></div>
+ </div><div class="duelDeck">${duelControls()}</div></div>`
+}
+function paintDuel(t){
+ if(!playback)return;
+ const {move,total}=playback,{side,hp,hit}=blows[move],u=t-hit,impact=u>=0,spent=t>=total;
+ const key=u< -240?(move==='进攻'||t<.09*total?0:6):u<0?8:u<230?1:side?2:3;
+ const scene=$('.panorama'),badge=$('.damage'),result=$('#hitResult'),fx=$('.panorama canvas').getContext('2d');
+ if(scene.dataset.key!==String(key)){
+  scene.dataset.key=key;
+  scene.querySelectorAll('img').forEach((img,i)=>{
+   img.hidden=i!==Math.floor(key/3);
+   if(!img.hidden){img.style.top=[-3,-538,-1074][key%3]+'px';img.alt=poses[key]}
+  })
+ }
+ const rest=impact?hp:side?92:37;
+ $('#life'+side).style.width=rest+'%';
+ $('#hp'+side).textContent=rest;
+ const message=impact?(side?'命中':'失手')+'　'+(side?'文丑':'夏侯惇')+' 体力 '+(side?92:37)+' → '+hp:'起手';
+ if(result.textContent!==message)result.textContent=message;
+ badge.hidden=!impact||u>1230;
+ if(!badge.hidden){
+  badge.classList.toggle('self',!side);badge.textContent='−'+((side?92:37)-hp);
+  badge.style.top=(reduceFX()?62:87-4*Math.min(10,Math.floor(u/48)))+'px'
+ }
+ $('.playline').style.transform='scaleX('+t/total+')';
+ fx.clearRect(0,0,320,132);
+ if(reduceFX()||spent)return;
+ // Particles use a coarse grid and a ballistic arc. The illustrated poses are held as separate frames.
+ if(u>=-240&&u<0){
+  const q=Math.floor(t/45);
+  for(let j=0;j<30;j++){
+   let age=(q+j*7)%14;
+   fx.fillStyle=j%2?'#ffdc978a':'#f1b56598';
+   fx.fillRect(j%2?24+age*2+(j%6)*7:294-age*2-(j%6)*7,118-Math.round(age*(14-age)/7)-j%3,1+j%3,1)
+  }
+ }else if(u>=0&&u<230){
+  const q=Math.floor(u/16)/14,n=move==='强攻'?54:27;
+  for(let j=0;j<n;j++){
+   const a=j*2.4,d=(18+(j%8)*7)*q;
+   fx.fillStyle=['#ffda73','#fff5bb','#ff913b'][j%3];
+   fx.fillRect(Math.round(160+d*Math.cos(a)),Math.round(39+.8*d*Math.sin(a)+q*q*29),j%3+1,1+j%2)
+  }
+ }
+}
+function startPreview(move){
+ playback={move,ms:0,total:move?blows[move].total:4800,paused:false,fast:false};
+ render(move?'skipDuel':'pause')
+}
+function startVisual(){
+ const run=playback,paint=page==='duel'?paintDuel:placeTroops;
+ paint(run?.ms||0);
+ if(!run||run.ms>=run.total)return;
+ let prev=performance.now();
+ function tick(now){
+  if(run!==playback||old)return;
+  if(!document.hidden&&!dialog&&!run.paused){
+   const delta=Math.min(80,Math.max(0,now-prev))*(run.fast?4:1);
+   run.ms=Math.min(run.ms+delta,run.total);
+   if(run.ms>=run.total){
+    if(page==='order')updateDeck('execute');
+    else { $('.duelDeck').innerHTML=duelControls();stage.querySelector('[data-do="retryDuel"]').focus({preventScroll:true}) }
+   }
+   paint(run.ms)
+  }
+  prev=now;
+  if(run.ms<run.total)raf=requestAnimationFrame(tick)
+ }
+ raf=requestAnimationFrame(tick)
+}
+function report(){
+return layout(campaignHeader('战后军报','曹操',2),world('冀州',true)+`<aside class="panel sheet">${expanded?`<div class="cityHead"><div><h1>攻下冀州</h1><p>曹操军　·　兖州出征</p></div>${seal('捷')}</div>${line('我军损失','717 兵')}${line('敌军损失','1 将　1,000 兵')}${line('冀州驻军','<span class="gold">783 兵</span>')}<div class="reward pair">${face('夏侯惇',77)}<div><h2>夏侯惇</h2><p style="margin-top:7px">获得并装备了<b class="jade">龙牙刀</b></p></div></div><div class="note">冀州现有 280 金、371 米。<br>本月还可使用 2 枚命令书。</div>`:`<div class="cityHead"><div><h1>冀州</h1><p>曹操军　·　新占城池</p></div>${face('于禁',78)}</div>${line('带兵','783')}${line('驻将','2')}${line('后备','100')}${line('金','280')}${line('米','371')}${line('人口','31,500')}`}</aside>`,
+banner('冀州大捷','战报可随时收起，不阻断下令。')+'<div class="space"></div>'+btn('report',expanded?'收起战报':'展开战报')+btn('resultOrders','城池指令'),'reportFoot').replace('class="core"','class="core report"')}
+
+const taskNotes=[
+ ['内政','点各项城况直达任务，选人后原位核对。'],
+ ['城内设施','按本城开放的设施切换。买卖米时把数量、实付和余量放在一起。',line('并州买入','100 米')+line('库存米','280 → 380')+line('库存金','190 → 74')+line('命令书','3 → 2')],
+ ['军备','征兵按百人调整，分兵可对单将补满或调回。可直接侦察。',line('兵力','2,100')+line('后备','100')+line('只分兵','消耗 1 令')],
+ ['驻将','选中武将后就地查看属性、装备与可用指令，保留任太守、赏赐和出征入口。',table.map(([n,h,f,m])=>line(face(n,41)+'　'+n,'体 '+h+'　武 '+f+'　智 '+m)).join('')],
+ ['调度','运输物资限相邻友城。调将可进驻相邻空城。调走最后一将时需另行核对。',line('出发地','并州')+line('目的地示例','西安阳 · 空城')],
+ ['出征','从并州选择合法目标，再选武将与辎重。此处可切换到曹操军的出征样例。'],
+ ['外交','选择君主与使者后，比较议价判定、可能索取的金米和盟约到期时间。对方开价后仍由你决定是否接受。',line('外交选项','结盟 · 解盟')+line('计谋选项','离间 · 招揽')]
+];
+function modal(title,content,buttons,extra=''){return `<div class="modal panel" ${extra}><h1>${title}</h1>${content}<div class="linebtn">${buttons}</div></div>`}
+function overlay(body,type='info',focus){
+if(!dialog)previousFocus=document.activeElement?.dataset?.do||lastCmd;
+dialog=type;
+$('.shade')?.remove();
+stage.insertAdjacentHTML('beforeend',`<div class="shade" role="dialog" aria-modal="true">${body}</div>`);
+$('.screen').inert=true;
+const first=focus&&$('.shade [data-do="'+focus+'"]')||$('.shade button:not([disabled])');
+first?.focus({preventScroll:true})}
+function info(title,p,more='',action=''){overlay(modal(title,'<p>'+p+'</p>'+more,btn('close','返回')+action))}
+function toast(t){clearTimeout(toastTimer);$('#toast').textContent=t;toastTimer=setTimeout(()=>{if($('#toast'))$('#toast').textContent=''},3000)}
+function checkMarch(){
+const {stay,soldiers,guard}=totals(),vacant=stay.length===0;
+let details=line('主将',cao[leader][0])+line('出征',army.length+' 将　'+soldiers+' 兵')+line('携带',carry[0]+' 金　'+carry[1]+' 米')+line('命令书','3 → 2')+
+ (vacant?`<div class="note risk">全军出征将放弃兖州。城内留下 ${220-carry[0]} 金、${330-carry[1]} 米。</div>`:line('兖州留守',stay.map(i=>cao[i][0]).join('、')+'　'+guard+' 兵'))+
+ (carry[1]?'':'<div class="note risk">本次没有携带军米。</div>');
+overlay(modal('兖州 → 冀州',details,btn('close',vacant?'留将守城':'调整队伍',vacant?'primary':'action')+btn('done:出征',vacant?'弃城出征':'确认出征',vacant?'negative':'primary')),'review',vacant?'close':'done:出征')}
+function showMenu(){
+let label=pages.find(([key])=>key===page)[1],context=page==='system'||page==='city'?selected+'　·　刘备军':label+'　·　指令暂停';
+overlay(`<div class="menuBox"><div class="menuArt"><h1>游戏暂停</h1><p>${context}</p></div><div class="menuList panel">${primary('resume','继续游戏')}
+${btn('archive','游戏进度 <span>存读 · 回溯　›</span>','sline')}${btn('sound','音画设置 <span>声音 · 显示　›</span>','sline')}${btn('help','操作说明 <span>按键 · 手柄　›</span>','sline')}
+<div class="pair">${btn('title','返回标题')}${btn('quit','退出游戏')}</div></div></div>`,'menu')}
+function archive(backup=false){
+let slots=(backup?[['壹','天下舆图　并州','读取备份'],['贰','暂无备份','不可读'],['叁','文件损坏','不可读']]:[['壹','并州 · 地图　快存位','读取'],['贰','兖州 · 出征准备','读取'],['叁','空档位','保存']]).map(([num,scene,a],i)=>
+`<div class="sline"><div class="pair">${seal(num)}<div>${scene}<div class="muted" style="font-size:15px">${i===0?'刘备开局　12月23日 15:20':i===1&&!backup?'曹操开局　12月23日 15:45':'—'}</div></div></div><div class="flex">${!backup&&i<2?btn('save','保存','quiet'):''}${btn('demo:'+a,a,'action',a==='不可读'?'disabled':'')}</div></div>`).join('');
+overlay(modal(backup?'上一份备份':'游戏进度','<p>'+(backup?'仅读取，不改写当前档位。':'示例档位　·　未访问本机存档')+'</p>'+slots+(backup?'':line('出征前自动档','暂无')),backup?btn('archive','返回进度'):btn('menu','返回菜单')+btn('demo:回溯','回溯')+btn('backup','查看备份'),'style="width:690px"'),backup?'backup':'archive')}
+function closeDialog(){
+if(dialog==='menu'&&page==='system'){go('city');return}
+$('.shade')?.remove();dialog='';if($('.screen'))$('.screen').inert=false;
+if(previousFocus)stage.querySelector('[data-do="'+previousFocus+'"]')?.focus({preventScroll:true});
+previousFocus=''}
+function back(){
+if(old){compare();return}
+if(dialog==='backup'||dialog==='archiveConfirm'){archive();return}
+if(['settings','archive'].includes(dialog)){showMenu();return}
+if(dialog){closeDialog();return}
+if(page==='civic'&&off!==-1){off=-1;render();return}
+if(page==='field'&&moving===1){act('step');return}
+if(page==='tactic'&&locked){act('unlock');return}
+if(page==='city'&&selected!=='并州'){act('home');return}
+if(['city','order','duel'].includes(page)){showMenu();return}go('city')}
+function succeed(msg){if(dialog)closeDialog();toast('样稿演示　·　'+msg+'，未改变游戏进度。')}
+function act(cmd){
+if(!cmd)return;
+let [a,x,y]=cmd.split(':'),i=+x,j=+y;
+if(!dialog)lastCmd=cmd;
+switch(a){
+ case 'home':go('city');return;
+ case 'pin':if(page==='result'){toast('战后样例只演示冀州战报。');return}selected=x;break;
+ case 'source':info('从并州出征','选定出发地后，再点将和调整辎重。',line('目标','冀州')+line('我军','3 将　2,100 兵'),btn('example','看兖州出征样例','primary'));return;
+ case 'scout':info('侦察'+selected,'侦察后可继续查看其他有驻军的城池。',line('命令书','3 → 2'),primary('done:侦察','确认侦察'));return;
+ case 'realm':info('势力概览','以本军为首行，并列表现各势力的公开信息。返回后仍选中原来的城池。',line('当前势力','刘备军 · 1 城')+line('主城','并州'));return;
+ case 'month':info('结束本月','余下命令书将逐次用于记录。仅想使用一令时可选「记录一次」。',line('本月余令','3 枚'),btn('done:记录一次','记录一次')+primary('done:结束本月','结束本月'));return;
+ case 'task':if(i===0){go('civic');return}
+ info(...taskNotes[i],...(i===5?['',primary('example','看兖州样例')]:[]));return;
+ case 'example':go('march');return;
+ case 'project':proj=i;off=-1;if(page!=='civic'){page='civic';sync()}break;
+ case 'relief':info('赈济百姓','将金米分发给百姓。数量调整与余量共用出征样例中的物资控件。',line('城中库存','190 金　280 米')+line('统治度','45'));return;
+ case 'off':off=i;break;
+ case 'commitCivic':succeed('已委任'+table[off][0]+investments[proj]);return;
+ case 'join':
+ if(army.includes(i)){army=army.filter(k=>k!==i);if(leader===i)leader=army[0]??-1}
+ else {army.push(i);army.sort();if(leader===-1||i===0)leader=i}break;
+ case 'lead':if(!army.includes(i)){army.push(i);army.sort((a,b)=>a-b)}leader=army.includes(0)?0:i;break;
+ case 'plus':case 'minus':case 'half':case 'max':{
+ let max=i?330:220;carry[i]=a==='half'?max/2:a==='max'?max:Math.min(max,Math.max(0,carry[i]+(a==='plus'?1:-1)));updateSupply();return}
+ case 'resetMarch':go('march');return;
+ case 'checkMarch':checkMarch();return;
+ case 'move':if(moving===1){info('抵达米市','确认落点后，由玩家决定是否进入米市。交易使用随军物资。',line('随军库存','金 1,038　米 1,209'),btn('done:进入米市','进入米市','primary'));return}moving=moving===2?0:1;break;
+ case 'cancelMove':moving=2;break;
+ case 'step':moving=0;render();toast('仅演示撤步入口。逐格位置和费用由战场核心提供。');return;
+ case 'target':locked=true;break;
+ case 'unlock':locked=false;break;
+ case 'cast':succeed('已下达乱水');return;
+ case 'group':groupIndex=i;updateDeck(cmd);return;
+ case 'order':if(i===-1)orders.fill(j);else orders[i]=j;updateDeck(cmd);return;
+ case 'arts':info('临阵战术','只有武将可以使用战术，发动前另行核对战术点。',line('当前战术点','7 点')+line('战术示例','挑衅 · 士气提升'));return;
+ case 'execute':startPreview();return;
+ case 'pause':case 'speed':{
+  const key=a==='pause'?'paused':'fast';
+  playback[key]=!playback[key];updateDeck(cmd);placeTroops(playback.ms);return}
+ case 'reorder':playback=null;render('group:'+groupIndex);return;
+ case 'skipDuel':playback.ms=playback.total;render('retryDuel');return;
+ case 'replay':startPreview(playback.move);return;
+ case 'retryDuel':{let move=playback.move;playback=null;render('duel:'+move);return}
+ case 'duel':
+ if(['进攻','强攻'].includes(x)){startPreview(x);return}
+ if(x==='查看'){info('双方情报','像素骑将按阵营区分，实际装备如下。',line('夏侯惇','单钩枪 · 兜　武 89　智 60　体 37')+line('文丑','长剑 · 兜　武 90　智 31　体 92'));return}
+ if(x==='计谋'){scheme='';act('plan');return}
+ overlay(modal('确认'+x+'？','<p>夏侯惇　对　文丑</p><div class="note risk">'+moveHints[x]+'</div>',btn('close','返回军令','primary')+btn(x==='舍身'?'sacrifice':'done:'+x,'确认'+x,'negative')),'danger','close');return;
+ case 'sacrifice':startPreview('舍身');return;
+ case 'plan':scheme=x||'';overlay(modal('选择计谋',`<div class="pair">${['劝降','激将'].map(p=>btn('plan:'+p,p,scheme===p?'primary':'action')).join('')}</div>`,btn('close','返回军令')+primary('done:'+scheme,scheme?'确认'+scheme:'确认计谋',!scheme)),'plan',scheme?'plan:'+scheme:'plan:劝降');return;
+ case 'report':expanded=!expanded;break;
+ case 'resultOrders':info('冀州指令','战报展开时仍可打开城池指令。此处用清单示意。',line('内务','内政　设施　驻将')+line('军事','军备　调度　出征')+line('往来','外交'));return;
+ case 'menu':showMenu();return;
+ case 'archive':archive();return;
+ case 'backup':archive(true);return;
+ case 'save':overlay(modal('覆盖这份进度？','<p>保存后，上一份进度将进入备份。</p>',btn('archive','取消')+btn('demo:覆盖','确认覆盖','negative')),'archiveConfirm');return;
+ case 'sound':case 'help':{
+ let opts=a==='sound';overlay(modal(opts?'音画设置':'操作说明',opts?line('音乐','75%')+line('音效','100%')+line('显示模式','窗口　1280 × 720')+'<p>本页只展示分组，不会修改设备设置。</p>':line('确认','鼠标左键　回车　A')+line('返回','鼠标右键　Esc　B')+line('系统菜单','菜单　Tab　Start')+'<p>以上为游戏按键。网页样稿可用鼠标、Tab、回车及 Esc。</p>',btn('menu','返回菜单')),'settings');return}
+ case 'title':case 'quit':{
+ let quit=a==='quit';overlay(modal(quit?'退出游戏？':'返回标题？','<p>'+(quit?'暂存独立于手动档，将替换上次暂存。':'返回标题不会自动保存当前进度。')+'</p>',btn('resume','继续游戏','primary')+(quit?btn('demo:暂存','暂存并退出')+btn('demo:退出','放弃进度并退出','negative'):btn('archive','游戏进度')+btn('demo:返回标题','返回标题','negative')),'style="width:700px"'),'settings');return}
+ case 'resume':closeDialog();if(page==='system')go('city');return;
+ case 'demo':toast('仅预览「'+x+'」，不会读写档案或退出游戏。');return;
+ case 'done':succeed('已确认'+x);return;
+ case 'close':closeDialog();return
+}
+render(cmd)}
+function render(focus){
+cancelAnimationFrame(raf);
+dialog='';previousFocus='';
+let sample=pages.find(a=>a[0]===page);
+$('#topic').textContent=old?'本机高清参考图':sample[3];$('#tip').textContent=old?'参考图与样稿来自独立场景。点击「返回提案」继续操作。':sample[4];
+$('#before').disabled=!sample[2];$('#before').classList.toggle('selected',old);$('#before').textContent=old?'返回提案':'对照旧版';
+document.querySelectorAll('nav button').forEach(b=>{b.classList.toggle('selected',b.dataset.page===page);b.setAttribute('aria-pressed',String(b.dataset.page===page))});
+if(old){stage.innerHTML=`<img id="original" src="../local/${sample[2]}.png" alt="本机高清参考截图">`;$('#original').onerror=()=>{old=false;render();toast('未找到本机参考图，已返回样稿。')};return}
+const screen={city,civic,march,field:()=>field(false),tactic:()=>field(true),order:clash,duel,result:report,system:city}[page];
+stage.innerHTML=screen()+'<div id="toast" role="status"></div>';
+if(page==='march')updateSupply();
+if(page==='order'||page==='duel')startVisual();
+if(page==='system')showMenu();
+if(focus)stage.querySelector('[data-do="'+focus+'"]')?.focus({preventScroll:true})}
+function sync(){history.replaceState(null,'','#'+page)}
+function go(k){
+playback=null;groupIndex=-1;
+page=pages.some(a=>a[0]===k)?k:'city';old=false;selected='并州';off=-1;proj=1;army=[1,2];leader=1;carry=[10,100];moving=0;locked=true;orders=[1,0,0,0];expanded=true;sync();render()}
+function compare(){if(!$('#before').disabled){old=!old;render()}}
+function size(){
+let full=document.body.classList.contains('full');
+let h=innerHeight-(full?0:108),w=innerWidth-(full?0:innerWidth<=680?8:24);
+let s=Math.min(w/1280,Math.max(180,h)/720);document.body.style.cssText='--s:'+s+';--w:'+1280*s+'px;--h:'+720*s+'px;'}
+function toggleFull(){document.body.classList.toggle('full');size()}
+$('nav').innerHTML=pages.map(([k,t])=>`<button data-page="${k}">${t}</button>`).join('');
+$('nav').onclick=e=>{if(e.target.dataset.page)go(e.target.dataset.page)};
+$('#before').onclick=compare;$('#expand').onclick=toggleFull;
+stage.onclick=e=>{let b=e.target.closest('button');if(b&&!b.disabled)act(b.dataset.do)};
+stage.oninput=e=>{if(e.target.dataset.carry!==undefined){carry[+e.target.dataset.carry]=+e.target.value;updateSupply()}};
+stage.addEventListener('wheel',e=>{let k=e.target.dataset.carry;if(k!==undefined){e.preventDefault();act((e.deltaY<0?'plus:':'minus:')+k)}},{passive:false});
+for(let evt of ['mouseover','focusin'])stage.addEventListener(evt,e=>{
+ const hint=e.target.dataset.hint;
+ if(hint&&$('#moveTip')){
+  $('#moveTip').textContent=moveHints[hint];
+  stage.querySelectorAll('[data-hint]').forEach(btn=>btn.classList.toggle('current',btn===e.target))
+ }
+});
+stage.oncontextmenu=e=>{e.preventDefault();back()};
+addEventListener('keydown',e=>{
+if(e.key==='Escape'){e.preventDefault();if(e.repeat)return;if(dialog||old)back();else if(document.body.classList.contains('full'))toggleFull();else back();return}
+if(e.repeat&&e.key==='Enter'&&stage.contains(e.target)){e.preventDefault();return}
+if(e.key==='Tab'&&dialog){
+let list=[...stage.querySelectorAll('.shade button:not(:disabled)')],n=list.indexOf(document.activeElement);
+if(n>=0&&(e.shiftKey?n===0:n===list.length-1)){e.preventDefault();list[e.shiftKey?list.length-1:0].focus()}return}
+if(old||dialog||!['order','duel','march'].includes(page)||e.ctrlKey||e.metaKey||e.altKey)return;
+if(e.code==='Space'&&playback&&(stage.contains(e.target)||e.target===document.body||e.target.matches('nav button'))){
+ e.preventDefault();
+ if(!e.repeat){
+  const done=playback.ms>=playback.total;
+  act(page==='duel'?(done?'replay':'skipDuel'):(done?'execute':'pause'))
+ }
+ return
+}
+if(playback)return;
+if(page==='order'&&e.key.toLowerCase()==='f'&&groupIndex>=0){
+ e.preventDefault();orders.fill(orders[groupIndex]);updateDeck('group:'+groupIndex);return
+}
+if(!['ArrowRight','ArrowLeft','ArrowUp','ArrowDown'].includes(e.key)||e.target.matches('input'))return;
+const dx=Number(e.key==='ArrowRight')-Number(e.key==='ArrowLeft'),dy=Number(e.key==='ArrowDown')-Number(e.key==='ArrowUp');
+let next;
+if(page==='march'){
+ let [,i]=e.target.dataset.do?.split(':')||[];
+ const leaderRow=dy>0||(!dy&&e.target.matches('.commander')),k=i===undefined?0:+i+dx;
+ next=stage.querySelector('[data-do="'+(leaderRow?'lead:':'join:')+k+'"]:not(:disabled)')||stage.querySelector('[data-do="join:'+k+'"]')
+}else{
+ let list=[...stage.querySelectorAll(page==='order'?'.actions button':'.duelDeck .move')],idx=list.indexOf(e.target);
+ next=list[idx<0?0:idx+dx+dy*(page==='order'?5:1)]
+}
+if(next){e.preventDefault();next.focus({preventScroll:true})}
+});
+addEventListener('resize',size);addEventListener('hashchange',()=>go(location.hash.slice(1)));
+if(new URLSearchParams(location.search).has('full'))document.body.classList.add('full');
+size();go(location.hash.slice(1)||'duel');
+</script>
+<!-- 像素单挑插画的生成记录见面板美术/制作记录.md。其余插画与人物取自本项目。图标由 Lorc 和 Delapouite 制作，来自 Game-icons.net，CC BY 3.0，按原稿缩放并着金色。各作品链接与署名详见同目录的《素材来源.md》。本机高清场景只作排版参照，不附带本机文件。 -->
+</body></html>

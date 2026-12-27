@@ -1,0 +1,2734 @@
+# start ruler city / attack origin target rice officer-ids / siege fire-arrow officer
+start 6 8
+attack 8 2 200 22
+siege 22 3
+move 12 8 219
+attack 8 5 300 219 186
+siege 219 3
+attack 5 7 200 219
+retreat 8
+heal 8 219
+attack 8 7 150 219 23
+deploy 27 14 27 7
+siege 219 4 23
+regroup 8 23
+attack 12 4 180 218
+assault
+move 12 21 106 143
+move 21 22 143
+move 8 13 23
+search 21 106
+search 21 106
+search 22 143
+search 12 173
+search 13 23
+search 8 37
+move 8 2 211
+search 5 186
+report
+reports
+search 2 22
+search 12 173
+search 13 23
+search 21 106
+search 22 143
+search 5 186
+search 8 37
+reports
+recruit 21 9 2
+move 21 23 106
+search 23 106
+attack 2 1 125 22
+siege 22 3
+move 23 18 41
+search 21 2
+search 22 143
+reports
+incite 21 2 6 218
+invite 21 2 6 218
+invite 21 2 6 218
+move 21 24 218
+incite 21 2 17 158
+incite 21 2 17 158
+incite 21 2 17 158
+incite 21 2 17 158
+reports
+incite 21 2 17 158
+incite 21 2 17 158
+incite 21 2 17 158
+incite 21 2 17 158
+incite 21 2 17 158
+incite 21 2 17 158
+incite 21 2 17 158
+invite 21 2 17 158
+move 21 22 158
+move 22 19 158
+incite 21 2 28 196
+incite 21 2 28 196
+incite 21 2 28 196
+incite 21 2 28 196
+incite 21 2 28 196
+incite 21 2 28 196
+incite 21 2 28 196
+incite 21 2 28 196
+incite 21 2 28 196
+incite 21 2 28 196
+incite 21 2 28 196
+invite 21 2 28 196
+move 21 23 2
+move 23 18 106
+move 18 17 41
+incite 21 196 27 150
+incite 21 196 27 150
+incite 21 196 27 150
+incite 21 196 27 150
+incite 21 196 27 150
+incite 21 196 27 150
+incite 21 196 27 150
+reports
+incite 21 196 27 150
+incite 21 196 27 150
+incite 21 196 27 150
+incite 21 196 27 150
+invite 21 196 27 150
+incite 21 196 27 66
+incite 21 196 27 66
+incite 21 196 27 66
+reports
+guard
+aftermath
+incite 21 196 27 66
+incite 21 196 27 66
+incite 21 196 27 66
+incite 21 196 27 66
+incite 21 196 27 66
+incite 21 196 27 66
+incite 21 196 27 66
+incite 21 196 27 66
+reports
+incite 21 196 27 66
+incite 21 196 27 66
+incite 21 196 27 66
+incite 21 196 27 66
+incite 21 196 27 66
+incite 21 196 27 66
+incite 21 196 27 66
+invite 21 196 27 66
+move 21 22 150
+move 22 27 150
+incite 21 196 28 76
+incite 21 196 28 76
+incite 21 196 28 76
+incite 21 196 28 76
+incite 21 196 28 76
+incite 21 196 28 76
+guard
+aftermath
+guard
+aftermath
+regroup 22 150
+incite 21 196 28 76
+incite 21 196 28 76
+incite 21 196 28 76
+incite 21 196 28 76
+incite 21 196 28 76
+invite 21 196 28 76
+incite 21 196 27 201
+incite 21 196 27 201
+reports
+incite 21 196 27 201
+incite 21 196 27 201
+incite 21 196 27 201
+incite 21 196 27 201
+incite 21 196 27 201
+incite 21 196 27 201
+incite 21 196 27 201
+incite 21 196 27 201
+reports
+incite 21 196 27 201
+incite 21 196 27 201
+invite 21 196 27 201
+move 22 27 150
+incite 21 196 3 193
+incite 21 196 3 193
+incite 21 196 3 193
+incite 21 196 3 193
+guard
+aftermath
+successor
+successor 21
+successor 196
+successor
+successor
+reports
+incite 21 196 3 193
+incite 21 196 3 193
+incite 21 196 3 193
+attack 21 20 220 201 66 76
+siege 201 0
+incite 21 196 3 193
+invite 21 196 3 193
+invite 21 196 3 193
+incite 21 196 4 68
+reports
+incite 21 196 4 68
+incite 21 196 4 68
+incite 21 196 4 68
+incite 21 196 4 68
+incite 21 196 4 68
+incite 21 196 4 68
+incite 21 196 4 68
+incite 21 196 4 68
+reports
+invite 21 196 4 68
+invite 21 196 4 68
+move 21 13 193
+move 13 8 193
+move 8 2 193
+move 2 4 193
+incite 21 196 3 9
+incite 21 196 3 9
+incite 21 196 3 9
+incite 21 196 3 9
+incite 21 196 3 9
+incite 21 196 3 9
+incite 21 196 3 9
+incite 21 196 3 9
+incite 21 196 3 9
+invite 21 196 3 9
+invite 21 196 3 9
+move 21 13 9
+move 13 8 23
+move 8 2 23
+move 2 4 23
+move 4 3 193
+incite 21 196 15 61
+incite 21 196 15 61
+incite 21 196 15 61
+incite 21 196 15 61
+reports
+incite 21 196 15 61
+incite 21 196 15 61
+incite 21 196 15 61
+incite 21 196 15 61
+incite 21 196 15 61
+invite 21 196 15 61
+incite 21 196 16 95
+incite 21 196 16 95
+incite 21 196 16 95
+reports
+incite 21 196 16 95
+incite 21 196 16 95
+incite 21 196 16 95
+incite 21 196 16 95
+incite 21 196 16 95
+incite 21 196 16 95
+incite 21 196 16 95
+incite 21 196 16 95
+invite 21 196 16 95
+incite 21 196 9 72
+incite 21 196 9 72
+incite 21 196 9 72
+incite 21 196 9 72
+incite 21 196 9 72
+incite 21 196 9 72
+incite 21 196 9 72
+incite 21 196 9 72
+incite 21 196 9 72
+incite 21 196 9 72
+incite 21 196 9 72
+invite 21 196 9 72
+incite 21 196 28 229
+incite 21 196 28 229
+incite 21 196 28 229
+incite 21 196 28 229
+incite 21 196 28 229
+incite 21 196 28 229
+incite 21 196 28 229
+incite 21 196 28 229
+incite 21 196 28 229
+incite 21 196 28 229
+invite 21 196 28 229
+invite 21 196 28 229
+incite 21 196 7 115
+incite 21 196 7 115
+incite 21 196 7 115
+reports
+incite 21 196 7 115
+incite 21 196 7 115
+incite 21 196 7 115
+incite 21 196 7 115
+invite 21 196 7 115
+invite 21 196 7 115
+incite 21 196 0 74
+incite 21 196 0 74
+incite 21 196 0 74
+reports
+incite 21 196 0 74
+incite 21 196 0 74
+incite 21 196 0 74
+incite 21 196 0 74
+invite 21 196 0 74
+incite 21 196 1 157
+incite 21 196 1 157
+incite 21 196 1 157
+incite 21 196 1 157
+reports
+incite 21 196 1 157
+incite 21 196 1 157
+incite 21 196 1 157
+invite 21 196 1 157
+incite 21 196 1 49
+incite 21 196 1 49
+incite 21 196 1 49
+incite 21 196 1 49
+incite 21 196 1 49
+reports
+incite 21 196 1 49
+incite 21 196 1 49
+invite 21 196 1 49
+invite 21 196 1 49
+incite 23 2 25 145
+incite 23 2 25 145
+incite 23 2 25 145
+incite 23 2 25 145
+attack 21 14 310 72 68 229
+siege 229 5
+reports
+guard
+aftermath
+regroup 2 23
+incite 21 196 25 145
+incite 21 196 25 145
+incite 21 196 25 145
+incite 21 196 25 145
+invite 21 196 25 145
+incite 21 196 17 64
+incite 21 196 17 64
+incite 21 196 17 64
+incite 21 196 17 64
+incite 21 196 17 64
+incite 21 196 17 64
+incite 21 196 17 64
+incite 21 196 17 64
+incite 21 196 17 64
+incite 21 196 17 64
+incite 21 196 17 64
+invite 21 196 17 64
+incite 21 196 4 56
+reports
+incite 21 196 4 56
+incite 21 196 4 56
+incite 21 196 4 56
+incite 21 196 4 56
+incite 21 196 4 56
+incite 21 196 4 56
+incite 21 196 4 56
+invite 21 196 4 56
+incite 23 2 9 120
+incite 23 2 9 120
+incite 23 2 9 120
+incite 23 2 9 120
+incite 23 2 9 120
+incite 23 2 9 120
+incite 23 2 9 120
+incite 23 2 9 120
+invite 23 2 9 120
+invite 23 2 9 120
+reports
+incite 23 2 6 195
+incite 23 2 6 195
+incite 23 2 6 195
+incite 23 2 6 195
+incite 23 2 6 195
+incite 23 2 6 195
+invite 23 2 6 195
+incite 23 2 15 212
+incite 23 2 15 212
+incite 23 2 1 77
+incite 23 2 1 77
+incite 23 2 1 77
+incite 23 2 1 77
+incite 23 2 1 77
+incite 23 2 1 77
+incite 23 2 1 77
+incite 23 2 1 77
+incite 23 2 1 77
+reports
+incite 23 2 1 77
+invite 23 2 1 77
+incite 23 2 15 212
+incite 23 2 15 212
+move 21 24 95 56 61
+recruit 24 40 218 95 56 61
+move 24 19 218 95 56
+supply 24 19 0 300
+attack 19 28 350 218 95 56
+siege 218 0
+regroup 29 95 56
+reports
+guard
+aftermath
+incite 21 196 15 212
+incite 21 196 15 212
+incite 21 196 15 212
+incite 21 196 15 212
+incite 21 196 15 212
+incite 21 196 15 212
+incite 21 196 15 212
+incite 21 196 15 212
+incite 21 196 15 212
+incite 21 196 15 212
+incite 21 196 15 212
+incite 21 196 15 212
+incite 21 196 15 212
+incite 21 196 15 212
+invite 21 196 15 212
+incite 21 196 16 21
+incite 21 196 16 21
+incite 21 196 16 21
+guard
+aftermath
+reports
+incite 21 196 16 21
+incite 21 196 16 21
+incite 21 196 16 21
+incite 21 196 16 21
+invite 21 196 16 21
+incite 21 196 12 71
+incite 21 196 12 71
+incite 21 196 12 71
+incite 21 196 12 71
+incite 21 196 12 71
+incite 21 196 12 71
+incite 21 196 12 71
+incite 21 196 12 71
+incite 21 196 12 71
+incite 21 196 12 71
+incite 21 196 12 71
+invite 21 196 12 71
+incite 23 2 18 142
+reports
+incite 23 2 18 142
+incite 23 2 18 142
+incite 23 2 18 142
+incite 23 2 18 142
+incite 23 2 18 142
+incite 23 2 18 142
+invite 23 2 18 142
+incite 23 2 25 116
+incite 23 2 25 116
+reports
+incite 23 2 25 116
+incite 23 2 25 116
+incite 23 2 25 116
+incite 23 2 25 116
+incite 23 2 25 116
+incite 23 2 25 116
+invite 23 2 25 116
+incite 23 2 13 191
+incite 23 2 13 191
+reports
+incite 23 2 13 191
+incite 23 2 13 191
+incite 23 2 13 191
+incite 23 2 13 191
+incite 23 2 13 191
+incite 23 2 13 191
+incite 23 2 13 191
+incite 23 2 13 191
+incite 23 2 13 191
+incite 23 2 13 191
+incite 23 2 13 191
+incite 23 2 13 191
+incite 23 2 13 191
+incite 23 2 13 191
+incite 23 2 13 191
+invite 23 2 13 191
+incite 23 2 13 167
+incite 23 2 13 167
+reports
+incite 23 2 13 167
+incite 23 2 13 167
+incite 23 2 13 167
+incite 23 2 13 167
+incite 23 2 13 167
+incite 23 2 13 167
+incite 23 2 13 167
+incite 23 2 13 167
+incite 23 2 13 167
+incite 23 2 10 189
+recruit 21 20 157 115
+attack 21 13 250 157 115
+siege 157 5
+regroup 8 157 115
+attack 8 13 250 157 37
+siege 157 5
+regroup 8 157 37
+attack 8 13 250 157 37
+siege 157 5
+regroup 8 157 37
+attack 8 13 250 157 37
+siege 157 5
+recruit 14 0 229 72
+attack 20 17 250 66 76
+siege 66 2
+regroup 20 76
+recruit 21 21 21 74 71
+reports
+incite 21 196 11 1
+incite 21 196 11 1
+incite 21 196 11 1
+incite 21 196 11 1
+incite 21 196 11 1
+incite 21 196 11 1
+incite 21 196 11 1
+invite 21 196 11 1
+invite 21 196 11 1
+reports
+incite 21 196 10 189
+incite 21 196 10 189
+incite 21 196 10 189
+incite 21 196 10 189
+incite 21 196 10 189
+incite 21 196 10 189
+incite 21 196 10 189
+incite 21 196 10 189
+incite 21 196 10 189
+guard
+aftermath
+regroup 14 76
+reports
+attack 14 11 370 229 72 68
+siege 229 2
+regroup 14 229 72 68
+recruit 23 4 2 191 77
+attack 23 18 370 2 191 77
+siege 2 2
+regroup 23 77 191
+invite 21 196 10 189
+incite 14 229 20 94
+incite 14 229 20 94
+incite 14 229 20 94
+incite 14 229 20 94
+incite 14 229 20 94
+reports
+attack 21 20 370 21 74 71
+siege 21 2
+regroup 14 74 71
+provision 14 323
+attack 14 11 190 72 74 71
+siege 72 0 -1 hold
+regroup 14 74 71
+supply 22 21 0 650
+supply 21 14 0 350
+attack 14 16 170 74 71 68 76
+siege 74 0 -1 hold
+recruit 21 11 49 189 145 1 212
+incite 21 196 20 94
+incite 21 196 20 94
+reports
+guard
+aftermath
+incite 21 196 20 94
+incite 21 196 20 94
+incite 21 196 20 94
+incite 21 196 20 94
+invite 21 196 20 94
+attack 21 12 142 94 49 189
+siege 94 0 -1 hold
+incite 21 196 25 4
+incite 21 196 25 4
+incite 21 196 25 4
+incite 21 196 25 4
+incite 21 196 25 4
+incite 21 196 25 4
+invite 21 196 25 4
+invite 21 196 25 4
+incite 21 196 11 20
+incite 21 196 11 20
+incite 21 196 11 20
+incite 21 196 11 20
+reports
+incite 21 196 11 20
+incite 21 196 11 20
+incite 21 196 11 20
+incite 21 196 11 20
+incite 21 196 11 20
+incite 21 196 11 20
+incite 21 196 11 20
+incite 21 196 11 20
+incite 21 196 11 20
+provision 23 462
+attack 23 18 474 191 77 142 116
+siege 191 0 -1 hold
+regroup 23 142 116 77
+incite 21 196 11 20
+incite 21 196 11 20
+incite 21 196 11 20
+incite 21 196 11 20
+incite 21 196 11 20
+invite 21 196 11 20
+attack 21 20 250 20 4
+siege 20 2 -1 hold
+reports
+guard
+aftermath
+incite 21 196 25 81
+incite 21 196 25 81
+incite 21 196 25 81
+incite 21 196 25 81
+incite 21 196 25 81
+incite 21 196 25 81
+incite 21 196 25 81
+incite 21 196 25 81
+incite 21 196 25 81
+reports
+guard
+aftermath
+regroup 16 4
+attack 16 14 154 74 71 4 68
+siege 74 0 -1 hold
+invite 21 196 25 81
+incite 21 196 26 209
+incite 21 196 26 209
+incite 21 196 26 209
+incite 21 196 26 209
+incite 21 196 26 209
+incite 21 196 26 209
+incite 21 196 26 209
+reports
+incite 21 196 26 209
+invite 21 196 26 209
+invite 21 196 26 209
+incite 21 196 7 148
+incite 21 196 7 148
+incite 21 196 7 148
+incite 21 196 7 148
+incite 21 196 7 148
+incite 21 196 7 148
+guard
+aftermath
+attack 21 20 202 209 81 145
+siege 209 0 -1 hold
+incite 21 196 7 148
+incite 21 196 7 148
+invite 21 196 7 148
+invite 21 196 7 148
+incite 21 196 4 149
+incite 21 196 4 149
+incite 21 196 4 149
+incite 21 196 4 149
+reports
+incite 21 196 4 149
+incite 21 196 4 149
+incite 21 196 4 149
+incite 21 196 4 149
+incite 21 196 4 149
+incite 21 196 4 149
+invite 21 196 4 149
+invite 21 196 4 149
+invite 21 196 4 149
+incite 21 196 3 3
+incite 21 196 3 3
+incite 21 196 3 3
+incite 21 196 3 3
+incite 21 196 3 3
+incite 21 196 3 3
+incite 21 196 3 3
+incite 21 196 3 3
+incite 21 196 3 3
+incite 21 196 3 3
+incite 21 196 3 3
+invite 21 196 3 3
+invite 21 196 3 3
+incite 21 196 28 60
+incite 21 196 28 60
+incite 21 196 28 60
+incite 21 196 28 60
+incite 21 196 28 60
+reports
+incite 21 196 28 60
+invite 21 196 28 60
+incite 21 196 28 147
+incite 21 196 28 147
+incite 21 196 28 147
+incite 21 196 28 147
+incite 21 196 28 147
+incite 21 196 28 147
+incite 21 196 28 147
+reports
+guard
+aftermath
+recruit 29 0 95
+attack 29 28 62 95
+siege 95 0 -1 hold
+incite 21 196 27 147
+incite 21 196 27 147
+invite 21 196 27 147
+invite 21 196 27 147
+incite 21 196 7 146
+incite 21 196 7 146
+incite 21 196 7 146
+reports
+incite 21 196 7 146
+incite 21 196 7 146
+incite 21 196 7 146
+incite 21 196 7 146
+incite 21 196 7 146
+incite 21 196 7 146
+incite 21 196 7 146
+incite 21 196 7 146
+incite 21 196 7 146
+reports
+incite 21 196 7 146
+incite 21 196 7 146
+incite 21 196 7 146
+incite 21 196 7 146
+incite 21 196 7 146
+incite 21 196 7 146
+invite 21 196 7 146
+incite 12 94 7 162
+incite 12 94 7 162
+reports
+incite 12 94 7 162
+incite 12 94 7 162
+incite 12 94 7 162
+incite 12 94 7 162
+incite 12 94 7 162
+incite 12 94 7 162
+incite 12 94 7 162
+incite 12 94 7 162
+incite 12 94 7 162
+incite 12 94 7 162
+incite 12 94 7 162
+incite 12 94 7 162
+invite 12 94 7 162
+incite 12 94 7 46
+incite 12 94 7 46
+incite 12 94 7 46
+incite 12 94 7 46
+incite 12 94 7 46
+reports
+invite 12 94 0 193
+recruit 12 9 94 193 162 49
+incite 12 94 7 46
+incite 12 94 7 46
+incite 12 94 7 46
+incite 12 94 7 46
+incite 12 94 7 46
+invite 12 94 7 46
+move 2 5 23
+reports
+guard
+aftermath
+regroup 8 211
+move 5 7 186
+move 8 7 211
+move 7 9 186
+move 21 20 147 146 60 148
+move 21 22 212 64
+incite 21 196 3 100
+incite 21 196 3 100
+incite 21 196 3 100
+incite 21 196 3 100
+incite 21 196 3 100
+incite 21 196 3 100
+incite 21 196 3 100
+incite 21 196 3 100
+invite 21 196 3 100
+invite 21 196 3 100
+move 21 22 149
+recruit 22 12 149 143 212
+recruit 22 4 64 149 143
+reports
+incite 21 196 4 232
+incite 21 196 4 232
+incite 21 196 4 232
+incite 21 196 4 232
+incite 21 196 4 232
+incite 21 196 4 232
+incite 21 196 4 232
+incite 21 196 4 232
+incite 21 196 4 232
+reports
+incite 21 196 4 232
+incite 21 196 4 232
+incite 21 196 4 232
+invite 21 196 4 232
+invite 21 196 4 232
+invite 21 196 4 232
+incite 21 196 17 190
+incite 21 196 17 190
+incite 21 196 17 190
+recruit 12 9 94 193 46 162 49
+attack 12 11 470 94 193 46 162 49
+siege 94 0 -1 hold
+regroup 12 49 162 193 46
+incite 21 196 17 190
+incite 21 196 17 190
+incite 21 196 17 190
+incite 21 196 17 190
+incite 21 196 17 190
+incite 21 196 17 190
+incite 21 196 17 190
+reports
+invite 21 196 17 190
+move 21 22 190
+attack 22 27 378 149 190 143 212
+siege 149 0 -1 hold
+regroup 28 149 190
+move 21 22 3 232
+recruit 28 3 149 95
+attack 28 27 82 149 95
+siege 149 0 -1 hold
+incite 21 196 18 89
+incite 21 196 18 89
+incite 21 196 18 89
+reports
+guard
+aftermath
+regroup 7 186
+incite 21 196 18 89
+incite 21 196 18 89
+incite 21 196 18 89
+incite 21 196 18 89
+incite 21 196 18 89
+incite 21 196 18 89
+incite 21 196 18 89
+incite 21 196 18 89
+incite 21 196 18 89
+reports
+incite 21 196 18 89
+incite 21 196 18 89
+incite 21 196 18 89
+incite 21 196 18 89
+incite 21 196 18 89
+incite 21 196 18 89
+incite 21 196 18 89
+incite 21 196 18 89
+incite 21 196 18 89
+reports
+invite 21 196 18 89
+invite 21 196 18 89
+incite 21 196 2 5
+incite 21 196 2 5
+incite 21 196 2 5
+incite 21 196 2 5
+incite 21 196 2 5
+incite 21 196 2 5
+incite 21 196 2 5
+reports
+incite 21 196 2 5
+incite 21 196 2 5
+incite 21 196 2 5
+incite 21 196 2 5
+incite 21 196 2 5
+incite 21 196 2 5
+incite 21 196 2 5
+invite 21 196 2 5
+invite 21 196 2 5
+incite 21 196 25 178
+incite 21 196 25 178
+incite 21 196 25 178
+incite 21 196 25 178
+incite 21 196 25 178
+incite 21 196 25 178
+incite 21 196 25 178
+incite 21 196 25 178
+incite 21 196 25 178
+incite 21 196 25 178
+incite 21 196 25 178
+incite 21 196 25 178
+incite 21 196 25 178
+incite 21 196 25 178
+incite 21 196 25 178
+invite 21 196 25 178
+move 21 14 5
+provision 14 364
+reports
+incite 21 196 17 185
+incite 21 196 17 185
+incite 21 196 17 185
+incite 21 196 17 185
+incite 21 196 17 185
+incite 21 196 17 185
+incite 21 196 17 185
+incite 21 196 17 185
+incite 21 196 17 185
+reports
+incite 21 196 17 185
+incite 21 196 17 185
+invite 21 196 17 185
+invite 21 196 17 185
+incite 21 196 4 32
+incite 21 196 4 32
+incite 21 196 4 32
+incite 21 196 4 32
+incite 21 196 4 32
+incite 21 196 4 32
+incite 21 196 4 32
+incite 21 196 4 32
+incite 21 196 4 32
+invite 21 196 4 32
+invite 21 196 4 32
+move 21 12 185
+incite 21 196 6 44
+incite 21 196 6 44
+incite 21 196 6 44
+incite 21 196 6 44
+incite 21 196 6 44
+incite 21 196 6 44
+incite 21 196 6 44
+incite 21 196 6 44
+incite 21 196 6 44
+incite 21 196 6 44
+incite 21 196 6 44
+reports
+move 22 19 232
+incite 21 196 6 158
+invite 21 196 6 158
+move 21 14 89
+incite 21 196 6 44
+invite 21 196 6 44
+invite 21 196 6 44
+invite 21 196 6 44
+incite 21 196 16 79
+reports
+incite 21 196 16 79
+incite 21 196 16 79
+incite 21 196 16 79
+incite 21 196 16 79
+incite 21 196 16 79
+incite 21 196 16 79
+incite 21 196 16 79
+incite 21 196 16 79
+invite 21 196 16 79
+reports
+supply 8 12 0 559
+recruit 12 2 193 46 185 162 49
+attack 12 11 490 193 46 185 162 49
+siege 193 0 -1 hold
+regroup 12 49 162 46 185
+move 21 12 44
+recruit 14 3 5 89 74
+attack 14 16 370 5 89 74
+siege 5 2 -1 hold
+regroup 14 5 74 89
+supply 21 20 0 252
+recruit 20 0 209 147
+attack 20 16 122 209 147
+siege 209 0 -1 hold
+incite 21 196 11 102
+incite 21 196 11 102
+incite 21 196 11 102
+incite 21 196 11 102
+incite 21 196 11 102
+incite 21 196 11 102
+incite 21 196 11 102
+incite 21 196 11 102
+incite 21 196 11 102
+reports
+provision 12 296
+incite 21 196 11 102
+incite 21 196 11 102
+incite 21 196 11 102
+incite 21 196 11 102
+incite 21 196 11 102
+incite 21 196 11 102
+incite 21 196 11 102
+incite 21 196 11 102
+reports
+guard
+aftermath
+regroup 20 209 147
+guard
+aftermath
+guard
+aftermath
+regroup 29 190
+attack 27 28 110 95
+siege 95 0 -1 hold
+supply 12 14 0 398
+incite 21 196 11 102
+invite 21 196 11 102
+invite 21 196 11 102
+incite 21 196 17 233
+incite 21 196 17 233
+move 12 8 185 162 46
+move 21 12 102 178
+guard
+aftermath
+regroup 28 149
+move 21 22 158 79
+supply 7 8 0 550
+attack 8 2 370 46 185 162
+siege 46 0 -1 hold
+regroup 5 46
+move 12 8 49 178
+recruit 5 1 46
+attack 8 2 210 115 178
+siege 115 0 -1 hold
+move 12 14 44 102
+move 21 12 1
+move 14 12 44 102 71
+guard
+aftermath
+regroup 5 49
+supply 21 12 180 0
+recruit 12 9 71 189 44
+attack 12 8 190 71 189 44
+siege 71 0 -1 hold
+move 14 20 89 68
+move 20 14 147 209
+move 14 20 209 147
+move 20 14 147 89
+move 14 20 147 89
+move 20 14 147 209
+reports
+guard
+aftermath
+regroup 19 95 149
+move 14 20 209 147
+move 20 14 147 89
+move 14 20 147 89
+move 20 14 147 209
+move 14 20 209 147
+move 20 14 147 89
+move 14 20 147 89
+move 20 14 147 209
+move 14 20 209 147
+reports
+move 20 14 147 89
+move 14 20 147
+move 20 14 147
+move 14 20 147
+move 20 14 147
+move 14 20 147
+move 20 14 147
+move 14 20 147
+move 20 14 147
+reports
+recruit 22 25 158 3 79
+attack 22 27 238 158 3 79
+siege 158 0 -1 hold
+regroup 22 3 79
+move 14 20 147
+move 20 14 147
+move 14 20 147
+move 20 14 147
+move 14 20 147
+move 20 14 147
+move 14 20 147
+reports
+move 19 22 95
+move 20 14 147
+supply 24 22 0 538
+attack 22 27 358 95 3 79
+siege 95 0 -1 hold
+regroup 22 3 79
+move 14 20 147
+move 20 14 147
+move 14 20 147
+move 20 14 147
+move 14 20 147
+move 20 14 147
+move 14 20 147
+move 20 14 147
+move 14 20 147
+move 20 14 147
+move 14 20 147
+move 20 14 147
+move 14 20 147
+move 20 14 147
+reports
+move 21 22 100 32
+supply 13 22 0 427
+recruit 22 20 100 3 32 79
+attack 22 27 394 100 3 32 79
+siege 100 0 -1 hold
+regroup 22 100 32
+recruit 22 7 100 32
+recruit 22 1 100 32
+attack 22 27 98 100 32
+siege 100 0 -1 hold
+move 14 20 147
+move 20 14 147
+reports
+move 20 23 209 68
+move 23 20 77 209
+move 20 23 209 77
+move 23 20 77 209
+move 20 23 209 77
+move 23 20 77 209
+move 20 23 209 77
+move 23 20 77 209
+move 20 23 209 77
+reports
+move 23 20 77 209
+move 20 23 209 77
+move 23 20 77 209
+move 20 23 209 77
+move 23 20 77 209
+move 20 23 209 77
+move 23 20 77 209
+move 20 23 209 77
+move 23 20 77 209
+reports
+provision 14 346
+incite 21 196 6 146
+incite 21 196 6 146
+invite 21 196 6 146
+invite 21 196 6 146
+incite 21 196 25 125
+incite 21 196 25 125
+incite 21 196 25 125
+incite 21 196 25 125
+reports
+incite 21 196 25 125
+invite 21 196 25 125
+invite 21 196 25 125
+invite 21 196 25 125
+invite 21 196 25 125
+invite 21 196 25 125
+incite 21 196 9 175
+incite 21 196 9 175
+incite 21 196 9 175
+move 23 20 116 68 120
+move 20 23 77 209 116
+move 23 20 209 116 77
+move 20 23 77 209 116
+move 23 20 209 116 77
+provision 20 368
+supply 21 14 128 0
+provision 14 204
+supply 14 20 0 409
+reports
+supply 23 20 80 0
+recruit 20 4 209 77 116 81 120 148 60
+attack 20 16 374 209 77 116 81 120 148 60
+siege 209 0 -1 hold
+regroup 20 81 148 120 77 116
+move 14 20 147
+incite 21 196 9 175
+incite 21 196 9 175
+incite 21 196 9 175
+incite 21 196 9 175
+move 20 23 147 77
+reports
+move 21 20 146 125
+move 20 23 81
+move 14 20 89
+move 20 23 89
+move 14 20 74
+incite 21 196 9 175
+invite 21 196 9 175
+invite 21 196 9 175
+incite 21 196 4 118
+reports
+incite 21 196 4 118
+incite 21 196 4 118
+incite 21 196 4 118
+incite 21 196 4 118
+incite 21 196 4 118
+incite 21 196 4 118
+incite 21 196 4 118
+incite 21 196 4 118
+incite 21 196 4 118
+reports
+move 20 14 116 120 146
+incite 21 196 4 118
+invite 21 196 4 118
+incite 21 196 26 205
+incite 21 196 26 205
+incite 21 196 26 205
+incite 21 196 26 205
+incite 21 196 26 205
+incite 21 196 26 205
+incite 21 196 26 205
+incite 21 196 26 205
+invite 21 196 26 205
+move 21 12 118
+incite 21 196 26 16
+incite 21 196 26 16
+incite 21 196 26 16
+incite 21 196 26 16
+incite 21 196 26 16
+incite 21 196 26 16
+incite 21 196 26 16
+incite 21 196 26 16
+incite 21 196 26 16
+incite 21 196 26 16
+incite 21 196 26 16
+incite 21 196 26 16
+incite 21 196 26 16
+incite 21 196 26 16
+reports
+incite 21 196 26 16
+incite 21 196 26 16
+invite 21 196 26 16
+invite 21 196 26 16
+incite 21 196 17 164
+incite 21 196 17 164
+incite 21 196 17 164
+incite 21 196 17 164
+incite 21 196 17 164
+reports
+incite 21 196 17 164
+incite 21 196 17 164
+incite 21 196 17 164
+incite 21 196 17 164
+incite 21 196 17 164
+incite 21 196 17 164
+invite 21 196 17 164
+invite 21 196 17 164
+incite 21 196 1 65
+reports
+incite 21 196 1 65
+incite 21 196 1 65
+incite 21 196 1 65
+incite 21 196 1 65
+incite 21 196 1 65
+incite 21 196 1 65
+incite 21 196 1 65
+incite 21 196 1 65
+incite 21 196 1 65
+reports
+incite 21 196 1 65
+incite 21 196 1 65
+invite 21 196 1 65
+invite 21 196 1 65
+invite 21 196 1 65
+move 21 20 16
+incite 21 196 1 27
+incite 21 196 1 27
+incite 21 196 1 27
+reports
+incite 21 196 1 27
+incite 21 196 1 27
+incite 21 196 1 27
+incite 21 196 1 27
+incite 21 196 1 27
+incite 21 196 1 27
+incite 21 196 1 27
+incite 21 196 1 27
+incite 21 196 1 27
+move 12 14 102 118
+move 21 12 205 164
+move 14 20 118
+move 12 14 205
+supply 12 14 0 472
+supply 12 14 26 0
+recruit 14 4 5 116 120 146 4 205
+supply 12 14 20 0
+recruit 14 1 5 116 120 146 4 205
+reports
+guard
+aftermath
+regroup 8 164
+reports
+move 14 21 5 102
+attack 14 11 70 116 120 146
+siege 116 0 -1 hold
+move 21 20 5
+move 20 14 5 16
+move 21 20 175 65
+move 20 14 118
+move 23 20 147
+attack 14 12 490 5 4 205 118
+siege 5 2 -1 hold
+regroup 14 4 205 118
+move 20 14 147
+reports
+move 23 20 77
+incite 21 196 1 195
+invite 21 196 1 195
+incite 21 196 1 27
+incite 21 196 1 27
+incite 21 196 1 27
+incite 21 196 1 27
+incite 21 196 1 27
+move 20 21 77 65
+move 23 20 81 89
+recruit 21 10 102 77 195 65
+attack 21 12 490 102 77 195 65
+siege 102 2 -1 hold
+regroup 21 195 65 77
+ally 2 24 61
+ally 5 29 56
+ally 5 29 56
+ally 5 29 56
+ally 3 29 56
+ally 6 29 56
+ally 6 29 56
+ally 6 29 56
+move 5 2 46 49
+supply 5 2 382 0
+provision 2 383
+supply 5 2 39 0
+recruit 2 4 46 115 178
+attack 2 1 370 46 115 178
+assault
+regroup 2 115 178
+move 8 2 71
+reports
+incite 21 196 1 27
+incite 21 196 1 27
+incite 21 196 1 27
+incite 21 196 1 27
+incite 21 196 1 27
+incite 21 196 1 27
+invite 21 196 1 27
+incite 21 196 0 144
+incite 21 196 0 144
+incite 21 196 0 144
+incite 21 196 0 144
+incite 21 196 0 144
+incite 21 196 0 144
+incite 21 196 0 144
+incite 21 196 0 144
+incite 21 196 0 144
+incite 21 196 0 144
+incite 21 196 0 144
+reports
+break 6 21
+incite 21 196 9 198
+incite 21 196 9 198
+incite 21 196 9 198
+incite 21 196 9 198
+incite 21 196 9 198
+incite 21 196 9 198
+incite 21 196 9 198
+incite 21 196 9 198
+reports
+incite 21 196 9 198
+incite 21 196 9 198
+incite 21 196 9 198
+invite 21 196 9 198
+incite 21 196 6 34
+incite 21 196 6 34
+incite 21 196 6 34
+incite 21 196 6 34
+incite 21 196 6 34
+reports
+incite 21 196 6 34
+incite 21 196 6 34
+incite 21 196 6 34
+incite 21 196 6 34
+incite 21 196 6 34
+invite 21 196 6 34
+incite 21 196 9 179
+incite 21 196 9 179
+incite 21 196 9 179
+incite 21 196 9 179
+incite 21 196 9 179
+incite 21 196 9 179
+incite 21 196 9 179
+incite 21 196 9 179
+incite 21 196 9 179
+incite 21 196 9 179
+incite 21 196 9 179
+incite 21 196 9 179
+reports
+incite 21 196 9 179
+incite 21 196 9 179
+incite 21 196 9 179
+incite 21 196 9 179
+incite 21 196 9 179
+incite 21 196 9 179
+incite 21 196 9 179
+incite 21 196 9 179
+invite 21 196 9 179
+invite 21 196 9 179
+invite 21 196 9 179
+incite 21 196 9 153
+incite 21 196 9 153
+incite 21 196 9 153
+incite 21 196 9 153
+incite 21 196 9 153
+incite 21 196 9 153
+incite 21 196 9 153
+incite 21 196 9 153
+incite 21 196 9 153
+incite 21 196 9 153
+incite 21 196 9 153
+incite 21 196 9 153
+incite 21 196 9 153
+incite 21 196 9 153
+incite 21 196 9 153
+incite 21 196 9 153
+incite 21 196 9 153
+incite 21 196 9 153
+incite 21 196 9 153
+incite 21 196 9 153
+incite 21 196 9 153
+incite 21 196 9 153
+incite 21 196 9 153
+incite 21 196 9 153
+invite 21 196 9 153
+reports
+ally 2 24 61
+ally 5 29 56
+ally 5 29 56
+ally 5 29 56
+ally 3 29 56
+ally 6 7 186
+ally 6 7 186
+ally 6 7 186
+ally 6 7 186
+ally 6 7 186
+incite 21 196 0 144
+incite 21 196 0 144
+incite 21 196 0 144
+incite 21 196 0 144
+incite 21 196 0 144
+incite 21 196 0 144
+incite 21 196 0 144
+invite 21 196 0 144
+reports
+incite 21 196 0 144
+invite 21 196 0 144
+move 21 24 198 34 179 77
+incite 21 144 1 194
+incite 21 144 1 194
+incite 21 144 1 194
+incite 21 144 1 194
+incite 21 144 1 194
+incite 21 144 1 194
+reports
+reward 21 144 100
+ally 6 7 186
+ally 6 7 186
+move 21 13 144 195 65
+reward 13 144 100
+move 13 8 144 195 65
+move 8 2 144 195 189
+supply 5 2 266 0
+provision 2 329
+reports
+supply 5 2 40 0
+recruit 2 2 144 115 71
+attack 2 1 370 144 115 71
+assault
+move 2 1 195
+recruit 1 1 144 115 71
+attack 1 0 370 144 115 71
+assault
+break 6 0
+reward 24 198 100
+move 24 21 198 179 77 34
+reports
+reward 21 198 100
+move 21 13 198 179 77 34
+reward 13 198 100
+move 13 8 198 179 77 34
+move 8 7 198 179 77 34
+recruit 7 1 198 179 77
+attack 7 9 370 198 179 77
+assault
+regroup 7 77 179
+reward 7 179 100
+attack 7 9 250 179 77
+assault
+regroup 7 77
+move 13 8 37
+move 8 7 37 65
+recruit 7 5 37 77 34 211
+attack 7 6 490 37 77 34 211
+assault
+regroup 7 211 34 77 176
+reward 0 144 100
+recruit 0 7 144
+move 0 1 144 115
+heal 1 144
+heal 1 144
+move 1 2 144 115
+move 2 5 144 115
+reports
+move 5 7 144 115
+recruit 7 2 144 77
+attack 7 9 250 144 77
+assault
+regroup 7 77
+reward 19 149 100
+move 19 22 149
+reward 22 149 100
+recruit 22 10 149
+move 22 13 149
+reward 13 149 100
+equip 13 149 1 3
+move 7 9 176
+move 13 8 149
+reward 8 149 100
+move 8 7 149
+reward 7 149 100
+move 7 9 115 149 77
+supply 7 9 0 550
+attack 9 6 370 149 77 115
+assault
+regroup 9 115 77
+incite 21 196 6 181
+incite 21 196 6 181
+incite 21 196 6 181
+incite 21 196 6 181
+incite 21 196 6 181
+incite 21 196 6 181
+incite 21 196 6 181
+incite 21 196 6 181
+incite 21 196 6 181
+incite 21 196 6 181
+incite 21 196 6 181
+incite 21 196 6 181
+reports
+incite 21 196 6 181
+incite 21 196 6 181
+incite 21 196 6 181
+incite 21 196 6 181
+incite 21 196 6 181
+incite 21 196 6 181
+incite 21 196 6 181
+invite 21 196 6 181
+invite 21 196 6 181
+invite 21 196 6 181
+reports
+invite 21 196 6 181
+invite 21 196 6 181
+incite 21 196 6 6
+incite 21 196 6 6
+incite 21 196 6 6
+incite 21 196 6 6
+incite 21 196 6 6
+incite 21 196 6 6
+incite 21 196 6 6
+incite 21 196 6 6
+guard
+aftermath
+regroup 24 142
+guard
+aftermath
+regroup 0 195
+ally 3 7 34
+ally 5 7 34
+ally 2 7 34
+ally 2 7 34
+ally 2 7 34
+ally 2 7 34
+ally 2 7 34
+incite 21 196 6 6
+incite 21 196 6 6
+reports
+incite 21 196 6 6
+invite 21 196 6 6
+invite 21 196 6 6
+invite 21 196 18 57
+invite 21 196 18 57
+move 21 13 57 6 181
+move 13 8 57 6 181
+move 8 7 57 6 181
+reward 7 57 100
+reports
+move 7 9 57 181
+supply 7 9 0 550
+attack 9 6 370 57 77 181
+assault
+regroup 9 77 181
+invite 21 196 3 194
+incite 21 196 10 136
+ally 2 7 34
+ally 2 7 34
+ally 2 7 34
+incite 21 196 10 136
+incite 21 196 10 136
+incite 21 196 10 136
+incite 21 196 10 136
+incite 21 196 10 136
+invite 21 196 10 136
+invite 21 196 10 136
+incite 21 136 23 111
+incite 21 136 23 111
+incite 21 136 23 111
+reports
+incite 21 136 23 111
+incite 21 136 23 111
+incite 21 136 23 111
+incite 21 136 23 111
+incite 21 136 23 111
+incite 21 136 23 111
+incite 21 136 23 111
+incite 21 136 23 111
+recruit 7 11 6 34 211 186
+reports
+recruit 7 1 6 34 211 186
+attack 7 6 490 6 34 211 186
+advance
+regroup 7 34
+supply 7 9 0 550
+attack 9 6 370 77 181 115
+advance
+break 5 21
+incite 21 136 26 7
+incite 21 136 26 7
+incite 21 136 26 7
+incite 21 136 26 7
+incite 21 136 26 7
+incite 21 136 26 7
+incite 21 136 26 7
+incite 21 136 26 7
+incite 21 136 26 7
+invite 21 136 26 7
+invite 21 136 26 7
+incite 21 136 28 63
+incite 21 136 28 63
+incite 21 136 28 63
+reports
+incite 21 136 28 63
+incite 21 136 28 63
+incite 21 136 28 63
+incite 21 136 28 63
+incite 21 136 28 63
+incite 21 136 28 63
+incite 21 136 28 63
+incite 21 136 28 63
+incite 21 136 28 63
+incite 21 136 28 63
+reports
+guard
+aftermath
+move 21 24 194
+attack 27 28 30 100
+siege 100 0 -1 hold
+incite 21 136 26 63
+incite 21 136 26 63
+invite 21 136 26 63
+invite 21 136 26 63
+reward 21 63 100
+move 21 22 63 7
+reward 22 63 100
+move 22 27 63 7
+reward 27 63 100
+move 21 22 136 27
+move 22 27 136 27
+move 24 22 194
+move 22 27 194
+supply 29 28 1177 0
+supply 28 27 997 0
+supply 22 27 0 790
+attack 27 25 610 63 7 194 32 136
+advance
+reports
+reward 24 142 100
+recruit 24 10 142
+move 20 21 81 89 68 148
+move 21 24 81 89 68 148
+provision 24 459
+attack 24 19 610 142 81 89 148 68
+advance
+heal 7 34
+reward 7 34 100
+recruit 7 10 34
+move 7 25 34
+heal 25 63
+move 6 7 77 181
+move 7 25 77 181
+move 2 8 49 178
+move 8 25 49 178
+supply 7 25 42 0
+recruit 25 9 63
+attack 25 26 610 63 77 34 181 178
+advance
+move 26 28 63 77
+invite 21 196 19 68
+ally 3 6 115
+move 26 28 181 178
+move 29 28 190
+supply 27 28 324 0
+supply 26 28 0 790
+attack 28 19 610 63 77 181 178 100
+advance
+regroup 24 181
+reward 14 147 100
+move 14 21 147 4 205
+move 21 24 147 4 68
+reward 24 147 100
+provision 24 490
+incite 21 196 19 97
+incite 21 196 19 97
+incite 21 196 19 97
+incite 21 196 19 97
+incite 21 196 19 97
+incite 21 196 19 97
+incite 21 196 19 97
+invite 21 196 19 97
+incite 21 196 23 111
+reports
+ally 2 6 115
+ally 2 6 115
+incite 21 196 23 111
+incite 21 196 23 111
+incite 21 196 23 111
+incite 21 196 23 111
+incite 21 196 23 111
+incite 21 196 23 111
+incite 21 196 23 111
+invite 21 196 23 111
+invite 21 196 23 111
+move 20 23 74
+reward 21 111 100
+move 21 24 111 97
+move 24 22 111 97 147
+reward 22 111 100
+supply 27 22 491 0
+supply 22 24 311 0
+provision 24 271
+supply 24 22 0 397
+reports
+attack 22 19 370 111 147 97
+advance
+reward 11 116 100
+equip 11 116 0 3
+move 11 14 116 120
+move 14 21 116 120
+move 21 22 116 120
+reward 22 116 100
+move 24 22 68
+incite 21 196 12 234
+incite 21 196 12 234
+incite 21 196 12 234
+reports
+move 22 27 64
+move 27 25 64
+move 25 9 64
+move 24 22 4 61
+incite 21 196 19 176
+incite 21 196 19 176
+incite 21 196 19 176
+incite 21 196 19 176
+incite 21 196 19 176
+incite 21 196 19 176
+reports
+incite 21 196 19 176
+invite 21 196 19 176
+invite 21 196 19 176
+invite 21 196 19 176
+incite 21 196 12 83
+incite 21 196 12 83
+incite 21 196 12 83
+incite 21 196 12 83
+invite 21 196 12 83
+move 21 24 205
+incite 21 196 12 234
+reports
+incite 21 196 12 234
+incite 21 196 12 234
+incite 21 196 12 234
+incite 21 196 12 234
+incite 21 196 12 234
+incite 21 196 12 234
+incite 21 196 12 234
+incite 21 196 12 234
+incite 21 196 12 234
+incite 21 196 12 234
+incite 21 196 12 234
+reports
+invite 21 196 12 234
+invite 21 196 12 234
+invite 21 196 12 234
+move 21 24 234 83
+incite 24 234 3 228
+incite 24 234 3 228
+incite 24 234 3 228
+incite 24 234 3 228
+incite 24 234 3 228
+incite 24 234 3 228
+incite 24 234 3 228
+supply 21 24 0 434
+attack 24 19 370 234 83 205
+advance
+regroup 24 205 83
+incite 21 196 10 228
+incite 21 196 10 228
+incite 21 196 10 228
+incite 21 196 10 228
+incite 21 196 10 228
+incite 21 196 10 228
+incite 21 196 10 228
+invite 21 196 10 228
+move 21 24 228
+move 22 24 116
+incite 21 196 19 92
+incite 21 196 19 92
+incite 21 196 19 92
+incite 21 196 19 92
+incite 21 196 19 92
+incite 21 196 19 92
+incite 21 196 19 92
+incite 21 196 19 92
+incite 21 196 19 92
+incite 21 196 19 92
+reports
+incite 21 196 19 92
+invite 21 196 19 92
+incite 21 196 17 233
+incite 21 196 17 233
+incite 21 196 17 233
+incite 21 196 17 233
+incite 21 196 17 233
+incite 21 196 17 233
+incite 21 196 17 233
+incite 21 196 17 233
+incite 21 196 17 233
+reports
+ally 3 26 34
+incite 21 196 17 233
+incite 21 196 17 233
+incite 21 196 17 233
+incite 21 196 17 233
+invite 21 196 17 233
+invite 21 196 17 233
+invite 21 196 17 233
+invite 21 196 17 233
+invite 21 196 17 233
+invite 21 196 17 233
+reports
+incite 21 196 1 81
+incite 21 196 1 81
+incite 21 196 1 81
+incite 21 196 1 81
+incite 21 196 1 81
+incite 21 196 1 81
+incite 21 196 1 81
+invite 21 196 1 81
+invite 21 196 1 81
+invite 21 196 1 81
+incite 21 196 1 156
+reports
+guard
+aftermath
+regroup 14 146
+ally 2 26 34
+incite 21 196 11 30
+incite 21 196 11 30
+incite 21 196 11 30
+incite 21 196 11 30
+incite 21 196 11 30
+incite 21 196 11 30
+incite 21 196 11 30
+incite 21 196 11 30
+incite 21 196 11 30
+incite 21 196 3 171
+incite 21 196 3 171
+incite 21 196 3 171
+incite 21 196 3 171
+incite 21 196 3 171
+incite 21 196 3 171
+incite 21 196 3 171
+incite 21 196 3 171
+incite 21 196 3 171
+incite 21 196 3 171
+reports
+incite 21 196 3 171
+invite 21 196 3 171
+incite 21 196 18 223
+incite 21 196 18 223
+incite 21 196 18 223
+incite 21 196 18 223
+incite 21 196 18 223
+incite 21 196 18 223
+incite 21 196 18 223
+invite 21 196 18 223
+reports
+invite 21 196 18 223
+incite 21 196 12 156
+incite 21 196 12 156
+incite 21 196 12 156
+incite 21 196 12 156
+incite 21 196 12 156
+incite 21 196 12 156
+incite 21 196 12 156
+incite 21 196 12 156
+incite 21 196 12 156
+reports
+incite 21 196 12 156
+incite 21 196 12 156
+incite 21 196 12 156
+incite 21 196 12 156
+incite 21 196 12 156
+incite 21 196 12 156
+incite 21 196 12 156
+incite 21 196 12 156
+invite 21 196 12 156
+invite 21 196 12 156
+reports
+reward 21 156 100
+move 21 24 156 171
+incite 21 196 17 47
+incite 21 196 17 47
+incite 21 196 17 47
+incite 21 196 17 47
+incite 21 196 17 47
+incite 21 196 17 47
+incite 21 196 17 47
+incite 21 196 17 47
+reports
+incite 21 196 17 47
+incite 21 196 17 47
+incite 21 196 17 47
+invite 21 196 17 47
+incite 21 196 11 127
+incite 21 196 11 127
+incite 21 196 11 127
+incite 21 196 11 127
+incite 21 196 11 127
+incite 21 196 11 127
+incite 21 196 12 114
+incite 21 196 12 114
+incite 21 196 12 114
+incite 21 196 12 114
+incite 21 196 12 114
+invite 21 196 12 114
+invite 21 196 12 114
+incite 21 196 11 127
+incite 21 196 11 127
+incite 21 196 11 127
+reports
+incite 21 196 11 127
+incite 21 196 11 127
+incite 21 196 11 127
+incite 21 196 11 127
+supply 22 24 0 114
+attack 24 19 490 156 228 171 116
+advance
+regroup 28 228 116 171
+move 21 22 47 81
+reward 22 47 100
+supply 13 22 0 390
+recruit 22 1 47 120 81 4
+reports
+attack 22 19 490 47 120 81 4
+advance
+break 2 21
+move 19 22 47 81
+move 22 13 47 81 68
+reward 13 47 100
+move 13 8 47 81 68
+move 8 2 47 81 68
+move 21 13 233 223
+move 13 8 233 157
+move 8 2 233 164
+ally 3 28 228
+ally 3 28 228
+move 2 8 47 81 189 68 233
+supply 7 8 248 679
+reward 8 47 100
+equip 8 47 3 2
+supply 5 8 213 0
+recruit 8 6 47 81 189 68 157
+attack 8 12 610 47 81 189 68 157
+advance
+move 21 12 92
+move 14 12 146
+reports
+guard
+aftermath
+regroup 5 164
+reward 0 71 100
+move 12 8 47 81 146 68 189
+supply 7 8 207 270
+recruit 8 6 47 81 146 189 68
+attack 8 2 270 47 81 146 189 68
+siege 47 0 -1 hold
+regroup 8 189 68 81 146
+heal 28 228
+reward 28 228 100
+equip 28 228 1 3
+equip 28 228 3 3
+recruit 28 10 228
+move 28 26 228 190
+reports
+reward 26 228 100
+equip 26 228 2 3
+equip 26 228 3 3
+move 26 25 228 190
+reward 25 228 100
+move 25 8 228 49
+reward 8 228 100
+move 8 12 228 81 146 49
+move 8 5 68 189
+supply 7 5 0 324
+recruit 5 3 189 68 23
+attack 5 2 370 189 68 23
+siege 189 0 -1 hold
+regroup 5 189 23 68
+attack 5 2 250 189 23
+siege 189 0 -1 hold
+move 21 12 114
+move 12 14 228 81
+move 14 12 228 81 118
+recruit 12 10 228 81 146 49 92 118
+attack 12 11 154 228 81 146 49 92 118
+siege 228 0 -1 hold
+move 11 12 228 81 146 49 92
+move 12 8 228 81 146 49 92
+move 8 2 228 81 146 49 92
+supply 7 8 0 985
+reports
+guard
+aftermath
+guard
+aftermath
+supply 8 2 0 715
+attack 2 4 610 228 81 146 49 189
+advance
+heal 28 116
+reward 28 116 100
+equip 28 116 3 3
+equip 28 116 1 3
+move 28 26 116
+heal 26 34
+heal 26 34
+reward 26 34 100
+equip 26 34 2 3
+reports
+equip 26 34 3 1
+move 26 25 34
+reward 25 34 100
+equip 25 34 3 3
+recruit 25 9 34
+move 25 8 34
+reward 8 34 100
+move 8 12 34
+move 24 21 83
+move 21 12 83
+supply 21 12 50 0
+reports
+recruit 12 20 34 83 114
+attack 12 4 370 34 83 114
+advance
+regroup 12 83
+invite 12 167 11 114
+invite 12 167 11 114
+invite 12 167 11 146
+supply 7 8 877 0
+supply 8 12 727 0
+recruit 12 29 146 83 114
+attack 12 4 370 146 83 114
+advance
+incite 12 167 14 127
+incite 12 167 14 127
+reports
+incite 12 167 14 127
+incite 12 167 14 127
+incite 12 167 14 127
+invite 12 167 14 127
+reward 12 127 100
+move 4 12 146 83
+move 20 21 125
+move 21 12 125
+move 24 21 205
+move 21 12 205
+supply 4 12 0 250
+reports
+supply 7 8 450 0
+supply 8 12 300 0
+reward 12 127 100
+equip 12 127 0 3
+supply 8 12 185 0
+equip 12 127 3 2
+supply 7 8 515 0
+supply 8 12 365 0
+equip 12 127 2 3
+supply 8 12 150 0
+reward 12 127 100
+supply 7 8 400 0
+supply 8 12 250 0
+equip 12 127 3 3
+supply 8 12 150 0
+recruit 12 10 127 146 125 83 205
+attack 12 14 610 127 146 125 83 205
+advance
+move 14 12 127 125
+move 12 4 127 125
+move 2 4 92
+move 5 2 164
+move 2 4 23
+supply 7 8 540 0
+supply 8 12 390 0
+supply 12 4 240 0
+reward 4 127 100
+recruit 4 3 127 125 92 23
+recruit 4 1 127 125 92 23
+attack 4 1 490 127 125 92 23
+advance
+reward 0 71 100
+incite 12 167 11 146
+invite 12 167 11 146
+invite 12 167 11 146
+reports
+incite 12 167 1 13
+incite 12 167 1 13
+reward 0 71 100
+incite 12 167 1 13
+incite 12 167 1 13
+incite 12 167 1 13
+incite 12 167 1 13
+incite 12 167 1 13
+incite 12 167 1 13
+reward 0 71 100
+incite 12 167 1 13
+reports
+ally 3 6 115
+ally 3 6 115
+ally 3 6 115
+ally 3 6 115
+incite 12 167 1 13
+incite 12 167 1 13
+incite 12 167 1 13
+incite 12 167 1 13
+incite 12 167 1 13
+invite 12 167 1 13
+reward 12 13 100
+equip 12 13 3 0
+move 12 4 13 146
+incite 12 167 11 160
+incite 12 167 11 160
+incite 12 167 11 160
+incite 12 167 11 160
+incite 12 167 11 160
+incite 12 167 11 160
+incite 12 167 11 160
+incite 12 167 11 160
+incite 12 167 11 160
+incite 12 167 11 160
+incite 12 167 11 160
+incite 12 167 11 160
+incite 12 167 11 160
+incite 12 167 11 160
+incite 12 167 11 160
+invite 12 167 11 160
+move 12 4 160
+recruit 4 1 13 146 160
+attack 4 1 370 13 146 160
+advance
+incite 12 167 11 188
+incite 12 167 11 188
+incite 12 167 11 188
+incite 12 167 11 188
+incite 12 167 11 188
+incite 12 167 11 188
+incite 12 167 11 188
+incite 12 167 11 188
+incite 12 167 11 188
+incite 12 167 11 188
+incite 12 167 11 188
+incite 12 167 11 188
+reports
+incite 12 167 11 188
+incite 12 167 11 188
+incite 12 167 11 188
+invite 12 167 11 188
+invite 12 167 11 188
+incite 12 167 11 133
+incite 12 167 11 133
+incite 12 167 11 133
+incite 12 167 11 133
+incite 12 167 11 133
+incite 12 167 11 133
+reports
+incite 12 167 11 133
+incite 12 167 11 133
+incite 12 167 11 133
+incite 12 167 11 133
+incite 12 167 11 133
+incite 12 167 11 133
+incite 12 167 11 133
+incite 12 167 11 133
+invite 12 167 11 133
+incite 12 167 1 119
+incite 12 167 1 119
+reports
+incite 12 167 1 119
+incite 12 167 1 119
+incite 12 167 1 119
+incite 12 167 1 119
+incite 12 167 1 119
+incite 12 167 1 119
+incite 12 167 1 119
+incite 12 167 1 119
+incite 12 167 1 119
+incite 12 167 1 119
+incite 12 167 1 119
+reports
+incite 12 167 1 119
+incite 12 167 1 119
+incite 12 167 1 119
+incite 12 167 1 119
+incite 12 167 1 119
+incite 12 167 1 119
+invite 12 167 1 119
+invite 12 167 1 119
+invite 12 167 1 119
+incite 12 167 1 124
+incite 12 167 1 124
+reports
+incite 12 167 1 124
+incite 12 167 1 124
+incite 12 167 1 124
+incite 12 167 1 124
+incite 12 167 1 124
+incite 12 167 1 124
+incite 12 167 1 124
+incite 12 167 1 124
+incite 12 167 1 124
+incite 12 167 1 124
+incite 12 167 1 124
+incite 12 167 1 124
+incite 12 167 1 124
+incite 12 167 1 124
+invite 12 167 1 124
+invite 12 167 1 124
+reward 12 124 100
+recruit 12 1 124
+move 12 4 124 188
+reward 4 124 100
+move 12 4 167
+attack 4 1 370 124 188 114
+advance
+regroup 2 188
+attack 0 1 130 71
+advance
+incite 4 167 11 86
+incite 4 167 11 86
+incite 4 167 11 86
+incite 4 167 11 86
+incite 4 167 11 86
+incite 4 167 11 86
+incite 4 167 11 86
+incite 4 167 11 86
+incite 4 167 11 86
+incite 4 167 11 86
+incite 4 167 11 86
+incite 4 167 11 86
+incite 4 167 11 86
+incite 4 167 11 86
+incite 4 167 11 86
+incite 4 167 11 86
+incite 4 167 11 86
+incite 4 167 11 86
+incite 4 167 11 86
+incite 4 167 11 86
+incite 4 167 11 86
+reports
+ally 3 4 167
+incite 4 167 11 86
+incite 4 167 11 86
+incite 4 167 11 86
+invite 4 167 11 86
+invite 4 167 11 86
+invite 4 167 11 86
+invite 4 167 11 86
+incite 4 86 11 28
+incite 4 86 11 28
+incite 4 86 11 28
+reports
+guard
+aftermath
+incite 4 86 11 28
+incite 4 86 11 28
+incite 4 86 11 28
+incite 4 86 11 28
+incite 4 86 11 28
+incite 4 86 11 28
+incite 4 86 11 28
+incite 4 86 11 28
+incite 4 86 11 28
+incite 4 86 11 28
+incite 4 86 11 28
+reports
+guard
+aftermath
+incite 4 86 11 28
+incite 4 86 11 28
+incite 4 86 11 28
+incite 4 86 11 28
+incite 4 86 11 28
+incite 4 86 11 28
+incite 4 86 11 28
+incite 4 86 11 28
+invite 4 86 11 28
+invite 4 86 11 28
+incite 4 86 11 99
+incite 4 86 11 99
+incite 4 86 11 99
+incite 4 86 11 99
+incite 4 86 11 99
+incite 4 86 11 99
+incite 4 86 11 99
+incite 4 86 11 99
+incite 4 86 11 99
+incite 4 86 11 99
+incite 4 86 11 99
+incite 4 86 11 99
+reports
+incite 4 86 11 99
+incite 4 86 11 99
+incite 4 86 11 99
+incite 4 86 11 99
+incite 4 86 11 99
+incite 4 86 11 99
+incite 4 86 11 99
+incite 4 86 11 99
+incite 4 86 11 99
+incite 4 86 11 99
+incite 4 86 11 99
+reports
+incite 4 86 11 99
+invite 4 86 11 99
+invite 4 86 11 99
+incite 4 86 14 126
+incite 4 86 14 126
+incite 4 86 14 126
+incite 4 86 14 126
+incite 4 86 14 126
+incite 4 86 14 126
+incite 4 86 14 126
+incite 4 86 14 126
+incite 4 86 14 126
+incite 4 86 14 126
+incite 4 86 14 126
+incite 4 86 14 126
+incite 4 86 14 126
+incite 4 86 14 126
+incite 4 86 14 126
+invite 4 86 14 126
+invite 4 86 14 126
+reward 4 126 100
+equip 4 126 2 3
+reports
+equip 4 126 3 3
+recruit 4 7 126
+move 4 12 99
+attack 4 11 370 126 28 86
+advance
+move 12 11 99 119
+move 2 4 164
+move 4 11 164
+supply 4 11 680 457
+reward 11 126 100
+recruit 11 5 126
+recruit 11 20 126 86 119 99
+reports
+attack 11 14 490 126 86 119 99
+advance
+break 3 14
+reward 14 126 100
+move 14 11 126 86 119
+move 11 4 126 86 119
+reward 4 126 100
+supply 1 4 0 430
+recruit 4 2 126 86 119
+attack 4 3 370 126 86 119
+advance
+move 3 4 126 119
+move 4 11 126 119
+guard
+aftermath
+regroup 23 175
+move 23 21 175
+move 21 12 175
+move 12 11 175
+supply 4 11 0 334
+move 11 14 126 175
+move 14 11 126 175
+attack 11 16 334 126 175 119
+siege 126 0 -1 hold
+regroup 11 119 175
+supply 4 11 0 250
+attack 11 16 250 119 175
+siege 119 3 -1 hold
+regroup 11 119 175
+supply 4 11 0 186
+attack 11 16 186 175 119
+siege 175 0 -1 hold
+incite 3 86 10 174
+reports
+incite 3 86 10 174
+incite 3 86 10 174
+incite 3 86 10 174
+incite 3 86 10 174
+incite 3 86 10 174
+incite 3 86 10 174
+incite 3 86 10 174
+incite 3 86 10 174
+incite 3 86 10 174
+invite 3 86 10 174
+invite 3 86 10 174
+invite 3 86 10 174
+reports
+guard
+aftermath
+guard
+aftermath
+guard
+aftermath
+supply 4 11 0 406
+supply 11 16 0 256
+attack 16 20 126 175
+siege 175 0 -1 hold
+invite 3 86 10 174
+incite 3 86 15 121
+incite 3 86 15 121
+incite 3 86 15 121
+incite 3 86 15 121
+incite 3 86 15 121
+incite 3 86 15 121
+incite 3 86 15 121
+incite 3 86 15 121
+guard
+aftermath
+regroup 23 175
+incite 3 86 15 121
+incite 3 86 15 121
+invite 3 86 15 121
+incite 3 86 18 199
+incite 3 86 18 199
+incite 3 86 18 199
+incite 3 86 18 199
+incite 3 86 18 199
+incite 3 86 18 199
+incite 3 86 18 199
+incite 3 86 18 199
+incite 3 86 18 199
+reports
+incite 3 86 18 199
+incite 3 86 18 199
+incite 3 86 18 199
+incite 3 86 18 199
+incite 3 86 18 199
+incite 3 86 18 199
+incite 3 86 18 199
+incite 3 86 18 199
+incite 3 86 18 199
+incite 3 86 18 199
+incite 3 86 18 199
+incite 3 86 18 199
+reports
+incite 3 86 18 199
+incite 3 86 18 199
+invite 3 86 18 199
+invite 3 86 18 199
+invite 3 86 18 199
+incite 3 86 14 45
+incite 3 86 14 45
+incite 3 86 14 45
+incite 3 86 14 45
+incite 3 86 14 45
+incite 3 86 14 45
+incite 3 86 14 45
+incite 3 86 14 45
+incite 3 86 14 45
+incite 3 86 14 45
+incite 3 86 14 45
+incite 3 86 14 45
+incite 3 86 14 45
+incite 3 86 14 45
+incite 3 86 14 45
+incite 3 86 14 45
+incite 3 86 14 45
+incite 3 86 14 45
+incite 3 86 14 45
+reports
+guard
+aftermath
+regroup 11 119
+guard
+aftermath
+guard
+aftermath
+guard
+aftermath
+attack 11 16 94 119
+siege 119 0 -1 hold
+attack 3 4 370 121 174 199
+siege 121 3 -1 hold
+regroup 2 174 199
+supply 1 2 240 332
+recruit 2 10 188 174
+attack 2 4 250 188 174
+siege 188 3 -1 hold
+regroup 2 188 174
+supply 1 2 0 156
+recruit 2 3 188 174
+attack 2 4 250 188 174
+siege 188 3 -1 hold
+regroup 2 188 174
+attack 2 4 50 174 188
+siege 174 0 -1 hold
+invite 3 86 14 45
+invite 3 86 14 45
+reports
+guard
+aftermath
+regroup 11 119
+attack 11 16 130 119
+siege 119 0 -1 hold
+attack 3 10 130 45
+advance
+incite 3 86 20 122
+incite 3 86 20 122
+incite 3 86 20 122
+incite 3 86 20 122
+incite 3 86 20 122
+incite 3 86 20 122
+incite 3 86 20 122
+invite 3 86 20 122
+recruit 23 1 74
+move 4 12 188
+attack 23 20 102 74
+siege 74 0 -1 hold
+incite 3 86 17 24
+incite 3 86 17 24
+incite 3 86 17 24
+incite 3 86 17 24
+incite 3 86 17 24
+incite 3 86 17 24
+incite 3 86 17 24
+incite 3 86 17 24
+incite 3 86 17 24
+reports
+incite 3 86 17 24
+incite 3 86 17 24
+incite 3 86 17 24
+incite 3 86 17 24
+incite 3 86 17 24
+incite 3 86 17 24
+incite 3 86 17 24
+incite 3 86 17 24
+incite 3 86 17 24
+incite 3 86 17 24
+incite 3 86 17 24
+incite 3 86 17 24
+reports
+incite 3 86 17 24
+incite 3 86 17 24
+incite 3 86 17 24
+incite 3 86 17 24
+invite 3 86 17 24
+move 21 20 176
+move 20 17 176
+incite 3 86 10 107
+incite 3 86 10 107
+incite 3 86 10 107
+incite 3 86 10 107
+incite 3 86 10 107
+incite 3 86 10 107
+incite 3 86 10 107
+incite 3 86 10 107
+incite 3 86 10 107
+incite 3 86 10 107
+incite 3 86 10 107
+incite 3 86 10 107
+incite 3 86 10 107
+incite 3 86 10 107
+incite 3 86 10 107
+incite 3 86 10 107
+incite 3 86 10 107
+reports
+incite 3 86 10 107
+incite 3 86 10 107
+incite 3 86 10 107
+incite 3 86 10 107
+incite 3 86 10 107
+incite 3 86 10 107
+incite 3 86 10 107
+incite 3 86 10 107
+incite 3 86 10 107
+incite 3 86 10 107
+invite 3 86 10 107
+move 3 10 107
+reports
+move 3 10 24 122
+incite 3 86 18 96
+incite 3 86 18 96
+incite 3 86 18 96
+incite 3 86 18 96
+incite 3 86 18 96
+incite 3 86 18 96
+incite 3 86 18 96
+incite 3 86 18 96
+incite 3 86 18 96
+incite 3 86 18 96
+incite 3 86 18 96
+incite 3 86 18 96
+incite 3 86 18 96
+incite 3 86 18 96
+incite 3 86 18 96
+invite 3 86 18 96
+invite 3 86 18 96
+incite 3 86 18 163
+incite 3 86 18 163
+incite 3 86 18 163
+incite 3 86 18 163
+incite 3 86 18 163
+incite 3 86 18 163
+reports
+incite 3 86 18 163
+incite 3 86 18 163
+incite 3 86 18 163
+incite 3 86 18 163
+incite 3 86 18 163
+incite 3 86 18 163
+incite 3 86 18 163
+incite 3 86 18 163
+incite 3 86 18 163
+incite 3 86 18 163
+incite 3 86 18 163
+incite 3 86 18 163
+incite 3 86 18 163
+invite 3 86 18 163
+move 10 16 107
+move 16 17 107
+move 17 18 107
+move 3 10 163
+incite 3 86 14 213
+incite 3 86 14 213
+incite 3 86 14 213
+incite 3 86 14 213
+incite 3 86 14 213
+incite 3 86 14 213
+incite 3 86 14 213
+incite 3 86 14 213
+incite 3 86 14 213
+incite 3 86 14 213
+incite 3 86 14 213
+incite 3 86 14 213
+incite 3 86 14 213
+incite 3 86 14 213
+incite 3 86 14 213
+incite 3 86 14 213
+incite 3 86 14 213
+incite 3 86 14 213
+invite 3 86 14 213
+reports
+incite 3 86 14 213
+invite 3 86 14 213
+invite 3 86 14 213
+invite 3 86 14 213
+reward 3 213 100
+move 3 10 213 96
+reward 10 213 100
+attack 10 15 490 213 122 163 96
+advance
+regroup 10 163
+incite 3 86 14 235
+incite 3 86 14 235
+incite 3 86 14 235
+incite 3 86 14 235
+incite 3 86 14 235
+reports
+incite 3 86 14 235
+incite 3 86 14 235
+incite 3 86 14 235
+incite 3 86 14 235
+incite 3 86 14 235
+incite 3 86 14 235
+incite 3 86 14 235
+incite 3 86 14 235
+incite 3 86 14 235
+incite 3 86 14 235
+incite 3 86 14 235
+incite 3 86 14 235
+incite 3 86 14 235
+reports
+incite 3 86 14 235
+incite 3 86 14 235
+incite 3 86 14 235
+incite 3 86 14 235
+invite 3 86 14 235
+invite 3 86 14 235
+incite 3 86 14 67
+incite 3 86 14 67
+incite 3 86 14 67
+incite 3 86 14 67
+incite 3 86 14 67
+incite 3 86 14 67
+incite 3 86 14 67
+reports
+incite 3 86 14 67
+incite 3 86 14 67
+incite 3 86 14 67
+incite 3 86 14 67
+incite 3 86 14 67
+incite 3 86 14 67
+incite 3 86 14 67
+incite 3 86 14 67
+incite 3 86 14 67
+incite 3 86 14 67
+incite 3 86 14 67
+incite 3 86 14 67
+incite 3 86 14 67
+reports
+incite 3 86 14 67
+incite 3 86 14 67
+incite 3 86 14 67
+invite 3 86 14 67
+invite 3 86 14 67
+reward 3 67 100
+move 3 10 67
+reward 10 67 100
+move 3 10 235
+attack 10 15 370 67 24 235
+advance
+regroup 10 235
+incite 3 86 14 132
+incite 3 86 14 132
+incite 3 86 14 132
+incite 3 86 14 132
+incite 3 86 14 132
+incite 3 86 14 132
+incite 3 86 14 132
+incite 3 86 14 132
+incite 3 86 14 132
+incite 3 86 14 132
+incite 3 86 14 132
+incite 3 86 14 132
+incite 3 86 14 132
+incite 3 86 14 132
+incite 3 86 14 132
+incite 3 86 14 132
+reports
+incite 3 86 14 132
+incite 3 86 14 132
+incite 3 86 14 132
+incite 3 86 14 132
+incite 3 86 14 132
+incite 3 86 14 132
+incite 3 86 14 132
+invite 3 86 14 132
+reward 3 132 100
+move 3 10 132
+reward 10 132 100
+attack 10 15 130 132
+advance
+search 26 116
+search 26 214
+search 26 10
+move 26 27 151
+move 27 22 151
+move 22 21 151
+move 26 27 10 214
+move 27 22 10 27
+move 22 21 10 27
+attack 21 14 370 151 27 10
+advance
+regroup 12 10
+search 9 64
+search 9 64
+attack 12 14 130 188
+advance
+sortie 16 14 68 119
+advance
+reports
+move 10 15 235
+recruit 15 3 132
+attack 15 16 130 132
+advance
