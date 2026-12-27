@@ -46,8 +46,8 @@ public partial class Main
         try
         {
             bool live=session!=null && page is not (Page.Title or Page.Pick);
-            var field=page==Page.Battle ? Battle.Current : null;
-            guide=new GuideBook(Rom,live?session!.Memory(0):null,live?session!.Context.Ruler:-1,field);
+            var field=page==Page.Battle ? Battle.Current : activeRound?.Start;
+            guide=new GuideBook(Rom,live?session!.Memory(0):null,live?(activeRound?.Context??session!.Context).Ruler:-1,field);
             guideQuery="";
             guideTab=tab;
             guideFilter=filter;

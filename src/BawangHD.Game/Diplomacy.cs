@@ -10,7 +10,7 @@ public partial class Main
     static Color ChanceColor(int threshold)=>new(ChanceTint(threshold));
     readonly OfficerSort envoySort=new();
     int ally;
-    AllianceOrder? alliance;
+    AllianceOrder? alliance=>ActiveOrder as AllianceOrder;
 
     string TreatyEnd(int months)
     {
@@ -93,7 +93,7 @@ public partial class Main
     {
         try
         {
-            alliance=new AllianceOrder(session!,Rom,ally,row);
+            commands.Current=new AllianceOrder(session!,Rom,ally,row);
             DrawAlliance();
         }
         catch(InvalidOperationException e) { status.Text=e.Message; }
@@ -165,7 +165,7 @@ public partial class Main
             Remember(prior);
             if(result==AllianceResult.Offered) { DrawAlliance(); return; }
             string name=OfficerName(session!.Memory(0)[0xf07+8*ally]);
-            alliance=null;
+            commands.Current=null;
             ShowMap(selectedCity);
             if(page!=Page.Map) return;
             status.Text=result switch

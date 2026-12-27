@@ -103,16 +103,22 @@ public sealed record Skirmish(int Row,IReadOnlyList<TroopOrder> Orders,IReadOnly
         (m[16],m[17])==(0xf2,0xd7) && m[18]<2 && m[0x57c]<2 &&
         m[0x42c]<237 && m[0x42c]==m[0x560+m[0x57c]] && m[0x5ac]<=100 && m[0x5b7]<=100;
 
-    internal static Skirmish Read(byte[] m,BattlePhase phase,bool responding)
+    internal static Skirmish Read(ReadOnlySpan<byte> m,BattlePhase phase,bool responding)
     {
         int row=phase switch { BattlePhase.Orders=>m[0x548],BattlePhase.DuelOffer=>m[18],_=>-1 };
         int offset=responding ? 0x554 : 0x550;
-        var orders=m.AsSpan(offset,4).ToArray().Select(n=>(TroopOrder)n).ToArray();
+        var orders=new TroopOrder[4];
         bool mid=m[0x54b]==1;
-        if (row>3 || m[responding ? 0x56d : 0x56c]>3 || orders.Any(n=>!Enum.IsDefined(n)) ||
-            orders.Skip(1).Contains(TroopOrder.Tactics) || orders[0]==TroopOrder.Tactics && !mid)
+        if(row>3 || m[responding ? 0x56d : 0x56c]>3)
             throw new InvalidDataException("无法核对阵形或军令。");
-        var squads=new List<Squad>();
+        for(int i=0;i<orders.Length;i++)
+        {
+            var order=(TroopOrder)m[offset+i];
+            if(!Enum.IsDefined(order) || order==TroopOrder.Tactics && (i!=0 || !mid))
+                throw new InvalidDataException("无法核对阵形或军令。");
+            orders[i]=order;
+        }
+        var squads=new List<Squad>(22);
         // CEE7 / D041 record the return phase before B548 clears the squads.
         // Counts at 0566/7 and positions can still belong to a previous fight.
         if (phase==BattlePhase.Orders && (m[0x54b],m[0x54c])==(responding ? (7,4) : (6,3)))
@@ -132,10 +138,10 @@ public sealed record Skirmish(int Row,IReadOnlyList<TroopOrder> Orders,IReadOnly
             };
             squads.Add(new((i<11)!=responding,corps,responding ? 15-x : x,y,hp){Slot=i});
         }
-        int Health(int index)=>m[index]==255 ? 0 : m[index];
+        static int Health(byte value)=>value==255 ? 0 : value;
         int side=responding?1:0;
         return new(row,Array.AsReadOnly(orders),squads.AsReadOnly(),
-            Health(responding ? 0x5b7 : 0x5ac),Health(responding ? 0x5ac : 0x5b7))
+            Health(m[responding ? 0x5b7 : 0x5ac]),Health(m[responding ? 0x5ac : 0x5b7]))
         {
             Attack=Strike.Read(m),MidFight=mid,EffectActive=Effect(m,side),Points=m[0x572+side],
             Art=phase==BattlePhase.ClashTactics?m[18]:phase==BattlePhase.ClashResult?ResultArt(m,responding):-1,

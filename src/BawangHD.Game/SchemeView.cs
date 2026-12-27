@@ -5,7 +5,7 @@ using System.Linq;
 
 public partial class Main
 {
-    SchemeOrder? scheme;
+    SchemeOrder? scheme=>ActiveOrder as SchemeOrder;
     bool schemeRecruit;
     int schemeCity,schemeRow;
     string SchemeName=>schemeRecruit?"招揽":"离间";
@@ -89,7 +89,7 @@ public partial class Main
     {
         try
         {
-            scheme=new SchemeOrder(session!,Rom,schemeRecruit,schemeCity,schemeRow,row);
+            commands.Current=new SchemeOrder(session!,Rom,schemeRecruit,schemeCity,schemeRow,row);
             DrawScheme();
         }
         catch(InvalidOperationException e) { status.Text=e.Message; }
@@ -136,7 +136,7 @@ public partial class Main
         {
             var result=order.Confirm();
             Remember(prior);
-            scheme=null;
+            commands.Current=null;
             ShowMap(selectedCity);
             if(page!=Page.Map) return;
             string name=OfficerName(order.Subject);

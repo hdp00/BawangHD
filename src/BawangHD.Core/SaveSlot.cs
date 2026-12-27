@@ -87,7 +87,7 @@ public static class SaveSlot
         bool rotate=true;
         if (File.Exists(file) && File.Exists(file+".bak"))
         {
-            try { _=GameSave.Inspect(file); }
+            try { rotate=GameSave.CanRotate(file); }
             catch(InvalidDataException) { rotate=false; }
         }
         Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(file))!);

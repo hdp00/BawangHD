@@ -9,11 +9,9 @@ public partial class Main
 {
     BattleRound? activeRound;
     bool roundPaused,roundFast;
-    bool repeatOrders=true;
-    int unchangedOrders,continuedOrders;
+    readonly BattlePresenter playback=new();
     Action<Skirmish>? refreshForces;
     Warband? warband;
-    double combatFrames;
     Button? changeOrders;
 
     void RequestNewOrders()
@@ -27,18 +25,9 @@ public partial class Main
 
     Action? refreshRoundControls;
 
-    static int CombatBudget(ref double remainder,double delta,double fps,bool fast,bool waiting)
-    {
-        // Catch up only the idle padding of a legacy replay after a native prompt.
-        remainder+=Math.Min(delta,.1)*(waiting?1680:fps*(fast?4:1));
-        int frames=(int)remainder;
-        remainder-=frames;
-        return frames;
-    }
-
     void TickSkirmish(double delta)
     {
-        int budget=CombatBudget(ref combatFrames,delta,session!.Fps,roundFast,activeRound!.WaitingAtPrompt);
+        int budget=playback.Budget(delta,session!.Fps,roundFast,activeRound!.WaitingAtPrompt);
         warband!.Animate((float)delta,roundFast);
         if(budget>0) AdvanceRound(budget);
     }
@@ -60,20 +49,19 @@ public partial class Main
         warband=null;
         changeOrders=null;
         refreshRoundControls=null;
-        combatFrames=0;
-        unchangedOrders=continuedOrders=0;
+        playback.Reset();
         refreshForces=null;
         activeRound=null;
     }
 
-    void PresentRound(BattleRound round,bool paused)
+    void PresentRound(BattleRound round,bool paused,OrderUndo? undo=null)
     {
         ClearRound();
         ObserveBattle(round.Start);
         activeRound=round;
         roundPaused=paused;
         roundFast=false;
-        Remember(round.Before);
+        Remember(playback.Resume(round,undo));
         if(round.EndingDay) DrawBattle(round.Start,PrimaryBattle,PauseBattle);
         else ShowClash(round.Start);
         if(!paused) PlayEffect(Effect.Drum);
@@ -155,10 +143,10 @@ public partial class Main
         Button toggle=null!;
         void Refresh()
         {
-            toggle.Text=repeatOrders?"连战 · 开":"连战 · 关";
-            StyleAction(toggle,repeatOrders);
+            toggle.Text=playback.Repeat?"连战 · 开":"连战 · 关";
+            StyleAction(toggle,playback.Repeat);
         }
-        toggle=ActionAt("",x,y,w,()=>{ repeatOrders=!repeatOrders; Refresh(); },false,h);
+        toggle=ActionAt("",x,y,w,()=>{ playback.Repeat=!playback.Repeat; Refresh(); },false,h);
         toggle.Name="ContinuousOrders";
         toggle.AddThemeFontSizeOverride("font_size",24);
         toggle.TooltipText="自动沿用本次军令。要求改令、单挑或战术提示时停下。";
@@ -244,24 +232,6 @@ public partial class Main
         status.MoveToFront();
     }
 
-    bool CanRepeatOrders(BattleRound round,Battlefield next,out string? reason)
-    {
-        reason=null;
-        // FinishRound has already checked that this is still the same pair.
-        // Only repeat an unchanged order, never an answer to a different prompt.
-        if(!repeatOrders || round.OrdersRequested || round.Start.Phase!=BattlePhase.Orders ||
-            next.Phase!=BattlePhase.Orders || next.Clash is not {MidFight:true} clash ||
-            clash.Orders[0]==TroopOrder.Tactics || clash.OfficerAlone && clash.Orders[0]==TroopOrder.Hold ||
-            !round.Start.Clash!.Orders.SequenceEqual(clash.Orders)) return false;
-        var prior=round.Start.Clash!;
-        bool still=prior.FriendlyHealth==clash.FriendlyHealth && prior.EnemyHealth==clash.EnemyHealth &&
-            prior.Squads.SequenceEqual(clash.Squads);
-        unchangedOrders=still?unchangedOrders+1:0;
-        if(unchangedOrders>=2) reason="双方位置和兵力连续未变，请调整军令。";
-        else if(++continuedOrders>64) reason="交战已久，请重新确认军令。";
-        return reason==null;
-    }
-
     void AdvanceRound(int budget)
     {
         var round=activeRound!;
@@ -274,7 +244,7 @@ public partial class Main
                 else UpdateSquads(round.Display);
                 return;
             }
-            if(CanRepeatOrders(round,next,out var reason))
+            if(playback.CanRepeatOrders(round,next,out var reason))
             {
                 // Each segment still has a native restore point for saving. Keep
                 // the display, controls and one rewind entry for the player's order.
@@ -290,7 +260,7 @@ public partial class Main
         }
         catch(Exception ex) when(ex is InvalidOperationException or InvalidDataException)
         {
-            if(history.Count>0 && ReferenceEquals(history[^1].Bytes,round.Before)) history.RemoveAt(history.Count-1);
+            history.DropLatest(round.Before);
             ClearRound();
             ShowBattle();
             status.Text=ex.Message;

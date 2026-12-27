@@ -5,8 +5,8 @@ using System.Linq;
 
 public partial class Main
 {
-    GovernorOrder? governor;
-    ScoutOrder? scout;
+    GovernorOrder? governor=>ActiveOrder as GovernorOrder;
+    ScoutOrder? scout=>ActiveOrder as ScoutOrder;
     readonly OfficerSort intelSort=new();
 
     void ReviewGovernor()
@@ -17,7 +17,7 @@ public partial class Main
 
     void DrawGovernor(GovernorOrder order)
     {
-        governor=order;
+        commands.Current=order;
         Reset(Page.Appoint);
         TextAt(order.Source.Name+"　 /　 驻将",104,103,26,gold);
         TextAt("任命太守",98,174,58,ivory,true);
@@ -76,7 +76,7 @@ public partial class Main
     void ScoutAgain()=>ScoutStep(s=>s.ChooseAgain(),()=>ShowMap(selectedCity,scouting:true));
     void EndScouting()=>ScoutStep(s=>s.End(),()=>
     {
-        scout=null;
+        commands.Current=null;
         ShowMap(selectedCity);
     });
 

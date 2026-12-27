@@ -4,8 +4,7 @@ using Godot;
 
 public partial class Main
 {
-    RecordOrder? recordOrder;
-    RecordOrder? queuedHandoff;
+    RecordOrder? recordOrder=>ActiveOrder as RecordOrder;
     int reportCity;
 
     void ReviewMonth()
@@ -16,7 +15,7 @@ public partial class Main
 
     void DrawMonth(RecordOrder order)
     {
-        recordOrder=order;
+        commands.Current=order;
         Reset(Page.Record);
         var ram=session!.Memory(0);
         CityDesk(order.Source,ram,"月末核对",order.Orders);
@@ -283,7 +282,7 @@ public partial class Main
 
     void DrawMonthAdvance(RecordOrder order,bool paused)
     {
-        recordOrder=order;
+        commands.Current=order;
         monthPaused=paused;
         monthFast=false;
         monthClock=0;
@@ -411,16 +410,16 @@ public partial class Main
         {
             if(order.StepMonth(budget))
             {
-                recordOrder=null;
+                commands.Current=null;
                 FinishMonth(order,Calendar.Read(session!.Memory(0)));
             }
             else UpdateMonth();
         }
         catch(Exception e) when(e is InvalidOperationException or System.IO.InvalidDataException)
         {
-            if(history.Count>0) history.RemoveAt(history.Count-1);
+            history.DropLatest();
             order.Dispose();
-            recordOrder=null;
+            commands.Current=null;
             Resume(new(null,null));
             status.Text=e.Message;
         }

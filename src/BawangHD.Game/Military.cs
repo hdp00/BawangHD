@@ -3,7 +3,7 @@ using System;
 
 public partial class Main
 {
-    RecruitOrder? recruitment;
+    RecruitOrder? recruitment=>ActiveOrder as RecruitOrder;
     bool allocationFromMap; // Legacy saves opened from the former map shortcut.
     int requested;
 
@@ -64,7 +64,7 @@ public partial class Main
     {
         try
         {
-            recruitment=new RecruitOrder(session!,Rom,requested);
+            commands.Current=new RecruitOrder(session!,Rom,requested);
             Allocate();
         }
         catch(InvalidOperationException e)

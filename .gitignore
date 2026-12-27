@@ -11,6 +11,8 @@ __pycache__/
 *.nes
 *.sav
 *.bwh
+*.bwh.rejected
+*.bwh.bak
 *.bwh.battle.json
 *.bwh.battle.json.tmp
 *.dll

@@ -7,7 +7,7 @@ using System.Linq;
 // orders, never the road network. The cartridge has two entries for each road.
 internal partial class CityRoads : Node2D
 {
-    internal readonly List<(int From,int To)> Links=new();
+    internal IReadOnlyList<(int From,int To)> Links=[];
     internal Vector2[] Pins=[];
     internal int Selected;
     internal float Unit;
@@ -25,14 +25,19 @@ internal partial class CityRoads : Node2D
 
     public override void _Draw()
     {
-        foreach(bool active in new[]{false,true})
+        DrawRoads(false);
+        DrawRoads(true);
+    }
+
+    void DrawRoads(bool active)
+    {
+        var stroke=Stroke(active);
+        Vector2[] path=new Vector2[2];
         foreach(var (a,b) in Links)
         {
             if(active!=(a==Selected || b==Selected)) continue;
-            var from=Pins[a];
-            var to=Pins[b];
-            Vector2[] path=[from,to];
-            var stroke=Stroke(active);
+            path[0]=Pins[a];
+            path[1]=Pins[b];
             if(active && !Strategic) DrawPolyline(path,new Color("ffb62a50"),13*Unit,true);
             DrawPolyline(path,stroke.Edge,stroke.EdgeWidth,true);
             DrawPolyline(path,stroke.Ink,stroke.Width,true);
@@ -42,16 +47,26 @@ internal partial class CityRoads : Node2D
 
 public partial class Main
 {
+    // Only topology is fixed by the verified cartridge. Pins, highlighting
+    // and permission to issue a command still depend on the current view.
+    IReadOnlyList<(int From,int To)>? roadLinks;
+    IReadOnlyList<(int From,int To)> ReadRoadLinks(int count)
+    {
+        var links=new List<(int From,int To)>();
+        for(int i=0;i<count;i++)
+            for(int j=i+1;j<count;j++)
+                if(Adjacent(i,j)) links.Add((i,j));
+        return links.AsReadOnly();
+    }
+
     void Roads(City[] cities,int left,int top,int width,int selected=-1)
     {
         var layer=new CityRoads {
+            Links=roadLinks??=ReadRoadLinks(cities.Length),
             Selected=selected,Unit=width/1440f,
             Strategic=page is Page.Map or Page.Target or Page.SchemeMap or Page.ScoutMap,
             Pins=cities.Select(c=>Pin(c,left,top,width)).ToArray()
         };
-        for(int i=0;i<cities.Length;i++)
-            for(int j=i+1;j<cities.Length;j++)
-                if(Adjacent(i,j)) layer.Links.Add((i,j));
         panel.AddChild(layer);
     }
 }

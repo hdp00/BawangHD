@@ -8,12 +8,11 @@ using File = System.IO.File;
 
 public partial class Main
 {
-    ExpeditionOrder? expedition;
+    ExpeditionOrder? expedition=>ActiveOrder as ExpeditionOrder;
     readonly SortedSet<int> marchRows=new();
     int marchTarget,commander,marchGold,marchRice;
     bool retargetingMarch;
     readonly OfficerSort marchSort=new();
-    string MarchPath=>Path.Combine(Path.GetDirectoryName(SlotPath)!,"latest-march.bwh");
     byte[]? cartridge;
     byte[] Rom=>cartridge??=File.ReadAllBytes(Path.Combine(BaseDir,"local/game.nes"));
 
@@ -271,16 +270,17 @@ public partial class Main
 
     void ReviewMarch()
     {
-        try { expedition=new ExpeditionOrder(session!,Rom,marchTarget,marchRows.ToArray(),commander,marchGold,marchRice); }
+        ExpeditionOrder order;
+        try { order=new ExpeditionOrder(session!,Rom,marchTarget,marchRows.ToArray(),commander,marchGold,marchRice); }
         catch (InvalidOperationException e) { status.Text=e.Message; return; }
-        DrawMarch(expedition);
+        DrawMarch(order);
     }
 
     void BackFromMarchReview()=>MarchRoster(Math.Max(0,2*commander));
 
     void DrawMarch(ExpeditionOrder order)
     {
-        expedition=order;
+        commands.Current=order;
         Reset(Page.MarchReview);
         TextAt("出 征　 /　 核 对 军 令",103,78,26,gold);
         TextAt(order.Unopposed?"进驻"+order.Target.Name:order.Target.Name+"之战",97,155,65,ivory,true);

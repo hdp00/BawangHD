@@ -21,9 +21,8 @@ public partial class Main
     {
         targeting|=scheming;
         if(!targeting) rosterRow=-1;
-        if(queuedHandoff is {} handoff)
+        if(commands.TakeHandoff() is {} handoff)
         {
-            queuedHandoff=null;
             selectedCity=session!.Context.City;
             DrawMonthAdvance(handoff,false);
             return;

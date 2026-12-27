@@ -3,7 +3,7 @@ using System;
 
 public partial class Main
 {
-    MarketOrder? market;
+    MarketOrder? market=>ActiveOrder as MarketOrder;
     int tradeRice;
 
     void OpenMarket(bool sell,int quantity=0)
@@ -36,7 +36,7 @@ public partial class Main
 
     void DrawMarket(MarketOrder order,int quantity)
     {
-        market=order;
+        commands.Current=order;
         tradeRice=quantity;
         var city=order.Source;
         Reset(Page.Market);
@@ -75,7 +75,7 @@ public partial class Main
 
     void DrawTrade(MarketOrder order)
     {
-        market=order;
+        commands.Current=order;
         tradeRice=order.Quantity;
         var city=order.Source;
         Reset(Page.MarketReview);

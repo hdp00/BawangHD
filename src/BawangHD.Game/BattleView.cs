@@ -141,6 +141,104 @@ public partial class Main
         }
         bool waiting=field.Defending && field.Phase is BattlePhase.Arrival or BattlePhase.Deployment;
         TextAt(waiting ? "敌军先行" : (field.EnemyTurn ? "敌军机动力　" : "机动力　")+field.Mobility,1215,39,27,gold);
+        var (exposed,movementChart,tacticChart)=DrawTacticalMap(field,land,cities,ram);
+        TextAt(field.Defending ? $"守卫{cities[city].Name}　·　{cities[field.Attack.City].Name}来攻" : "战 场 军 令",1508,38,24,gold);
+        string caption=VillageName(field.Visit?.Service) ??
+            (field.Defending && field.Phase==BattlePhase.Arrival ? "敌军来袭" : PhaseText(field.Phase));
+        TextAt(caption,1504,84,47,ivory,true);
+        var cursor=field.Attack.Units.Concat(field.Defense.Units)
+            .FirstOrDefault(u=>u.Placed && u.X==field.CursorX && u.Y==field.CursorY);
+        var site=VillageName(VillageVisit.At(Rom,city,field.CursorX,field.CursorY));
+        string place=field.CursorX<0 ? "待布阵" : site ?? GroundNames[(int)land[field.CursorX,field.CursorY]];
+        TextAt(cursor==null ? place : $"{OfficerName(cursor.Officer)}　{cursor.Troops} 兵　"+
+            (field.RetreatChoices.Count>0 ? cities[city].Name : place),1508,160,23,muted);
+        Box(1508,217,365,2,"9e754a");
+        if(field.Promotion!=null || field.Ambush!=null)
+        {
+            DrawBattleNotice(field,proceed,menu);
+            return;
+        }
+        if(field.Inspected is {} inspected)
+        {
+            InspectPanel(field,inspected,ram);
+            return;
+        }
+        if(field.Visit is {} visit)
+        {
+            VillageControls(field,visit);
+            return;
+        }
+        if (field.Tactic!=null)
+        {
+            TacticControls(field,land,ram,tacticChart);
+            return;
+        }
+        bool rationCheck=field.Phase==BattlePhase.EndDay && field.Day<30;
+        TextAt(rationCheck ? "次日军粮预估" : $"我军　金 {field.Friendly.Gold:N0}　　 米 {field.Friendly.Rice:N0}",1508,245,25,gold);
+        if(field.Phase==BattlePhase.RetreatChoice)
+        {
+            RetreatCities(field,cities);
+            return;
+        }
+        if (field.Phase is BattlePhase.EnemyTactic or BattlePhase.EnemyTacticResult)
+        {
+            EnemyTacticControls(field);
+            return;
+        }
+        bool enemyReport=field.IncomingTarget!=null || field.Phase==BattlePhase.EnemyRetreat;
+        if(enemyReport) DrawIncoming(field,cities);
+        if(field.Phase==BattlePhase.Retreat)
+        {
+            DrawRetreatReview(field,cities);
+            return;
+        }
+        var forecast=field.NextRations;
+        bool attackerShort=rationCheck && forecast.Result==DefenseOutcome.AttackerOutOfRice;
+        bool guardShort=rationCheck && forecast.Result==DefenseOutcome.DefenderOutOfRice;
+        if(rationCheck)
+        {
+            void Stock(int y,string side,BattleArmy army,bool empty)
+            {
+                Box(1508,y,366,127,army==field.Friendly?"173d53":"542729");
+                Box(1508,y,5,127,empty?"ffba47":army==field.Friendly?"72c3db":"ed9876");
+                int after=army==field.Attack ? forecast.Attack : forecast.Defense;
+                TextAt($"{side}　米 {army.Rice:N0} → {after:N0}",1532,y+5,26,empty?gold:ivory,true);
+                TextAt($"兵力 {army.Troops:N0}　　日耗 {army.DailyRice}",1532,y+47,22,muted);
+                TextAt($"按当前兵力　{GrainDuration(army,field.Day)}",1532,y+82,21,empty?gold:muted);
+            }
+            Stock(304,field.Defending?"守军":"我军",field.Friendly,field.Defending?guardShort:attackerShort);
+            Stock(450,"敌军",field.Enemy,field.Defending?attackerShort:guardShort);
+            TextAt(guardShort?(field.Defending?"我军粮尽将失守":"守军仍可行动"):
+                attackerShort?(field.Defending?"敌军将粮尽撤围":"我军粮尽将撤围"):
+                exposed?"城寨无人驻守":field.Defending?"次日由敌军先行":"敌军行动后结算",
+                1508,624,31,gold,true);
+        }
+        bool picking=field.Phase is BattlePhase.SelectUnit or BattlePhase.Command;
+        bool acting=field.Phase is BattlePhase.Movement or BattlePhase.Target;
+        if(acting) DrawEngagement(field,cursor,ram,place);
+        if(!enemyReport && !rationCheck && !acting) DrawBattleUnits(field,cursor,ram,picking);
+        bool adjacentTarget=field.Enemy.Units.Any(u=>field.CanEngage(u.X,u.Y));
+        bool immobilized=field.Phase==BattlePhase.Command && field.UnitEffects[field.ActiveSlot]!=0;
+        DrawBattleActions(field,cities,cursor,site,picking,adjacentTarget,immobilized);
+        string hint=BattleHint(field,site,adjacentTarget,immobilized,attackerShort,guardShort,exposed);
+        status.Position=new Vector2(36,terrainCity==0?1006:981);
+        status.Text=hint;
+        if(movementChart!=null)
+        {
+            var label=status;
+            movementChart.Preview=info=>
+            {
+                if(movementChart.IsInsideTree() && label==status && movementChart.GetParent()==panel)
+                    label.Text=info.Length==0 ? hint : info;
+            };
+        }
+        status.MoveToFront();
+    }
+
+    (bool Exposed,TacticalChart? Movement,TacticalChart? Tactic) DrawTacticalMap(
+        Battlefield field,BattleTerrain land,City[] cities,byte[] ram)
+    {
+        int city=field.Defense.City;
         bool exposed=false;
         TacticalChart? movementChart=null,tacticChart=null;
         string UnitSummary(BattleUnit u)
@@ -192,18 +290,11 @@ public partial class Main
             exposed=DrawArmies(field,land);
             AddFieldSignal(field);
         }
+        return (exposed,movementChart,tacticChart);
+    }
 
-        TextAt(field.Defending ? $"守卫{cities[city].Name}　·　{cities[field.Attack.City].Name}来攻" : "战 场 军 令",1508,38,24,gold);
-        string caption=VillageName(field.Visit?.Service) ??
-            (field.Defending && field.Phase==BattlePhase.Arrival ? "敌军来袭" : PhaseText(field.Phase));
-        TextAt(caption,1504,84,47,ivory,true);
-        var cursor=field.Attack.Units.Concat(field.Defense.Units)
-            .FirstOrDefault(u=>u.Placed && u.X==field.CursorX && u.Y==field.CursorY);
-        var site=VillageName(VillageVisit.At(Rom,city,field.CursorX,field.CursorY));
-        string place=field.CursorX<0 ? "待布阵" : site ?? GroundNames[(int)land[field.CursorX,field.CursorY]];
-        TextAt(cursor==null ? place : $"{OfficerName(cursor.Officer)}　{cursor.Troops} 兵　"+
-            (field.RetreatChoices.Count>0 ? cities[city].Name : place),1508,160,23,muted);
-        Box(1508,217,365,2,"9e754a");
+    void DrawBattleNotice(Battlefield field,Action proceed,Action menu)
+    {
         void Notice(string message)
         {
             battleNoticeMenu=menu;
@@ -245,136 +336,68 @@ public partial class Main
             Notice($"{officer}遭遇{source}，损失 {ambush.Loss:N0} 兵。");
             return;
         }
-        if(field.Inspected is {} inspected)
-        {
-            InspectPanel(field,inspected,ram);
-            return;
-        }
-        if(field.Visit is {} visit)
-        {
-            VillageControls(field,visit);
-            return;
-        }
-        if (field.Tactic!=null)
-        {
-            TacticControls(field,land,ram,tacticChart);
-            return;
-        }
-        bool rationCheck=field.Phase==BattlePhase.EndDay && field.Day<30;
-        TextAt(rationCheck ? "次日军粮预估" : $"我军　金 {field.Friendly.Gold:N0}　　 米 {field.Friendly.Rice:N0}",1508,245,25,gold);
-        var units=field.Friendly.Units;
-        if(field.Phase==BattlePhase.RetreatChoice)
-        {
-            RetreatCities(field,cities);
-            return;
-        }
-        if (field.Phase is BattlePhase.EnemyTactic or BattlePhase.EnemyTacticResult)
-        {
-            EnemyTacticControls(field);
-            return;
-        }
-        bool enemyReport=field.IncomingTarget!=null || field.Phase==BattlePhase.EnemyRetreat;
-        if(enemyReport)
-        {
-            void ShowCombatant(BattleUnit unit,int y,bool friendly,string role)
-            {
-                string name=OfficerName(unit.Officer);
-                Box(1508,y,366,139,friendly?"173d53":"542729");
-                Box(1508,y,5,139,friendly?"72c3db":"ed9876");
-                TextAt(role,1530,y+14,21,gold);
-                TextAt(name,1530,y+48,32,ivory,true);
-                TextAt($"{unit.Troops:N0} 兵",1530,y+96,22,ivory);
-                if(!Portrait(name,1746,y+21,96))
-                    TextAt($"第 {UnitNumber(field,unit)} 队",1746,y+54,24,muted);
-            }
-            var attacker=field.Enemy.Units.Single(u=>u.Slot==field.EnemySlot);
-            ShowCombatant(attacker,312,false,field.IncomingTarget==null?"撤离":"来袭");
-            if(field.IncomingTarget is { } defender) ShowCombatant(defender,474,true,"迎战");
-            else
-            {
-                var destination=cities[field.EnemyRetreatCity];
-                Box(1508,474,366,139,"1d3744");
-                TextAt("退往",1530,490,21,gold);
-                TextAt(destination.Name,1530,533,38,ivory,true);
-            }
-        }
-        if (field.Phase==BattlePhase.Retreat)
-        {
-            bool all=!field.Defending && field.ActiveSlot==10;
-            bool commander=field.Defending && field.ActiveSlot==0;
-            var returning=units.Single(u=>u.Slot==field.ActiveSlot);
-            Box(1508,317,366,275,"1d3744");
-            Box(1508,317,5,275,"bf9454");
-            TextAt(commander || all ? "主将撤退" : "本队撤退",1534,340,43,ivory,true);
-            var target=cities[field.RetreatChoices[field.RetreatIndex].City];
-            string action=target.Owner<0?"进驻空城":"撤回";
-            TextAt($"{action}　{target.Name}",1534,422,26,gold);
-            TextAt($"{OfficerName(returning.Officer)}　{returning.Troops:N0} 兵",1534,477,25,ivory);
-            TextAt(commander ? $"撤退将失去{cities[city].Name}" : all ? "主将撤退将判为战败" : "其余部队继续作战",1534,533,23,gold);
-            bool shortage=field.Followers>field.SeatsAfterCommander;
-            if(field.Followers>0)
-            {
-                int seats=field.SeatsAfterCommander;
-                TextAt($"余部 {field.Followers} 将　邻城余 {seats} 位",1508,611,25,ivory);
-                string note=seats==0?"无空位，余部将失去退路":shortage?
-                    $"至少 {field.Followers-seats} 将无法安置":"可分批撤往不同城池";
-                TextAt(note,1508,652,23,shortage?new Color("ff9d78"):gold);
-            }
-            ActionAt(commander ? "确认放弃守城" : all ? "确认撤围" : "确认本队撤退",1508,722,366,PrimaryBattle,true,70);
-            ActionAt("返回选将",1508,814,366,BackBattle,false,60);
-            ActionAt("战场菜单",1508,914,366,PauseBattle,false,66);
-            TextAt("Tab　/　手柄 Start",1555,1001,21,muted);
-            status.Position=new Vector2(36,terrainCity==0?1006:981);
-            status.Text=shortage?"主将撤离后空位不足，未能安置的余部会离队。右键、Esc 或 B 取消。":"确认后立即撤退。右键、Esc 或 B 取消。";
-            status.MoveToFront();
+    }
 
-            return;
-        }
-        var forecast=field.NextRations;
-        bool attackerShort=rationCheck && forecast.Result==DefenseOutcome.AttackerOutOfRice;
-        bool guardShort=rationCheck && forecast.Result==DefenseOutcome.DefenderOutOfRice;
-        if(rationCheck)
+    void DrawIncoming(Battlefield field,City[] cities)
+    {
+        void ShowCombatant(BattleUnit unit,int y,bool friendly,string role)
         {
-            void Stock(int y,string side,BattleArmy army,bool empty)
-            {
-                Box(1508,y,366,127,army==field.Friendly?"173d53":"542729");
-                Box(1508,y,5,127,empty?"ffba47":army==field.Friendly?"72c3db":"ed9876");
-                int after=army==field.Attack ? forecast.Attack : forecast.Defense;
-                TextAt($"{side}　米 {army.Rice:N0} → {after:N0}",1532,y+5,26,empty?gold:ivory,true);
-                TextAt($"兵力 {army.Troops:N0}　　日耗 {army.DailyRice}",1532,y+47,22,muted);
-                TextAt($"按当前兵力　{GrainDuration(army,field.Day)}",1532,y+82,21,empty?gold:muted);
-            }
-            Stock(304,field.Defending?"守军":"我军",field.Friendly,field.Defending?guardShort:attackerShort);
-            Stock(450,"敌军",field.Enemy,field.Defending?attackerShort:guardShort);
-            TextAt(guardShort?(field.Defending?"我军粮尽将失守":"守军仍可行动"):
-                attackerShort?(field.Defending?"敌军将粮尽撤围":"我军粮尽将撤围"):
-                exposed?"城寨无人驻守":field.Defending?"次日由敌军先行":"敌军行动后结算",
-                1508,624,31,gold,true);
+            string name=OfficerName(unit.Officer);
+            Box(1508,y,366,139,friendly?"173d53":"542729");
+            Box(1508,y,5,139,friendly?"72c3db":"ed9876");
+            TextAt(role,1530,y+14,21,gold);
+            TextAt(name,1530,y+48,32,ivory,true);
+            TextAt($"{unit.Troops:N0} 兵",1530,y+96,22,ivory);
+            if(!Portrait(name,1746,y+21,96))
+                TextAt($"第 {UnitNumber(field,unit)} 队",1746,y+54,24,muted);
         }
-        bool picking=field.Phase is BattlePhase.SelectUnit or BattlePhase.Command;
-        bool acting=field.Phase is BattlePhase.Movement or BattlePhase.Target;
-        if(acting)
+        var attacker=field.Enemy.Units.Single(u=>u.Slot==field.EnemySlot);
+        ShowCombatant(attacker,312,false,field.IncomingTarget==null?"撤离":"来袭");
+        if(field.IncomingTarget is { } defender) ShowCombatant(defender,474,true,"迎战");
+        else
         {
-            var actor=units.Single(u=>u.Slot==field.ActiveSlot);
-            void Card(BattleUnit unit,bool ours,int y)
-            {
-                var name=OfficerName(unit.Officer);
-                Band(1508,y,366,134,ours?"164559":"622e2b",ours?"122b39":"332127");
-                Box(1508,y,4,134,ours?"83cde3":"f4a18b");
-                Portrait(name,1526,y+17,96);
-                TextAt((ours?"我方　":"目标　")+name,1634,y+18,25,ivory);
-                TextAt($"{unit.Troops:N0} 兵　体力 {ram[0x3c0+12*unit.Officer]}",1634,y+73,23,gold);
-            }
-            Card(actor,true,311);
-            if(field.Phase==BattlePhase.Target && cursor!=null && field.CanEngage(cursor.X,cursor.Y))
-                Card(cursor,false,462);
-            else if(field.Phase==BattlePhase.Movement)
-            {
-                TextAt("当前落点",1508,477,24,muted);
-                TextAt(place,1508,521,36,ivory,true);
-            }
+            var destination=cities[field.EnemyRetreatCity];
+            Box(1508,474,366,139,"1d3744");
+            TextAt("退往",1530,490,21,gold);
+            TextAt(destination.Name,1530,533,38,ivory,true);
         }
-        for(int i=0;!enemyReport && !rationCheck && !acting && i<units.Count;i++)
+    }
+
+    void DrawRetreatReview(Battlefield field,City[] cities)
+    {
+        bool all=!field.Defending && field.ActiveSlot==10;
+        bool commander=field.Defending && field.ActiveSlot==0;
+        var returning=field.Friendly.Units.Single(u=>u.Slot==field.ActiveSlot);
+        Box(1508,317,366,275,"1d3744");
+        Box(1508,317,5,275,"bf9454");
+        TextAt(commander || all ? "主将撤退" : "本队撤退",1534,340,43,ivory,true);
+        var target=cities[field.RetreatChoices[field.RetreatIndex].City];
+        string action=target.Owner<0?"进驻空城":"撤回";
+        TextAt($"{action}　{target.Name}",1534,422,26,gold);
+        TextAt($"{OfficerName(returning.Officer)}　{returning.Troops:N0} 兵",1534,477,25,ivory);
+        TextAt(commander ? $"撤退将失去{cities[field.Defense.City].Name}" : all ? "主将撤退将判为战败" : "其余部队继续作战",1534,533,23,gold);
+        bool shortage=field.Followers>field.SeatsAfterCommander;
+        if(field.Followers>0)
+        {
+            int seats=field.SeatsAfterCommander;
+            TextAt($"余部 {field.Followers} 将　邻城余 {seats} 位",1508,611,25,ivory);
+            string note=seats==0?"无空位，余部将失去退路":shortage?
+                $"至少 {field.Followers-seats} 将无法安置":"可分批撤往不同城池";
+            TextAt(note,1508,652,23,shortage?new Color("ff9d78"):gold);
+        }
+        ActionAt(commander ? "确认放弃守城" : all ? "确认撤围" : "确认本队撤退",1508,722,366,PrimaryBattle,true,70);
+        ActionAt("返回选将",1508,814,366,BackBattle,false,60);
+        ActionAt("战场菜单",1508,914,366,PauseBattle,false,66);
+        TextAt("Tab　/　手柄 Start",1555,1001,21,muted);
+        status.Position=new Vector2(36,terrainCity==0?1006:981);
+        status.Text=shortage?"主将撤离后空位不足，未能安置的余部会离队。右键、Esc 或 B 取消。":"确认后立即撤退。右键、Esc 或 B 取消。";
+        status.MoveToFront();
+    }
+
+    void DrawBattleUnits(Battlefield field,BattleUnit? cursor,byte[] ram,bool picking)
+    {
+        var units=field.Friendly.Units;
+        for(int i=0;i<units.Count;i++)
         {
             var unit=units[i];
             bool compact=units.Count>10;
@@ -387,7 +410,7 @@ public partial class Main
             if(!compact && Portrait(OfficerName(unit.Officer),x+7,y+6,39)) LeaveIconSpace(b,49);
             b.TooltipText=$"{OfficerName(unit.Officer)}　{unit.Troops:N0} 兵"+EffectLabel(field,unit);
         }
-        if (!enemyReport && !rationCheck && !acting && units.Count<=6)
+        if (units.Count<=6)
         {
             Band(1490,506,398,120,"17303e","192e38");
             Box(1490,506,398,2,"947549");
@@ -409,7 +432,32 @@ public partial class Main
                 Meter(left,603,1873-left,hp,CityFacilities.MaxHealth(Rom,watch.Officer),"8fbe8b");
             }
         }
-        bool adjacentTarget=field.Enemy.Units.Any(u=>field.CanEngage(u.X,u.Y));
+    }
+
+    void DrawEngagement(Battlefield field,BattleUnit? cursor,byte[] ram,string place)
+    {
+        var actor=field.Friendly.Units.Single(u=>u.Slot==field.ActiveSlot);
+        void Card(BattleUnit unit,bool ours,int y)
+        {
+            var name=OfficerName(unit.Officer);
+            Band(1508,y,366,134,ours?"164559":"622e2b",ours?"122b39":"332127");
+            Box(1508,y,4,134,ours?"83cde3":"f4a18b");
+            Portrait(name,1526,y+17,96);
+            TextAt((ours?"我方　":"目标　")+name,1634,y+18,25,ivory);
+            TextAt($"{unit.Troops:N0} 兵　体力 {ram[0x3c0+12*unit.Officer]}",1634,y+73,23,gold);
+        }
+        Card(actor,true,311);
+        if(field.Phase==BattlePhase.Target && cursor!=null && field.CanEngage(cursor.X,cursor.Y))
+            Card(cursor,false,462);
+        else if(field.Phase==BattlePhase.Movement)
+        {
+            TextAt("当前落点",1508,477,24,muted);
+            TextAt(place,1508,521,36,ivory,true);
+        }
+    }
+
+    void DrawBattleActions(Battlefield field,City[] cities,BattleUnit? cursor,string? site,bool picking,bool adjacentTarget,bool immobilized)
+    {
         string primary=field.Phase switch
         {
             BattlePhase.Arrival=>"开始布阵",
@@ -425,7 +473,6 @@ public partial class Main
             _=>"确认落点"
         };
         bool command=field.Phase==BattlePhase.Command;
-        bool immobilized=command && field.UnitEffects[field.ActiveSlot]!=0;
         if(picking)
         {
             var end=ActionAt("结束本日",1508,641,366,RequestEndDay,false,58);
@@ -457,7 +504,7 @@ public partial class Main
             if(field.Phase==BattlePhase.Target)
                 ActionGuide("近战",!adjacentTarget?"先返回选将":
                     field.CanEngage(field.CursorX,field.CursorY)?$"机动力  {field.Mobility} → {field.Mobility-2}":"点相邻敌军");
-            var action=ActionAt(primary,1508,722,366,field.Phase==BattlePhase.Movement?ConfirmMarch:PrimaryBattle,true,70);
+            var action=ActionAt(primary,1508,722,366,PrimaryBattle,true,70);
             if(field.Phase==BattlePhase.Target)
             {
                 action.Name="AttackTarget";
@@ -487,7 +534,12 @@ public partial class Main
         if(enemyNotes.Count>0)
             EnemyHistoryButton(1508,995,366,56);
         else TextAt("Tab　/　手柄 Start",1555,1001,21,muted);
-        string hint=field.Phase switch
+    }
+
+    static string BattleHint(Battlefield field,string? site,bool adjacentTarget,bool immobilized,
+        bool attackerShort,bool guardShort,bool exposed)
+    {
+        return field.Phase switch
         {
             BattlePhase.Arrival when field.Defending=>"蓝方为我军。请在金色区域布阵，守住城寨。敌军占领城寨即告失守。",
             BattlePhase.Arrival=>"蓝方为我军，红方为守军。开始布阵后，依次在金色区域内选位。",
@@ -521,19 +573,6 @@ public partial class Main
             BattlePhase.SiegeResult=>"战斗已经结束。",
             _=>"点击青色范围内的格子行军，点右侧确认落点。方向键逐格移动，右键或 B 撤回一步。"
         };
-        status.Position=new Vector2(36,terrainCity==0?1006:981);
-        status.Text=hint;
-        if(movementChart!=null)
-        {
-            var label=status;
-            movementChart.Preview=info=>
-            {
-                if(movementChart.IsInsideTree() && label==status && movementChart.GetParent()==panel)
-                    label.Text=info.Length==0 ? hint : info;
-            };
-        }
-        status.MoveToFront();
-
     }
 
     void InspectPanel(Battlefield field,BattleUnit unit,byte[] ram)
@@ -866,7 +905,7 @@ public partial class Main
         return b.PrepareEndDay();
     });
 
-    // A mouse move ends at the same unit. Keep it selected for another command,
+    // A confirmed move ends at the same unit. Keep it selected for another command,
     // unless a visit, ambush, turn change or other native interruption takes priority.
     void ConfirmMarch()=>CombinedBattleAction(b=>
     {
@@ -941,6 +980,7 @@ public partial class Main
     void PrimaryBattle()
     {
         var field=Battle.Current;
+        if(field.Phase==BattlePhase.Movement) { ConfirmMarch(); return; }
         if(field.Phase==BattlePhase.Target)
         {
             CombinedBattleAction(b=>{ b.Engage(); return b.EnterFormation(); });
@@ -1069,11 +1109,10 @@ public partial class Main
         BattlePhase.Duel=>b.ContinueDuel(),
         BattlePhase.Withdrawal=>b.AcknowledgeWithdrawal(),
         BattlePhase.Injury or BattlePhase.Fallen=>b.ReturnToField(),
-        BattlePhase.Movement=>b.FinishMove(),
         _=>throw new InvalidOperationException("此操作暂不可用。")
     };
 
-    int MarchStart=>history.FindLastIndex(h=>h.MarchStart);
+    int MarchStart=>history.MarchStart;
 
     void CancelMarch()
     {

@@ -31,7 +31,7 @@ public partial class Main
 
     void DrawSearch(DomesticOrder order)
     {
-        pending=order;
+        commands.Current=order;
         var report=order.Report!;
         var city=order.Source;
         var ram=session!.Memory(0);

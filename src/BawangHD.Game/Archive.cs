@@ -7,7 +7,6 @@ using File=System.IO.File;
 public partial class Main
 {
     sealed record BehindArchive(Control Panel,Label Status,Button[] Buttons,Control? Focus);
-    BehindArchive? archive;
 
     static string LocationName(SlotInfo info)=>info.Draft switch
     {
@@ -86,7 +85,6 @@ public partial class Main
     }
 
     enum Overlay { Menu, Archive, Sound, Help, Quit, ReportQuit, Backups, Exit, Guide, BattleReport }
-    Overlay overlay;
     bool guideFromMenu;
 
     void ExitGuide()
@@ -107,18 +105,8 @@ public partial class Main
     {
         if(next==Overlay.Guide && (archive==null || overlay!=Overlay.Guide))
             guideFromMenu=archive!=null && overlay==Overlay.Menu;
-        if (archive==null)
-        {
-            archive=new(panel,status,buttons.ToArray(),GetViewport().GuiGetFocusOwner());
-            panel.FocusBehaviorRecursive=FocusBehaviorRecursiveEnum.Disabled;
-            panel.MouseBehaviorRecursive=MouseBehaviorRecursiveEnum.Disabled;
-        }
-        else { RemoveChild(panel); panel.QueueFree(); }
+        screens.Open(this,next);
         musicButton=soundButton=null;
-        overlay=next;
-        panel=new Control { Size=new(1920,1080), ZIndex=10, MouseFilter=MouseFilterEnum.Stop };
-        AddChild(panel);
-        buttons.Clear();
         bool wide=next is Overlay.Archive or Overlay.Backups or Overlay.Guide;
         Box(0,0,1920,1080,wide?"07121ff7":"07121fa8");
         if (next==Overlay.BattleReport) return;
@@ -169,7 +157,6 @@ public partial class Main
         TextAt("Esc  /  B　返回",640,886,24,muted);
     }
 
-    string SuspendPath=>Path.Combine(Path.GetDirectoryName(SlotPath)!,"suspend.bwh");
 
     void RequestExit()
     {
@@ -304,18 +291,9 @@ public partial class Main
 
     void CloseArchive()
     {
-        if (archive==null) return;
-        RemoveChild(panel);
-        panel.QueueFree();
-        panel=archive.Panel;
-        status=archive.Status;
-        buttons.Clear();
-        buttons.AddRange(archive.Buttons);
-        var focus=archive.Focus;
-        archive=null;
+        if(archive==null) return;
+        var focus=screens.Close(this);
         musicButton=soundButton=null;
-        panel.FocusBehaviorRecursive=FocusBehaviorRecursiveEnum.Inherited;
-        panel.MouseBehaviorRecursive=MouseBehaviorRecursiveEnum.Inherited;
-        if (IsInstanceValid(focus)) focus!.GrabFocus();
+        if(IsInstanceValid(focus)) focus!.GrabFocus();
     }
 }

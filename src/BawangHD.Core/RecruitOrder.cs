@@ -5,6 +5,7 @@ namespace BawangHD;
 /// <summary>Keep the ROM's recruitment and troop editor speculative until the player accepts.</summary>
 public sealed class RecruitOrder : CityOrder
 {
+    public const int MaxAllocatedTroops=1099;
     public int Recruits { get; private set; }
     public int Cost { get; private set; }
     public int Reserve { get; private set; }
@@ -115,7 +116,7 @@ public sealed class RecruitOrder : CityOrder
         {
             int amount=ReadTroops(ram,i);
             // D82A checks before adjustment. With a full reserve, 999 can become 1099.
-            Require(amount<=1099,"存档兵力");
+            Require(amount<=MaxAllocatedTroops,"存档兵力");
             soldiers+=amount;
             int offset=0x3c8+Roster[i].Id*12;
             ram.AsSpan(offset,2).CopyTo(quoted.AsSpan(offset,2));

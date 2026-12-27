@@ -166,8 +166,10 @@ def retreat_routes(prg):
                     m[0x509], m[0x664+slot], m[0x628+slot] = slot, 51, 128*side
                     m[0x51e+side] = 1
                     run(0xbc2a, 0xbc92)
-                    assert m[0x6000+32*target] == faction and m[0x6000+32*target+17+size] == 51
-                    assert (m[0x52b], m[0x52c], m[0x664+slot]) == (51, target, 255)
+                    if not (m[0x6000+32*target] == faction and m[0x6000+32*target+17+size] == 51):
+                        raise ValueError("Unexpected retreat destination")
+                    if not ((m[0x52b], m[0x52c], m[0x664+slot]) == (51, target, 255)):
+                        raise ValueError("Unexpected withdrawing unit")
                     m[0x50b] = 0x11 if side else 2
                     after = run(0xcd6f, 0xcd93, 0xcd9c)
                     if case == 4 and after != 0xcd9c:
@@ -418,10 +420,12 @@ def tactic_rolls(prg):
                 m[0x63e0:0x63e2] = (100).to_bytes(2, 'little')
                 m[0x505] = 18
                 run(0xaa71, 0xaa9e)
-                assert m[0x63e0:0x63e2] == bytes(2) and m[0x4dc] == 10 and m[0x50] == 0
+                if not (m[0x63e0:0x63e2] == bytes(2) and m[0x4dc] == 10 and m[0x50] == 0):
+                    raise ValueError("Unexpected tactic setup")
                 threshold = 100
             else:
-                assert m[entry+3] == 0xb0
+                if not (m[entry+3] == 0xb0):
+                    raise ValueError("Unexpected tactic branch")
                 passed = entry+5+m[entry+4]
                 threshold = 0 if run(entry, 0xb84b, 0xb7ab, 0xb75c) == 0xb75c else m[0]
                 for roll in {max(0, threshold-1), threshold, 99}:
@@ -777,13 +781,15 @@ def prompts(prg):
         m[0x300], m[0x304] = a, b
         incoming = run(0xBFC7, 0xDC63, 0xBFDB)
         select = run(0xA0C1, 0xA0C6, 0xA0C7)
-        assert (select == 0xA0C7) == (incoming == 0xDC63)
+        if not ((select == 0xA0C7) == (incoming == 0xDC63)):
+            raise ValueError("Unexpected unit prompts")
         tactic = run(0xC06B, 0xDC63, 0xC07C)
         retreat = run(0xC186, 0xDC63, 0xC13A)
         clash[0x300], clash[0x304] = a, b
         fallen = acknowledge(0xA3D7, 0xCCA8, 0xA3F1)
         for entry, stop in [(0xA40A, 0xA46C), (0xA48B, 0xA4B4), (0xA4B8, 0xA4D7)]:
-            assert (acknowledge(entry, 0xCCA8, stop) == 0xCCA8) == (fallen == 0xCCA8)
+            if not ((acknowledge(entry, 0xCCA8, stop) == 0xCCA8) == (fallen == 0xCCA8)):
+                raise ValueError("Unexpected clash prompts")
         yield [a, b, int(incoming == 0xDC63), int(tactic == 0xDC63), int(retreat == 0xDC63), int(fallen == 0xCCA8)]
 
 
@@ -795,9 +801,11 @@ def surrender(prg):
             m[0x560:0x564] = bytes([176, 37, 3, 0] if side == 0 else [37, 176, 0, 3])
             threshold = m[0xd1e7+difficulty]
             m[0x5ac+11*side] = threshold
-            assert run(0xD1D8, 0xD1E6, 0xD1ED, y=11*side) == 0xD1E6
+            if not (run(0xD1D8, 0xD1E6, 0xD1ED, y=11*side) == 0xD1E6):
+                raise ValueError("Unexpected surrender at threshold")
             m[0x5ac+11*side] -= 1
-            assert run(0xD1D8, 0xD1E6, 0xD1ED, y=11*side) == 0xD1ED
+            if not (run(0xD1D8, 0xD1E6, 0xD1ED, y=11*side) == 0xD1ED):
+                raise ValueError("Unexpected surrender below threshold")
             # Resume on the accepted branch, before the text renderer runs.
             run(0xD27D, 0xD2A7, 0xD2D0)
             yield [side, difficulty, threshold, m[0x42c], *m[0x514:0x518], *m[0x560:0x564]]
@@ -825,7 +833,8 @@ def first_orders(prg):
             run(entry, stop)
             row = [responding, m[0x54b], m[0x54c], m[0x566], m[0x567], m[0x580], m[0x5c2]]
             run(0xB548, 0xB552)
-            assert all(v == 255 for v in m[0x580:0x5d8])
+            if not (all(v == 255 for v in m[0x580:0x5d8])):
+                raise ValueError("Unexpected initial squad slots")
             yield row
 
 
@@ -852,7 +861,8 @@ def market(prg):
             put(0, base)
             put(2, 0x492-1)
             run(0xC254, 0xC2B0)
-            assert amount <= read(0x490)
+            if not (amount <= read(0x490)):
+                raise ValueError("Unexpected market limit")
             run(0xC2EC, 0xC32B)
         price = read(0x42C)
         run(0xC420 if sell else 0xC345, 0xD568)
@@ -868,7 +878,8 @@ def cursors(prg):
             m[0x600:0x628] = bytes([255]*40)
             m[0x60a], m[0x61e] = x, y
             run(0xD68A, 0xD6CB)
-            assert (m[0], m[1]) == (x, y)
+            if not ((m[0], m[1]) == (x, y)):
+                raise ValueError("Unexpected cursor coordinates")
             yield [*scratch, *m[0x6f3f:0x6f43], m[0], m[1]]
 
 
@@ -1035,7 +1046,8 @@ def war_news(prg):
                 m[0x6f07+8*faction] = 100+faction
             m[0x6f0a+8*attacker] = 3
             run(0xA876, 0xA8CB)
-            assert m[0x6f8b] == 0xfe
+            if not (m[0x6f8b] == 0xfe):
+                raise ValueError("Unexpected war bulletin")
             m[0x6f0a+8*defender] = 3
             run(0xA876, 0xA8CC)
             run(0xAEB3 if won else 0xAEB9, 0xAEB8, 0xAEBE)

@@ -11,7 +11,21 @@ public sealed class BattleRound
     // still be in 01/02 after four blocks. Bound corrupt replays separately.
     internal const int Limit=16*Block;
     readonly NesSession session;
-    readonly PlayContext context;
+    readonly NesSession.Observer sample;
+    public PlayContext Context { get; }
+    // Optional UI undo metadata is never a source of live combat instructions.
+    public bool AcceptsUndo(byte[] anchor,int segments)
+    {
+        if(EndingDay || Start.Phase!=BattlePhase.Orders || segments is <1 or >64 ||
+           anchor.Length!=Before.Length || !anchor.AsSpan().StartsWith("BWH2"u8)) return false;
+        try
+        {
+            var prior=SaveSlot.Inspect(anchor);
+            long delta=startFrame-prior.Frame;
+            return prior.Context==Context && delta>=segments*Block && delta<=segments*Limit && delta%Block==0;
+        }
+        catch(InvalidDataException) { return false; }
+    }
     readonly long startFrame;
     bool ended;
     bool legacyTiming;
@@ -41,11 +55,12 @@ public sealed class BattleRound
             field.Phase==BattlePhase.Orders && field.Clash!.Orders[0]==TroopOrder.Tactics)
             throw new InvalidOperationException("当前没有待执行的军令。");
         this.session=session;
+        sample=Sample;
         Start=field;
         display=field.Clash;
         if(endingDay) dayWait=new BattleController(session).HandoffBlocks(field).GetEnumerator();
         Before=SaveSlot.Pack(session);
-        context=session.Context;
+        Context=session.Context;
         startFrame=session.Frame;
         // An intermediate frame is not a standalone battlefield prompt.
         session.Context=PlayContext.Raw;
@@ -131,7 +146,7 @@ public sealed class BattleRound
                         continue;
                     }
                     dayWait.Dispose();
-                    session.Context=context;
+                    session.Context=Context;
                     ended=true;
                     return new BattleController(session).FinishDay(Start);
                 }
@@ -140,7 +155,7 @@ public sealed class BattleRound
                     session.Inspect(WatchOrders);
                     if(ordersReady) return FinishCombat();
                 }
-                if(Elapsed%4==0) Sample();
+                if(Elapsed%4==0) session.Inspect(sample);
                 if(Elapsed%Block!=0) continue;
                 // Another A pulse is only valid during live movement by this same pair.
                 var m=session.Memory();
@@ -167,14 +182,14 @@ public sealed class BattleRound
 
     Battlefield FinishCombat()
     {
-        session.Context=context;
+        session.Context=Context;
         ended=true;
         return new BattleController(session).FinishRound(Start);
     }
 
-    void Sample()
+    // Read the current frame in place. Only the decoded display outlives the callback.
+    void Sample(ReadOnlySpan<byte> work,ReadOnlySpan<byte> ram)
     {
-        var work=session.Memory();
         WaitingAtPrompt=SameCombat(Start,work) && Elapsed>=24 && (
             (work[0],work[1],work[0x540],work[0x541])==(0xa3,0xac,3,2) ||
             Skirmish.IsDuelOffer(work) || work[0x540] is 4 or 5);

@@ -4,7 +4,7 @@ using System;
 
 public partial class Main
 {
-    RewardOrder? reward;
+    RewardOrder? reward=>ActiveOrder as RewardOrder;
     CommandDraft rewardPlan=new(DraftPage.Relief);
 
     void BeginRelief(City city)=>DrawReward(new(DraftPage.Relief,investment,firstOfficer,
@@ -43,7 +43,7 @@ public partial class Main
 
     void DrawReward(CommandDraft plan,RewardOrder? order=null,string focus="")
     {
-        reward=order;
+        commands.Current=order;
         rewardPlan=plan;
         var ram=session!.Memory(0);
         var city=City.ReadOpening(Rom,ram)[selectedCity];

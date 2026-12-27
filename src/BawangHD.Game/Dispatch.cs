@@ -6,7 +6,7 @@ using System.Linq;
 
 public partial class Main
 {
-    TransferOrder? transfer;
+    TransferOrder? transfer=>ActiveOrder as TransferOrder;
     int destination,sendGold,sendRice,sendTreasures;
     bool relocate;
     readonly SortedSet<int> movingRows=new();
@@ -200,9 +200,11 @@ public partial class Main
         // Save the editable party, before preparing the native order. Undo returns
         // here without constructing an intermediate confirmation screen.
         var prior=Checkpoint();
-        try { transfer=new TransferOrder(session!,Rom,destination,movingRows.ToArray()); }
+        TransferOrder order;
+        try { order=new TransferOrder(session!,Rom,destination,movingRows.ToArray()); }
         catch(InvalidOperationException e) { status.Text=e.Message; return; }
-        if(transfer.AwaitingAbandonment) DrawTransfer(transfer);
+        commands.Current=order;
+        if(order.AwaitingAbandonment) DrawTransfer(order);
         else ExecuteDispatch(prior);
     }
 
@@ -210,20 +212,21 @@ public partial class Main
     {
         if (relocate && movingRows.Count==0) { status.Text="请先选择武将。"; return; }
         if (!relocate && sendGold+sendRice+sendTreasures==0) { status.Text="请先设置运输数量。"; return; }
+        TransferOrder order;
         try
         {
-            transfer=relocate ? new TransferOrder(session!,Rom,destination,movingRows.ToArray())
+            order=relocate ? new TransferOrder(session!,Rom,destination,movingRows.ToArray())
                 : new TransferOrder(session!,Rom,destination,sendGold,sendRice,sendTreasures);
         }
         catch(InvalidOperationException e) { status.Text=e.Message; return; }
-        DrawTransfer(transfer);
+        DrawTransfer(order);
     }
 
     void DrawTransfer(TransferOrder order)
     {
-        transfer=order;
-        var src=transfer.Source;
-        var dst=transfer.Destination;
+        commands.Current=order;
+        var src=order.Source;
+        var dst=order.Destination;
         Reset(Page.DispatchReview);
         if(order.AwaitingAbandonment)
         {
@@ -267,10 +270,10 @@ public partial class Main
             Balance(464,"米","grain",src.Rice,src.Rice-sendRice);
             Balance(544,"宝物","pay-money",src.Treasures,src.Treasures-sendTreasures);
         }
-        Balance(641,"命令书","scroll-unfurled",transfer.Orders,transfer.Orders-1);
+        Balance(641,"命令书","scroll-unfurled",order.Orders,order.Orders-1);
         ActionAt(order.VacatesSource?"确认撤空"+src.Name:"执行指令",104,775,311,()=>ExecuteDispatch(),true,76).GrabFocus();
         ActionAt("重新选择",458,775,287,()=>Dispatch(),false,76);
-        status.Text=transfer.Orders==1?"本月最后一枚命令书，执行后将推进回合。":"取消不消耗资源。";
+        status.Text=order.Orders==1?"本月最后一枚命令书，执行后将推进回合。":"取消不消耗资源。";
     }
 
     void ExecuteDispatch(byte[]? prior=null)

@@ -178,10 +178,10 @@ public readonly record struct SaveSummary(SaveKind Kind,int Year,int Month,byte 
     internal bool Valid=>Enum.IsDefined(Kind) && Year is >=189 and <=355 && Month is >=1 and <=12 &&
         (Leader<237 || Leader==255);
 
-    internal static SaveSummary From(NesSession s,SaveKind kind)
+    internal static SaveSummary From(NesSession s,SaveKind kind,BattleRound? round=null)
     {
         var ram=s.Memory(0);
-        return new(kind,ram[0xf00]+100,ram[0xf01]+1,Opening.RulerId(ram,s.Context.Ruler));
+        return new(kind,ram[0xf00]+100,ram[0xf01]+1,Opening.RulerId(ram,(round?.Context??s.Context).Ruler));
     }
 }
 
@@ -229,8 +229,9 @@ public static class GameSave
     public static void WriteSlot(NesSession s,string file,SaveKind kind,CommandDraft? draft=null,
                                  CityOrder? order=null,BattleRound? round=null,MusicPosition? music=null)
     {
+        ValidateSelection(s,draft,order);
         var state=Pack(s,draft,order,round,music);
-        if(s.Context.Ruler>=0) state=Dated(state,SaveSummary.From(s,kind));
+        if((round?.Context??s.Context).Ruler>=0) state=Dated(state,SaveSummary.From(s,kind,round));
         SaveSlot.WritePacked(state,file);
     }
 
@@ -440,8 +441,55 @@ public static class GameSave
     }
 
     public static void Write(NesSession s,string file,CommandDraft? draft=null,CityOrder? order=null,BattleRound? round=null,
-                             MusicPosition? music=null)=>
+                             MusicPosition? music=null)
+    {
+        ValidateSelection(s,draft,order);
         SaveSlot.WritePacked(Pack(s,draft,order,round,music),file);
+    }
+
+    // Editable selections still point at the original map. Paid transactions
+    // are checked against their own pre-command snapshot on replay.
+    static void ValidateSelection(NesSession s,CommandDraft? draft,CityOrder? order)
+    {
+        if(draft==null || order!=null) return;
+        var ram=s.Memory(0);
+        draft.Validate(City.ReadOpening(s.Rom,ram),s.Context,s.Rom,ram);
+    }
+
+    // Keep a failed replay from displacing a known good backup across restarts.
+    // Saving must never replay a command in the live session.
+    internal static bool CanRotate(string file)
+    {
+        var bytes=ReadFile(file);
+        _=InspectPacket(bytes);
+        string marker=file+".rejected";
+        if(!File.Exists(marker)) return true;
+        using var stream=File.OpenRead(marker);
+        Span<byte> digest=stackalloc byte[32];
+        if(stream.Length!=digest.Length) return false;
+        stream.ReadExactly(digest);
+        return !digest.SequenceEqual(SHA256.HashData(bytes));
+    }
+
+    static ResumedGame ReadPrimary(NesSession s,byte[] rom,string file)
+    {
+        var bytes=ReadFile(file);
+        try { return Load(s,rom,bytes); }
+        catch(InvalidDataException)
+        {
+            try
+            {
+                // Structural failures already block rotation, including truncation.
+                _=InspectPacket(bytes);
+                File.WriteAllBytes(file+".rejected",SHA256.HashData(bytes));
+            }
+            catch(Exception e) when(e is InvalidDataException or IOException or UnauthorizedAccessException)
+            {
+                // A read-only directory must still allow recovery from backup.
+            }
+            throw;
+        }
+    }
 
     // A sharing violation or access denial must never silently select an older save.
     static (T Value,bool Backup) ReadSlot<T>(string file,bool backupOnly,Func<string,T> read)
@@ -459,7 +507,7 @@ public static class GameSave
 
     public static ResumedGame Read(NesSession s,byte[] rom,string file)
     {
-        var (game,backup)=ReadSlot(file,false,path=>Load(s,rom,ReadFile(path)));
+        var (game,backup)=ReadSlot(file,false,path=>path==file?ReadPrimary(s,rom,path):Load(s,rom,ReadFile(path)));
         return game with {Backup=backup};
     }
 

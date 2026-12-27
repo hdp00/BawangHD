@@ -19,7 +19,10 @@ public partial class Main
         await click(1640,753);
         require(page==Page.Regroup && Regroup.Read(session!).Attacking,"attack withdrawal");
         require(lastPhrase?.Id==Phrase.Defeat,"withdrawal phrase");
+        require(ReportShows("出征战败","我军粮尽","还有 2 将待撤"),"withdrawal report before choosing a city");
         await CaptureForCheck("attack-withdrawal");
+        await joy(JoyButton.A);
+        require(archive==null && Regroup.Read(session!).Choosing,"closing the report does not choose a route");
         await joy(JoyButton.A);
         require(!Regroup.Read(session!).Choosing,"choose city");
         await key(Key.Escape);
@@ -29,7 +32,9 @@ public partial class Main
         await click(643,309);
         require(Regroup.Read(session!).Marked.Count==2,"select both");
         await click(1670,750);
-        require(page==Page.Map && selectedCity==11,"back to Yanzhou");
+        require(page==Page.Map && selectedCity==11 && ReportShows("撤离完成","撤至兖州"),"back to Yanzhou");
+        await key(Key.Enter);
+        require(archive==null && page==Page.Map,"dismiss the final withdrawal report");
 
         // Presentation fixture only. No memory or gameplay state is modified.
         var cities=City.ReadOpening(Rom,session!.Memory(0)).Select(c=>c with {Owner=1}).ToArray();

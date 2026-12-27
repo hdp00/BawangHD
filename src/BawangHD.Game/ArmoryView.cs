@@ -5,7 +5,7 @@ using System.Linq;
 
 public partial class Main
 {
-    PurchaseOrder? purchase;
+    PurchaseOrder? purchase=>ActiveOrder as PurchaseOrder;
     int shopper,category;
     static readonly string[] GoodsTypes=["剑","刀","长兵","防具"];
 
@@ -126,7 +126,7 @@ public partial class Main
 
     void DrawPurchase(PurchaseOrder order)
     {
-        purchase=order;
+        commands.Current=order;
         shopper=order.Row;
         var item=order.Item;
         category=item.Category;

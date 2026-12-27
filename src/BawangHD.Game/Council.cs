@@ -7,7 +7,7 @@ public partial class Main
     Investment investment;
     readonly OfficerSort councilSort=new();
     int firstOfficer,chosenOfficer;
-    DomesticOrder? pending;
+    DomesticOrder? pending=>ActiveOrder as DomesticOrder;
     readonly string[] projects=["开垦土地","发展产业","增加人口","防灾","搜索"];
 
     string DateLabel()
@@ -21,40 +21,8 @@ public partial class Main
 
     void CancelQuote()
     {
-        reward?.Dispose();
-        reward=null;
-        market?.Dispose();
-        market=null;
-        serviceOrder?.Dispose();
-        serviceOrder=null;
-        sale?.Dispose();
-        sale=null;
-        purchase?.Dispose();
-        purchase=null;
-        governor?.Dispose();
-        governor=null;
-        scout?.Dispose();
-        scout=null;
-        alliance?.Dispose();
-        alliance=null;
-        scheme?.Dispose();
-        scheme=null;
-        // A city command's finally block releases its quote after ShowMap.
-        // The new handoff owns the session until the next human decision.
-        if(page!=Page.MonthAdvance || recordOrder is not {AfterCommand:true,Advancing:true})
-        {
-            recordOrder?.Dispose();
-            recordOrder=null;
-        }
-        pending?.Dispose();
-        pending=null;
-        recruitment?.Dispose();
-        recruitment=null;
+        commands.Cancel(page==Page.MonthAdvance);
         allocationFromMap=false;
-        transfer?.Dispose();
-        transfer=null;
-        expedition?.Dispose();
-        expedition=null;
     }
 
     // Keep the map in view while the right-hand list stays in place through quotes.
@@ -259,7 +227,8 @@ public partial class Main
         // A native quote owns a rollback snapshot. Restore the original map before
         // opening another quote, even when the second officer cannot afford it.
         CancelQuote();
-        try { pending=new DomesticOrder(session!,Rom,investment,index); }
+        DomesticOrder order;
+        try { order=new DomesticOrder(session!,Rom,investment,index); }
         catch(InvalidOperationException e)
         {
             if(page==Page.Review) ReturnFromOrder();
@@ -267,12 +236,12 @@ public partial class Main
             return;
         }
         if(rosterRow>=0) rosterRow=index;
-        DrawQuote(index,pending);
+        DrawQuote(index,order);
     }
 
     void DrawQuote(int index,DomesticOrder order,int? visiblePage=null)
     {
-        pending=order;
+        commands.Current=order;
         chosenOfficer=index;
         var ram=session!.Memory(0);
         var people=DomesticOrder.Officers(ram,selectedCity);
@@ -284,7 +253,7 @@ public partial class Main
     {
         int remaining=pending!.Orders-1;
         int previous=chosenOfficer;
-        if(remaining<=0 || queuedHandoff!=null || session!.Context.Scene!=PlayScene.Map ||
+        if(remaining<=0 || commands.HasHandoff || session!.Context.Scene!=PlayScene.Map ||
             !Calendar.Read(session.Memory(0)).CanIssue(session.Context.Ruler))
         {
             ShowMap(selectedCity);

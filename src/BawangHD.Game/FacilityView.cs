@@ -5,8 +5,8 @@ using System.Linq;
 
 public partial class Main
 {
-    ServiceOrder? serviceOrder;
-    TreasureSale? sale;
+    ServiceOrder? serviceOrder=>ActiveOrder as ServiceOrder;
+    TreasureSale? sale=>ActiveOrder as TreasureSale;
     Facility service;
     int saleCount;
 
@@ -128,7 +128,7 @@ public partial class Main
 
     void DrawServiceReview(ServiceOrder order)
     {
-        serviceOrder=order;
+        commands.Current=order;
         service=order.Service;
         var o=order.Recipient;
         bool heal=service==Facility.Clinic;
@@ -197,7 +197,7 @@ public partial class Main
 
     void DrawSaleReview(TreasureSale order)
     {
-        sale=order;
+        commands.Current=order;
         saleCount=order.Quantity;
         Reset(Page.SaleReview);
         var city=order.Source;

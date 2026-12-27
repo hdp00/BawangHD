@@ -102,6 +102,7 @@ public partial class Main
         require(page==Page.Map && selectedCity==11 && session.Frame==1430,"open directly in Yanzhou");
         await CaptureForCheck("city-towers");
         CheckCityRoutes(require);
+        var links=panel.GetChildren().OfType<CityRoads>().Single().Links;
         var prior=session.Memory(0);
         long beforeMonth=session.Frame;
         await click(1580,770);
@@ -187,6 +188,9 @@ public partial class Main
         await joy(JoyButton.B);
         ShowMap(14);
         await frame();
+        var roads=panel.GetChildren().OfType<CityRoads>().Single();
+        require(ReferenceEquals(roads.Links,links) && roads.Selected==14,
+            "reuse the cartridge roads while updating the selected city");
         var initial=session!.Memory(0);
         await click(1760,852);
         await click(163,305);

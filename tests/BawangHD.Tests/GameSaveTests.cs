@@ -58,6 +58,30 @@ public sealed class GameSaveTests
     }
 
     [Fact]
+    public void RejectedRosterNeverReplacesLastRestorableGeneration()
+    {
+        using var dir=new TempSlot();
+        using var s=Map();
+        var rom=File.ReadAllBytes(Fixture.Rom);
+        string path=dir.FileName("roster.bwh");
+        var good=GameSave.Pack(s,new(DraftPage.Military,Hundreds:2));
+        File.WriteAllBytes(path+".bak",good);
+        // Valid legacy packet and checksum, but this city has no fourth officer.
+        var invalid=new CommandDraft(DraftPage.Roster,Focus:3,RosterRow:3);
+        File.WriteAllBytes(path,GameSave.Pack(s,invalid));
+        Assert.Equal(DraftPage.Roster,GameSave.Inspect(path).Draft);
+        Assert.True(GameSave.Read(s,rom,path).Backup);
+        GameSave.WriteSlot(s,path,SaveKind.Manual);
+        Assert.Equal(good,File.ReadAllBytes(path+".bak"));
+        Assert.Equal(DraftPage.Military,GameSave.ReadBackup(s,rom,path).Draft!.Page);
+        var current=File.ReadAllBytes(path);
+        Assert.Throws<InvalidDataException>(()=>GameSave.WriteSlot(s,path,SaveKind.Manual,invalid));
+        Assert.Equal(current,File.ReadAllBytes(path));
+        GameSave.WriteSlot(s,path,SaveKind.Quick);
+        Assert.Equal(current,File.ReadAllBytes(path+".bak"));
+    }
+
+    [Fact]
     public void EnemyShortcutRestoresItsUnpaidTargetAndChargesOnce()
     {
         using var s=Map();

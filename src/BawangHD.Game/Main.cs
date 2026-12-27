@@ -11,35 +11,21 @@ public partial class Main : Control
         Reward, RewardReview, Service, ServiceReview, Sale, SaleReview, Armory, Wares, Purchase,
         Appoint, ScoutMap, ScoutReport, Unified, Diplomacy, AllianceReview, AllianceTerms,
         SchemeMap, SchemeTarget, SchemeAgent, SchemeReview, MonthAdvance, Round, CityIntel }
-    Page page;
-    NesSession? session;
-    Opening? opening;
-    Control panel = null!;
-    Label status = null!;
-    readonly List<Button> buttons = new();
+    readonly GameSession gameSession=new();
+    NesSession? session=>gameSession.Core;
+    Opening? opening=>gameSession.Opening;
     readonly SystemFont brush = new() { FontNames = ["KaiTi", "楷体", "STKaiti", "Microsoft YaHei"] };
     readonly SystemFont body = new() { FontNames = ["Microsoft YaHei", "微软雅黑", "SimHei"] };
     readonly Color gold = new("f1cd89"), ivory = new("fff5dc"), muted = new("cad7dc");
     bool smoke;
-    int lastController=-1;
     Label? controllerNotice;
     int slot;
-    string? archiveTestDirectory;
-    string FileFor(int index)=>archiveTestDirectory!=null ? Path.Combine(archiveTestDirectory,$"slot{index}.bwh") :
-        ProjectSettings.GlobalizePath($"user://saves/slot{index}.bwh");
-    string SlotPath=>Path.Combine(Path.GetDirectoryName(FileFor(0))!,"quick.bwh");
-    string? dataRoot;
-    string BaseDir=>dataRoot??=ResolveDataRoot();
-
-    static string ResolveDataRoot()
-    {
-        if(OS.HasFeature("editor")) return Path.GetFullPath("../..",ProjectSettings.GlobalizePath("res://"));
-        var binary=Path.GetDirectoryName(OS.GetExecutablePath())!;
-        // A private local installation is self-contained. Never mix its files
-        // with another installation if one of its runtime assets is missing.
-        var installed=Path.Combine(binary,"本机资料");
-        return Directory.Exists(installed)?installed:Path.GetFullPath("../..",binary);
-    }
+    readonly SaveManager saves=new();
+    string FileFor(int index)=>saves.Manual(index);
+    string SlotPath=>saves.Quick;
+    string SuspendPath=>saves.Suspend;
+    string MarchPath=>saves.March;
+    string BaseDir=>gameSession.BaseDir;
 
     public override void _Ready()
     {
@@ -64,12 +50,11 @@ public partial class Main : Control
                 GetTree().Quit(1);
                 return;
             }
-            archiveTestDirectory=Path.Combine(BaseDir,"local","test","check-"+(token??Guid.NewGuid().ToString("N")));
+            saves.TestDirectory=Path.Combine(BaseDir,"local","test","check-"+(token??Guid.NewGuid().ToString("N")));
         }
         var bg = new TextureRect { Texture = GD.Load<Texture2D>("res://art/title.png"),
             ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, Size = new(1920,1080), MouseFilter = MouseFilterEnum.Ignore };
         AddChild(bg);
-        panel = new Control { Size = new(1920,1080) };
         AddChild(panel);
         SetupSound(smoke);
         if(!smoke) ApplyDisplay(false);
@@ -79,65 +64,9 @@ public partial class Main : Control
         GetWindow().FocusExited+=PauseWhenUnfocused;
         Title();
         if (Array.Exists(args,a=>a=="--guide-input-test")) { TestGuide(); return; }
-        if (Array.Exists(args,a=>a=="--display-input-test")) { TestDrafts(false,displayCheck:true); return; }
         if (Array.Exists(args,a=>a=="--portraits-input-test")) { CheckPortraits(); return; }
-        if (Array.Exists(args,a=>a=="--backups-input-test")) { TestDrafts(false,backupCheck:true); return; }
-        if (Array.Exists(args,a=>a=="--suspend-input-test")) { TestDrafts(false,suspendCheck:true); return; }
-        if (Array.Exists(args,a=>a=="--day-input-test")) { TestDrafts(false,dayCheck:true); return; }
-        if (Array.Exists(args,a=>a=="--stability-input-test")) { TestDrafts(false,stability:true); return; }
         if (Array.Exists(args,a=>a=="--input-test")) { TestInputs(); return; }
-        if (Array.Exists(args,a=>a=="--roster-input-test")) { TestDrafts(false,roster:true); return; }
-        if (Array.Exists(args,a=>a=="--dispatch-input-test")) { TestDrafts(false,dispatch:true); return; }
-        if (Array.Exists(args,a=>a=="--reward-input-test")) { TestDrafts(false,rewards:true); return; }
-        if (Array.Exists(args,a=>a=="--facility-input-test")) { TestDrafts(false,facilities:true); return; }
-        if (Array.Exists(args,a=>a=="--armory-input-test")) { TestDrafts(false,armory:true); return; }
-        if (Array.Exists(args,a=>a=="--search-input-test")) { TestDrafts(false,search:true); return; }
-        if (Array.Exists(args,a=>a=="--civic-input-test")) { TestDrafts(false,civic:true); return; }
-        if (Array.Exists(args,a=>a=="--mouse-input-test")) { TestDrafts(false,mouseCheck:true); return; }
-        if (Array.Exists(args,a=>a=="--sortie-input-test")) { TestDrafts(false,sortie:true); return; }
-        if (Array.Exists(args,a=>a=="--recruitment-input-test")) { TestDrafts(false,recruit:true); return; }
-        if (Array.Exists(args,a=>a=="--ending-input-test")) { TestDrafts(false,ending:true); return; }
-        if (Array.Exists(args,a=>a=="--finale-input-test")) { TestDrafts(false,finale:true); return; }
-        if (Array.Exists(args,a=>a=="--alliance-input-test")) { TestDrafts(false,alliances:true); return; }
-        if (Array.Exists(args,a=>a=="--scheme-input-test")) { TestDrafts(false,schemes:true); return; }
-        if (Array.Exists(args,a=>a=="--mission-input-test")) { TestDrafts(false,missions:true); return; }
-        if (Array.Exists(args,a=>a=="--arts-input-test")) { TestDrafts(false,arts:true); return; }
-        if (Array.Exists(args,a=>a=="--clasharts-input-test")) { TestDrafts(false,clashArts:true); return; }
-        if (Array.Exists(args,a=>a=="--challenge-input-test")) { TestDrafts(false,challenge:true); return; }
-        if (Array.Exists(args,a=>a=="--offer-input-test")) { TestDrafts(false,challenge:true); return; }
-        if (Array.Exists(args,a=>a=="--fire-input-test")) { TestDrafts(false,fire:true); return; }
-        if (Array.Exists(args,a=>a=="--month-input-test")) { TestDrafts(false,monthCheck:true); return; }
-        if (Array.Exists(args,a=>a=="--handoff-input-test")) { TestDrafts(false,handoffCheck:true); return; }
-        if (Array.Exists(args,a=>a=="--aftermath-input-test")) { TestDrafts(false,aftermathCheck:true); return; }
-        if (Array.Exists(args,a=>a=="--round-input-test")) { TestDrafts(false,roundCheck:true); return; }
-        if (Array.Exists(args,a=>a=="--personnel-input-test")) { TestDrafts(false,personnel:true); return; }
-        if (Array.Exists(args,a=>a=="--spoils-input-test")) { TestDrafts(false,spoils:true); return; }
-        if (Array.Exists(args,a=>a=="--garrison-input-test")) { TestDrafts(false,garrison:true); return; }
-        if (Array.Exists(args,a=>a=="--village-input-test")) { TestDrafts(false,village:true); return; }
-        if (Array.Exists(args,a=>a=="--march-input-test")) { TestDrafts(false,marchOnly:true); return; }
-        if (Array.Exists(args,a=>a=="--promotion-input-test")) { TestDrafts(false,promotion:true); return; }
-        if (Array.Exists(args,a=>a=="--loss-input-test")) { TestDrafts(false,loss:true); return; }
-        if (Array.Exists(args,a=>a=="--market-input-test")) { TestDrafts(false,true); return; }
-        if (Array.Exists(args,a=>a=="--campaign-input-test")) { TestDrafts(false,campaign:true); return; }
-        if (Array.Exists(args,a=>a=="--defense-input-test")) { TestDrafts(false,defense:true); return; }
-        if (Array.Exists(args,a=>a is "--draft-save-test" or "--draft-load-test"))
-        {
-            TestDrafts(Array.Exists(args,a=>a=="--draft-load-test"));
-            return;
-        }
-        string? scenario=Array.Find(args,a=>a is "--duel-input-test" or "--tactic-input-test" or "--retreat-input-test" or "--incoming-input-test" or "--siege-input-test" or "--routes-input-test" or "--deployment-input-test" or "--melee-input-test");
-        if (scenario!=null)
-        {
-            slot=1;
-            TestBattleInputs(false,scenario);
-            return;
-        }
-        if (Array.Exists(args,a=>a is "--battle-input-test" or "--battle-load-test"))
-        {
-            slot=2;
-            TestBattleInputs(Array.Exists(args,a=>a=="--battle-load-test"));
-            return;
-        }
+        if(TryRunScenario(args)) return;
         if (Array.Exists(args,a=>a=="--atlas-test")) { Preview(true); return; }
         if (Array.Exists(args,a=>a=="--preview")) { Preview(); return; }
         if (Array.Exists(args,a=>a=="--startup-test")) CheckOpening(bg,true);
@@ -414,14 +343,12 @@ public partial class Main : Control
 
     void Reset(Page next)
     {
-        viewGeneration++;
         ResetFlags();
-        page = next;
+        screens.Begin(next);
         startCampaign=null;
         musicButton=soundButton=null;
         MusicForPage();
-        foreach (Node child in panel.GetChildren()) { panel.RemoveChild(child); child.QueueFree(); }
-        buttons.Clear();
+        screens.ClearContent();
         if(page is Page.Pick or Page.Realm or Page.Roster) Band(0,0,1920,1080,"182e3a","0a1621",true);
         else if(page!=Page.Title)
         {
@@ -446,13 +373,10 @@ public partial class Main : Control
         history.Clear();
         battleRecord=null;
         dispatched=[];
-        recordOrder?.Dispose();
-        recordOrder=null;
-        queuedHandoff=null;
-        CancelQuote();
-        session?.Dispose();
-        session = null;
-        opening = null;
+        commands.Cancel();
+        commands.Detach();
+        allocationFromMap=false;
+        gameSession.Dispose();
         Reset(Page.Title);
         TextAt("三   国   志    ·    贰", 140, 148, 32, gold, true);
         TextAt("霸王的大陆", 116, 209, 118, ivory, true);
@@ -467,12 +391,9 @@ public partial class Main : Control
 
     void Open()
     {
-        session?.Dispose();
-        session = new NesSession(Path.Combine(BaseDir,".tools/fceumm/fceumm_libretro.dll"), Path.Combine(BaseDir,"local/game.nes"),captureMedia:false);
-        // Direct fixture builders issue several commands sequentially with no UI loop.
-        if(!smoke || Array.Exists(OS.GetCmdlineUserArgs(),a=>a is "--handoff-input-test" or "--aftermath-input-test"))
-            session.OnHandoff=order=>queuedHandoff=order;
-        opening = new Opening(session);
+        // Direct fixture builders run several commands without a UI loop.
+        bool handoff=!smoke || Array.Exists(OS.GetCmdlineUserArgs(),a=>a is "--handoff-input-test" or "--aftermath-input-test");
+        gameSession.Open(handoff?commands.QueueHandoff:null);
     }
 
     void Start() { Open(); opening!.NewGame(); Pick(); }
@@ -557,8 +478,7 @@ public partial class Main : Control
     void Confirm()
     {
         opening!.Confirm();
-        observedMonth=0;
-        defenseArrival=-1;
+        saves.Reset();
         var ram=session!.Memory(0);
         ShowMap(Home(City.ReadOpening(Rom,ram),ram,opening.CampaignRuler));
     }
@@ -584,161 +504,11 @@ public partial class Main : Control
         status.Text="高亮为本军。选城可查看城况、物资与驻将，不消耗命令书。";
     }
 
-    void PauseWhenUnfocused()
-    {
-        if(!smoke && session!=null && archive==null &&
-           (page is Page.MonthAdvance or Page.Round || page==Page.Battle && (enemyBriefingRunning || duelStage!=null)))
-            OpenMenu();
-    }
-
-    void ControllerChanged(long device,bool connected)
-    {
-        sticks.Remove((int)device);
-        if(connected)
-        {
-            if(archive!=null && overlay==Overlay.Menu && IsInstanceValid(controllerNotice))
-                controllerNotice!.Text="已连接手柄，请选择继续游戏。";
-            return;
-        }
-        if(device!=lastController || lastController<0) return;
-        lastController=-1;
-        if(session==null || archive!=null || page==Page.Title) return;
-        OpenMenu();
-        controllerNotice=TextAt("手柄已断开，可改用鼠标或键盘。",640,248,25,ivory);
-    }
-
-    // One step per tilt, even if a device sends dozens of intermediate readings.
-    readonly Dictionary<int,(Vector2 Direction,bool Held)> sticks=new();
-    void NavigateStick(InputEventJoypadMotion motion)
-    {
-        var (v,held)=sticks.GetValueOrDefault(motion.Device);
-        if(motion.Axis==JoyAxis.LeftX) v.X=motion.AxisValue;
-        else v.Y=motion.AxisValue;
-        float magnitude=Math.Max(Math.Abs(v.X),Math.Abs(v.Y));
-        sticks[motion.Device]=(v,held?magnitude>.34f:magnitude>=.65f);
-        if(held || magnitude<.65f) return;
-        var direction=Math.Abs(v.X)>Math.Abs(v.Y)
-            ? v.X>0?JoyButton.DpadRight:JoyButton.DpadLeft
-            : v.Y>0?JoyButton.DpadDown:JoyButton.DpadUp;
-        foreach(bool down in new[]{true,false})
-            GetViewport().PushInput(new InputEventJoypadButton { Device=motion.Device,ButtonIndex=direction,Pressed=down },true);
-    }
-
-    public override void _Input(InputEvent e)
-    {
-        if(SuppressSecondClick(e)) { GetViewport().SetInputAsHandled(); return; }
-        if(e is InputEventJoypadMotion {Axis:JoyAxis.LeftX or JoyAxis.LeftY} axis)
-        {
-            if(amountHandler==null) NavigateStick(axis);
-            GetViewport().SetInputAsHandled();
-            return;
-        }
-        if(e is InputEventJoypadButton {Pressed:true}) lastController=e.Device;
-        else if(e is InputEventKey {Pressed:true} or InputEventMouseButton {Pressed:true}) lastController=-1;
-        if(archive==null && AmountInput(e)) return;
-        if(archive==null && page is Page.Order or Page.Review && CouncilWheel(e)) { GetViewport().SetInputAsHandled(); return; }
-        if(e is InputEventKey {Keycode:Key.F11,Pressed:true,Echo:false})
-        {
-            GetViewport().SetInputAsHandled();
-            ToggleFullscreen();
-            return;
-        }
-        if(e is InputEventKey {Keycode:Key.F1,Pressed:true,Echo:false})
-        {
-            GetViewport().SetInputAsHandled();
-            if(archive==null || overlay==Overlay.Menu) OpenGuide();
-            else if(overlay==Overlay.Guide) ExitGuide();
-            return;
-        }
-        if(archive!=null && overlay==Overlay.Guide && GuideInput(e)) return;
-        if (e is InputEventKey { Keycode:Key.M, Pressed:true, Echo:false } or
-            InputEventJoypadButton { ButtonIndex:JoyButton.Back, Pressed:true })
-        {
-            soundMuted=!soundMuted;
-            SetLevels(true);
-            GetViewport().SetInputAsHandled();
-            return;
-        }
-        if (ProgressInput(e)) return;
-        if(e is InputEventKey {Keycode:Key.V,Pressed:true} or
-            InputEventJoypadButton {ButtonIndex:JoyButton.RightShoulder,Pressed:true} &&
-            page is Page.Battle or Page.Round && panel.GetNodeOrNull<Button>("ContinuousOrders") is {} toggle)
-        {
-            GetViewport().SetInputAsHandled();
-            if(!e.IsEcho()) toggle.EmitSignal(BaseButton.SignalName.Pressed);
-            return;
-        }
-        if (page==Page.Round && archive==null && activeRound is {EndingDay:false} &&
-            e is InputEventKey {Keycode:Key.Space,Pressed:true} or InputEventJoypadButton {ButtonIndex:JoyButton.Y,Pressed:true})
-        {
-            GetViewport().SetInputAsHandled();
-            if(!e.IsEcho()) RequestNewOrders();
-            return;
-        }
-        if (page==Page.Map && e is InputEventKey { Keycode:Key.Q or Key.R, Pressed:true, Echo:false } or
-            InputEventJoypadButton { ButtonIndex:JoyButton.LeftShoulder or JoyButton.RightShoulder, Pressed:true })
-        {
-            GetViewport().SetInputAsHandled();
-            CycleCity(e is InputEventKey { Keycode:Key.Q } or InputEventJoypadButton {ButtonIndex:JoyButton.LeftShoulder} ? -1 : 1);
-            return;
-        }
-        if (page==Page.Map && e is InputEventKey { Keycode:Key.G, Pressed:true, Echo:false } or
-            InputEventJoypadButton { ButtonIndex:JoyButton.X, Pressed:true })
-        {
-            GetViewport().SetInputAsHandled();
-            Safe(()=>OpenMarket(false));
-            return;
-        }
-        if (page==Page.Map && e is InputEventKey { Keycode:Key.E, Pressed:true, Echo:false } or
-            InputEventJoypadButton { ButtonIndex:JoyButton.Y, Pressed:true })
-        {
-            GetViewport().SetInputAsHandled();
-            Safe(ReviewMonth);
-            return;
-        }
-        if (page==Page.Battle && BattleInput(e)) return;
-        if (page!=Page.Title && (e.IsActionPressed("ui_cancel") || e is InputEventMouseButton { ButtonIndex:MouseButton.Right, Pressed:true }))
-        {
-            GetViewport().SetInputAsHandled();
-            PlayEffect(Effect.Back);
-            if (page is Page.Review or Page.Search) ReturnFromOrder();
-            else if (page==Page.Record) CancelMonth();
-            else if (page is Page.MonthAdvance or Page.Round) OpenMenu();
-            else if (page is Page.CityReport or Page.DefenseReport or Page.Unified or Page.AllianceTerms) OpenMenu();
-            else if (page==Page.Diplomacy) CloseDiplomacy();
-            else if (page is Page.SchemeMap or Page.SchemeTarget or Page.SchemeAgent or Page.SchemeReview) BackFromScheme();
-            else if (page==Page.AllianceReview) Diplomacy(ally,alliance!.EnvoyRow);
-            else if (page==Page.Regroup) BackRegroup();
-            else if (page==Page.Succession) BackSuccession();
-            else if (page is Page.Market or Page.Sale or Page.Service or Page.Armory) CloseMarket();
-            else if (page==Page.Purchase) EditPurchase();
-            else if (page==Page.Wares) OpenArmory(shopper);
-            else if (page==Page.SaleReview) OpenSale(saleCount);
-            else if (page==Page.ServiceReview) OpenService(service,serviceOrder!.Row);
-            else if (page==Page.Reward) CloseReward();
-            else if (page==Page.RewardReview) EditReward();
-            else if (page==Page.MarketReview) OpenMarket(market!.Sell,tradeRice);
-            else if (page==Page.Allocate) BackFromAllocation();
-            else if (page==Page.DispatchReview) Dispatch();
-            else if (page==Page.Roster) ShowMap(selectedCity,focusRoster:true);
-            else if (page==Page.Appoint) ShowRoster(rosterRow,7);
-            else if (page==Page.ScoutReport) ScoutAgain();
-            else if (page==Page.CityIntel) CloseCityIntel();
-            else if (page==Page.ScoutMap) EndScouting();
-            else if (page==Page.Target) CancelTarget();
-            else if (page==Page.MarchReview) BackFromMarchReview();
-            else if (page==Page.March) RetargetMarch();
-            else if (page==Page.Dispatch) CloseDispatch();
-            else if (page is Page.Order or Page.Military or Page.Realm) ShowMap(selectedCity);
-            else if (page==Page.Map) OpenMenu();
-            else Title();
-        }
-    }
     public override void _ExitTree()
     {
         Input.JoyConnectionChanged-=ControllerChanged;
         GetWindow().CloseRequested-=RequestExit;
         GetWindow().FocusExited-=PauseWhenUnfocused;
-        session?.Dispose();
+        gameSession.Dispose();
     }
 }
